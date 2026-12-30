@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mountain report (Playbill) | Mt. Ashland</title>
+<meta name="description" content="A design concept for the Mt. Ashland mountain report, set like the day's theatre program. Conditions shown are sample data." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* Playbill: Ashland is home to the Oregon Shakespeare Festival.
+     The report is set like the day's program: claret curtain, gold, white paper. */
+  :root {
+    color-scheme: light;
+    --claret: #7a1631;
+    --claret-deep: #4a0b1c;
+    --gold: #e0ae43;
+    --gold-deep: #a5760f;
+    --paper: #ffffff;
+    --black: #000000;
+    --rose: #f4ecee;
+    --muted: #5a474d;
+    --line: rgba(0, 0, 0, 0.16);
+    --open: #1f8a56;
+    --open-on-dark: #7fe3ab;
+    --green-sign: #1f9d55;
+    --blue-sign: #1f4fb4;
+
+    --serif: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+    --sans: "Libre Franklin", system-ui, -apple-system, sans-serif;
+    --max: 1240px;
+    --pad: clamp(16px, 4vw, 48px);
+    --hh: 72px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--black); font-family: var(--sans); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  button, input { font: inherit; color: inherit; }
+  h1, h2, h3, p, dl, dd, ul { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 3px; border: 2px solid transparent; font-weight: 700; font-size: 16px; line-height: 1; text-decoration: none; cursor: pointer; background: none; white-space: nowrap; }
+  .btn-sm { min-height: 40px; padding: 0 14px; font-size: 15px; }
+  .btn-gold { background: var(--gold); color: var(--black); }
+  .btn-gold:hover { background: #ecc164; }
+  .btn-claret { background: var(--claret); color: var(--paper); }
+  .btn-claret:hover { background: var(--claret-deep); }
+  .btn-line-light { border-color: rgba(255, 255, 255, 0.75); color: var(--paper); }
+  .btn-line-light:hover { border-color: var(--paper); background: rgba(255, 255, 255, 0.1); }
+  .btn-line { border-color: var(--claret); color: var(--claret); }
+  .btn-line:hover { background: var(--claret); color: var(--paper); }
+
+  /* Status: a dot and a word */
+  .status { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16px; white-space: nowrap; }
+  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--open-on-dark); flex: none; }
+  .on-light .status::before { background: var(--open); }
+  .status-later::before { background: transparent !important; box-shadow: inset 0 0 0 2px var(--gold); }
+  .on-light .status-later::before { box-shadow: inset 0 0 0 2px var(--gold-deep); }
+
+  /* Duotone photos: claret shadows, rose highlights */
+  .duo { position: relative; overflow: hidden; isolation: isolate; background: var(--claret-deep); }
+  .duo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.12); mix-blend-mode: screen; }
+  .duo::before { content: ""; position: absolute; inset: 0; z-index: 1; background: #e7a1b2; mix-blend-mode: multiply; pointer-events: none; }
+
+  /* Concept ribbon */
+  .concept { background: var(--black); color: rgba(255, 255, 255, 0.72); font-size: 13px; line-height: 1.4; padding: 8px var(--pad); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 18px; text-align: center; }
+  .concept strong { color: var(--paper); font-weight: 600; }
+  .versions { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+  .versions a { white-space: nowrap; padding: 3px 10px; border-radius: 999px; text-decoration: none; font-weight: 600; color: var(--paper); }
+  .versions a:hover { background: rgba(255, 255, 255, 0.14); }
+  .versions span { padding: 3px 4px 3px 0; color: rgba(255, 255, 255, 0.55); }
+  .versions a[aria-current="page"] { background: var(--gold); color: var(--black); }
+
+  /* Header */
+  .site-header { position: sticky; top: 0; z-index: 30; height: var(--hh); background: var(--claret-deep); color: var(--paper); box-shadow: 0 1px 0 rgba(224, 174, 67, 0.35); }
+  .header-row { height: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; }
+  .wordmark { font-family: var(--serif); font-weight: 800; font-size: 29px; line-height: 1; text-decoration: none; white-space: nowrap; letter-spacing: -0.01em; }
+  .nav { display: flex; justify-content: center; gap: 26px; }
+  .nav a { font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; text-underline-offset: 0.35em; text-decoration-thickness: 2px; }
+  .nav a:hover { text-decoration-line: underline; }
+  .nav a[aria-current="page"] { text-decoration-line: underline; text-decoration-color: var(--gold); }
+  .header-actions { display: flex; align-items: center; gap: 10px; }
+  .header-buy { min-height: 44px; }
+  .menu-btn { display: none; min-height: 42px; padding: 0 16px; font-size: 15px; }
+  .menu { position: fixed; inset: 0; z-index: 40; background: var(--claret-deep); color: var(--paper); display: flex; flex-direction: column; padding: 0 var(--pad) 32px; overflow-y: auto; }
+  .menu[hidden] { display: none; }
+  .menu-top { height: var(--hh); display: flex; align-items: center; justify-content: space-between; flex: none; }
+  .menu nav { display: grid; margin-top: 12px; }
+  .menu nav a { font-family: var(--serif); font-weight: 700; font-size: 40px; line-height: 1.15; text-decoration: none; padding: 4px 0; }
+  .menu .menu-foot { margin-top: auto; padding-top: 32px; display: grid; gap: 12px; }
+
+  /* The marquee: the day's billing, centered like a playbill cover */
+  .marquee { position: relative; color: var(--paper); text-align: center; background: var(--claret); }
+  .marquee .duo { position: absolute; inset: 0; }
+  .marquee .duo img { position: absolute; inset: 0; opacity: 0.7; }
+  .marquee::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(74, 11, 28, 0.5) 0%, rgba(122, 22, 49, 0.88) 46%, var(--claret) 100%); }
+  .marquee-copy { position: relative; z-index: 2; padding-top: clamp(36px, 5vw, 64px); padding-bottom: clamp(32px, 4vw, 52px); display: flex; flex-direction: column; align-items: center; }
+  .presents { font-family: var(--serif); font-style: italic; font-size: clamp(19px, 1.8vw, 24px); color: var(--gold); }
+  .marquee h1 { margin-top: 6px; font-family: var(--serif); font-weight: 800; font-size: clamp(50px, 6.6vw, 96px); line-height: 0.95; letter-spacing: -0.015em; text-wrap: balance; }
+  .curtain-meta { margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 22px; }
+  .curtain-meta .status { font-size: 18px; }
+  .curtain-meta .when { font-size: 15px; color: rgba(255, 255, 255, 0.78); }
+  .double-rule { width: min(100%, 880px); height: 7px; border-top: 3px solid var(--gold); border-bottom: 1px solid var(--gold); margin: clamp(22px, 2.6vw, 32px) auto; }
+
+  .billing { width: min(100%, 980px); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "a star b"; align-items: end; gap: 0 clamp(24px, 4vw, 64px); }
+  .bill { display: flex; flex-direction: column; align-items: center; }
+  .bill dt { order: 2; margin-top: 10px; font-size: 15px; font-weight: 600; color: rgba(255, 255, 255, 0.86); }
+  .bill dd { font-family: var(--serif); font-weight: 800; line-height: 0.82; white-space: nowrap; font-variant-numeric: lining-nums; }
+  .bill dd small { font-family: var(--sans); font-size: 0.24em; font-weight: 700; margin-left: 0.08em; color: var(--gold); }
+  .bill-star { grid-area: star; }
+  .bill-star dd { font-size: clamp(150px, 17vw, 236px); line-height: 0.76; }
+  .bill-star dt { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(19px, 1.7vw, 23px); color: var(--paper); max-width: 18ch; line-height: 1.2; }
+  .bill-a { grid-area: a; }
+  .bill-b { grid-area: b; }
+  .bill-a dd, .bill-b dd { font-size: clamp(60px, 6.4vw, 96px); }
+  .bill-a dd small, .bill-b dd small { font-size: 0.3em; }
+  .marquee-foot { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .marquee-foot p { font-size: 15px; color: rgba(255, 255, 255, 0.78); max-width: 62ch; }
+  .marquee-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+  /* Big numerals: a low optical size keeps Bodoni's hairlines sturdy enough that a 4 never reads as a 1 */
+  .bill dd, .bill-star dt, .fall dd, .stake .val, .reading dd, .periods .p-temp, .thanks .who { font-optical-sizing: none; font-variation-settings: "opsz" 6; }
+
+  /* The program: contents on the left, the scenes on the right */
+  .program { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); padding-top: clamp(44px, 5vw, 72px); padding-bottom: clamp(56px, 6vw, 96px); }
+  .contents { position: sticky; top: calc(var(--hh) + 28px); align-self: start; }
+  .contents-title { font-family: var(--serif); font-style: italic; font-size: 22px; padding-bottom: 10px; border-bottom: 3px solid var(--black); }
+  .contents ul { border-bottom: 1px solid var(--black); }
+  .contents li + li { border-top: 1px solid var(--line); }
+  .contents a { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 9px 0 9px 12px; text-decoration: none; border-left: 3px solid transparent; margin-left: -15px; padding-left: 12px; }
+  .contents a .t { font-family: var(--serif); font-weight: 700; font-size: 18px; line-height: 1.2; }
+  .contents a .p { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .contents a:hover .t { text-decoration: underline; text-underline-offset: 0.2em; }
+  .contents a[aria-current="true"] { border-left-color: var(--gold); }
+  .contents a[aria-current="true"] .t { color: var(--claret); }
+
+  .scene { padding-top: clamp(40px, 4.4vw, 60px); scroll-margin-top: calc(var(--hh) + 16px); }
+  .scene + .scene { margin-top: clamp(40px, 4.4vw, 60px); border-top: 1px solid var(--line); }
+  .scene:first-child { padding-top: 0; }
+  .scene-head { margin-bottom: clamp(20px, 2.4vw, 30px); }
+  .scene-head h2 { font-family: var(--serif); font-weight: 800; font-size: clamp(40px, 4.4vw, 62px); line-height: 1; letter-spacing: -0.015em; }
+  .scene-head .plain { margin-top: 8px; font-weight: 600; font-size: 17px; color: var(--muted); }
+  .credit { margin-top: 18px; font-size: 14px; color: var(--muted); }
+
+  /* From the house: the staff's note, framed twice like a program insert */
+  .house { background: var(--rose); border: 1px solid var(--claret); outline: 1px solid var(--claret); outline-offset: -8px; padding: clamp(26px, 3.4vw, 44px) clamp(22px, 4vw, 56px); text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .house .from { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--claret); }
+  .house h2 { margin-top: 6px; font-family: var(--serif); font-weight: 800; font-size: clamp(32px, 3.4vw, 46px); line-height: 1.02; text-wrap: balance; }
+  .house p:not(.from) { margin-top: 12px; max-width: 54ch; }
+  .house .btn { margin-top: 20px; }
+
+  /* The setting: snowfall and the stakes */
+  .setting { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  .falls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 3px solid var(--black); border-bottom: 1px solid var(--black); }
+  .fall { display: flex; flex-direction: column; padding: 18px 14px 16px; }
+  .fall + .fall { border-left: 1px solid var(--line); }
+  .fall:first-child { padding-left: 0; }
+  .fall dt { order: 2; margin-top: 8px; font-size: 15px; font-weight: 600; }
+  .fall dd { font-family: var(--serif); font-weight: 800; font-size: clamp(50px, 4.6vw, 70px); line-height: 0.85; white-space: nowrap; color: var(--claret); font-variant-numeric: lining-nums; }
+  .fall dd small { font-family: var(--sans); font-size: 0.3em; font-weight: 700; margin-left: 0.06em; color: var(--black); }
+  .depth-title { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+  .stakes { --ph: 160px; --max: 84; }
+  .plot { height: calc(var(--ph) + 56px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; border-bottom: 2px solid var(--black); }
+  .stake { position: relative; display: flex; flex-direction: column; align-items: center; }
+  .stake .val { font-family: var(--serif); font-weight: 800; font-size: clamp(36px, 3.2vw, 48px); line-height: 0.85; margin-bottom: 8px; white-space: nowrap; font-variant-numeric: lining-nums; }
+  .stake .val small { font-family: var(--sans); font-size: 0.36em; font-weight: 700; margin-left: 0.06em; }
+  .stake .bar { width: 24px; height: calc(var(--d) / var(--max) * var(--ph)); background: var(--claret); border-radius: 4px 4px 0 0; }
+  .stake:nth-child(2) .bar { animation-delay: 0.08s; }
+  .stake:nth-child(3) .bar { animation-delay: 0.16s; }
+  .stake .tip { position: absolute; bottom: calc(var(--d) / var(--max) * var(--ph) + 64px); left: 50%; translate: -50% 0; background: var(--black); color: var(--paper); font-size: 14px; font-weight: 600; padding: 6px 10px; border-radius: 3px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.15s ease; }
+  .stake:hover .tip { opacity: 1; }
+  .names { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 10px; text-align: center; font-size: 15px; font-weight: 600; line-height: 1.2; }
+  .names span { padding: 0 6px; text-wrap: balance; }
+
+  /* The company: lifts as a cast list with dot leaders */
+  .cast li { display: flex; align-items: baseline; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .cast li:first-child { border-top: 3px solid var(--black); }
+  .cast .who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+  .cast .role { font-family: var(--serif); font-weight: 700; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.05; }
+  .cast .type { font-size: 15px; color: var(--muted); }
+  .cast .leader { flex: 1; min-width: 24px; border-bottom: 2px dotted rgba(0, 0, 0, 0.35); transform: translateY(-6px); }
+  .cast .status { font-size: 17px; margin-left: auto; }
+
+  /* The acts: runs by terrain pod */
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-bottom: 8px; }
+  .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+  .seg button { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 14px; border-radius: 3px; border: 1px solid rgba(0, 0, 0, 0.3); background: var(--paper); font-size: 15px; font-weight: 600; cursor: pointer; }
+  .seg button:hover { border-color: var(--black); }
+  .seg button[aria-pressed="true"] { background: var(--rose); border-color: var(--claret); box-shadow: inset 0 0 0 1px var(--claret); }
+  .check { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; font-weight: 600; font-size: 15px; cursor: pointer; }
+  .check input { width: 20px; height: 20px; accent-color: var(--claret); margin: 0; }
+  .shown { font-size: 15px; color: var(--muted); }
+
+  /* Trail signs in CSS: circle, square, diamond, double diamond */
+  .sym { display: inline-block; flex: none; position: relative; width: 14px; height: 14px; }
+  .sym-gc { border-radius: 50%; background: var(--green-sign); }
+  .sym-bs { width: 13px; height: 13px; background: var(--blue-sign); }
+  .sym-bd::before, .sym-dd::before, .sym-dd::after { content: ""; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; background: var(--black); rotate: 45deg; }
+  .sym-dd { width: 26px; }
+  .sym-dd::after { left: 14px; }
+
+  .act { padding-top: clamp(30px, 3.4vw, 44px); }
+  .act-head { text-align: center; display: flex; flex-direction: column; align-items: center; margin-bottom: 16px; }
+  .act-no { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--claret); }
+  .act-head h3 { margin-top: 2px; font-family: var(--serif); font-weight: 800; font-size: clamp(32px, 3.2vw, 44px); line-height: 1; }
+  .act-head .rule { width: 56px; height: 3px; background: var(--gold); margin: 14px auto 12px; }
+  .act-head .served { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font-size: 15px; }
+  .act-head .served .status { font-size: 15px; }
+  .act-head .act-count { margin-top: 4px; font-size: 15px; font-weight: 700; }
+  .run-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(214px, 1fr)); column-gap: 28px; border-top: 1px solid var(--black); }
+  .run { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 46px; border-bottom: 1px solid var(--line); }
+  .run[hidden] { display: none; }
+  .run .name { font-weight: 600; font-size: 17px; line-height: 1.2; }
+  .run .state { font-size: 14px; font-weight: 700; }
+  .run.closed .name, .run.closed .sym { opacity: 0.42; }
+  .run.closed .state { color: var(--muted); font-weight: 500; }
+  .act-empty { padding: 14px 0; text-align: center; color: var(--muted); font-size: 16px; font-style: italic; }
+  .act-empty[hidden] { display: none; }
+
+  /* Weather */
+  .readings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 3px solid var(--black); border-bottom: 1px solid var(--black); }
+  .reading { display: flex; flex-direction: column; padding: 18px 16px 16px; }
+  .reading + .reading { border-left: 1px solid var(--line); }
+  .reading:first-child { padding-left: 0; }
+  .reading dt { order: 2; margin-top: 8px; font-size: 15px; font-weight: 600; }
+  .reading dt span { display: block; font-weight: 500; color: var(--muted); }
+  .reading dd { font-family: var(--serif); font-weight: 800; font-size: clamp(52px, 5vw, 76px); line-height: 0.85; white-space: nowrap; color: var(--claret); font-variant-numeric: lining-nums; }
+  .reading dd small { font-family: var(--sans); font-size: 0.3em; font-weight: 700; margin-left: 0.06em; color: var(--black); }
+  .weather-row { margin-top: clamp(22px, 2.6vw, 32px); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: stretch; }
+  .forecast-title { font-family: var(--serif); font-weight: 700; font-size: 26px; line-height: 1.1; }
+  .periods { margin-top: 8px; }
+  .periods li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .periods .p-name { font-weight: 700; font-size: 16px; }
+  .periods .p-sky { grid-column: 1; font-size: 16px; color: var(--muted); }
+  .periods .p-temp { grid-column: 2; grid-row: 1 / 3; align-self: center; font-family: var(--serif); font-weight: 800; font-size: 38px; line-height: 1; text-align: right; font-variant-numeric: lining-nums; }
+  .periods .p-temp small { display: block; font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--muted); }
+  .periods + .link { display: inline-block; margin-top: 12px; }
+  .link { font-weight: 700; color: var(--claret); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+  .cams { background: var(--claret-deep); color: var(--paper); text-decoration: none; display: flex; flex-direction: column; border-radius: 3px; overflow: hidden; }
+  .cams .duo { flex: 1; min-height: 170px; }
+  .cams .duo img { position: absolute; inset: 0; }
+  .cams .body { padding: 18px 22px 22px; }
+  .cams h3 { font-family: var(--serif); font-weight: 800; font-size: 30px; line-height: 1; }
+  .cams p { margin-top: 8px; font-size: 16px; color: rgba(255, 255, 255, 0.8); }
+  .cams .go { display: inline-block; margin-top: 12px; font-weight: 700; font-size: 16px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+  .cams:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+
+  /* Getting here and also today */
+  .getting { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  .getting h3 { font-family: var(--serif); font-weight: 700; font-size: 26px; line-height: 1.1; padding-bottom: 10px; border-bottom: 3px solid var(--black); margin-bottom: 14px; }
+  .getting .lede-status { font-size: 19px; }
+  .getting .body-copy { margin-top: 10px; color: var(--muted); font-size: 16px; }
+  .getting .btn { margin-top: 16px; }
+  .permit { margin-top: 18px; background: var(--rose); padding: 12px 14px; font-size: 15px; line-height: 1.45; border-radius: 3px; }
+  .facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .facts div:first-child { padding-top: 0; }
+  .facts dt { font-weight: 500; font-size: 16px; color: var(--muted); }
+  .facts dd { font-weight: 700; font-size: 17px; text-align: right; }
+
+  /* House rules: uphill and off-hours access */
+  .rules .status { font-size: 19px; }
+  .rules .lead { margin-top: 12px; max-width: 60ch; }
+  .rules .actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .policy { margin-top: 26px; border-top: 3px solid var(--black); }
+  .policy details { scroll-margin-top: calc(var(--hh) + 16px); border-bottom: 1px solid var(--line); }
+  .policy summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; font-family: var(--serif); font-weight: 700; font-size: 25px; line-height: 1.1; }
+  .policy summary::-webkit-details-marker { display: none; }
+  .policy summary::after { content: "+"; font-family: var(--sans); font-weight: 500; font-size: 26px; line-height: 1; color: var(--claret); }
+  .policy details[open] summary::after { content: "\2212"; }
+  .policy .text { padding-bottom: 18px; display: grid; gap: 12px; color: var(--muted); font-size: 16px; }
+
+  /* With thanks: the sponsors page */
+  .thanks { background: var(--rose); padding: clamp(28px, 3.6vw, 44px) clamp(20px, 3vw, 40px); text-align: center; border-top: 3px solid var(--black); }
+  .thanks ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .thanks li { display: flex; flex-direction: column; gap: 4px; }
+  .thanks .for { font-size: 15px; color: var(--muted); }
+  .thanks .who { font-family: var(--serif); font-weight: 700; font-size: clamp(22px, 2vw, 27px); line-height: 1.15; }
+
+  /* Footer */
+  .site-footer { background: var(--claret-deep); color: var(--paper); padding: clamp(48px, 6vw, 80px) 0 40px; }
+  .signup { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px 32px; align-items: center; background: var(--claret); padding: clamp(24px, 4vw, 44px); border-radius: 3px; }
+  .signup h2 { font-family: var(--serif); font-weight: 800; font-size: clamp(34px, 3.8vw, 52px); line-height: 1; text-wrap: balance; }
+  .signup p { color: rgba(255, 255, 255, 0.82); margin-top: 10px; }
+  .signup form { display: flex; gap: 10px; }
+  .signup label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .signup input { flex: 1; min-width: 0; min-height: 52px; padding: 0 18px; border-radius: 3px; border: 0; background: var(--paper); color: var(--black); font-size: 17px; }
+  .signup .btn { min-height: 52px; }
+  .signup-done { font-weight: 700; }
+  .foot-links { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px; padding: clamp(40px, 5vw, 56px) 0; }
+  .foot-links h3 { font-family: var(--serif); font-weight: 700; font-size: 21px; margin-bottom: 12px; }
+  .foot-links li + li { margin-top: 8px; }
+  .foot-links a { color: rgba(255, 255, 255, 0.75); text-decoration: none; font-size: 16px; }
+  .foot-links a:hover { color: var(--paper); text-decoration: underline; text-underline-offset: 0.2em; }
+  .foot-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; padding-top: 28px; border-top: 1px solid rgba(224, 174, 67, 0.4); color: rgba(255, 255, 255, 0.65); font-size: 15px; line-height: 1.55; }
+  .foot-base .wordmark { color: var(--paper); font-size: 26px; display: block; margin-bottom: 8px; }
+
+  @media (max-width: 1100px) {
+    .nav { display: none; }
+    .menu-btn { display: inline-flex; }
+    .header-row { grid-template-columns: auto auto; justify-content: space-between; gap: 12px; }
+    .setting { grid-template-columns: minmax(0, 1fr); }
+    .foot-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 980px) {
+    .program { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 0; }
+    .contents { position: sticky; top: var(--hh); z-index: 20; background: var(--paper); margin: 0 calc(var(--pad) * -1); padding: 10px var(--pad); border-bottom: 1px solid var(--line); }
+    .contents-title { display: none; }
+    .contents ul { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; border-bottom: 0; }
+    .contents ul::-webkit-scrollbar { display: none; }
+    .contents li + li { border-top: 0; }
+    .contents a { flex-direction: column; align-items: flex-start; gap: 0; margin: 0; padding: 6px 12px; border: 1px solid var(--line); border-radius: 3px; white-space: nowrap; }
+    .contents a .t { font-size: 16px; }
+    .contents a .p { font-size: 12px; }
+    .contents a[aria-current="true"] { border-color: var(--claret); background: var(--rose); }
+    .scene:first-child { padding-top: 12px; }
+    .scene, .policy details { scroll-margin-top: calc(var(--hh) + 80px); }
+  }
+  @media (max-width: 860px) {
+    .weather-row, .getting, .signup { grid-template-columns: minmax(0, 1fr); }
+    .thanks ul { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  }
+  @media (max-width: 700px) {
+    .billing { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "star star" "a b"; row-gap: 22px; }
+    .bill-a { padding-right: 10px; border-right: 1px solid rgba(224, 174, 67, 0.5); }
+  }
+  @media (max-width: 600px) {
+    :root { --hh: 62px; }
+    body { font-size: 16px; }
+    .wordmark { font-size: 24px; }
+    .header-buy { min-height: 38px; padding: 0 12px; font-size: 14px; }
+    .header-actions { gap: 6px; }
+    .menu-btn { min-height: 38px; padding: 0 12px; font-size: 14px; }
+    .marquee h1 { font-size: 13.4vw; }
+    .curtain-meta { flex-direction: column; gap: 4px; }
+    .bill-star dd { font-size: 40vw; }
+    .bill-a dd, .bill-b dd { font-size: 15vw; }
+    .bill dt { font-size: 14px; }
+    .marquee-links { width: 100%; }
+    .marquee-links .btn { flex: 1 1 auto; }
+    .fall, .reading { padding-left: 10px; padding-right: 8px; }
+    .fall dd { font-size: 12.5vw; }
+    .reading dd { font-size: 12.5vw; }
+    .fall dt, .reading dt { font-size: 14px; }
+    .stakes { --ph: 132px; }
+    .stake .val { font-size: 10vw; }
+    .names { font-size: 14px; }
+    .cast .role { font-size: 23px; }
+    .cast .type { width: 100%; font-size: 14px; }
+    .cast .leader { display: none; }
+    .seg button { min-height: 40px; padding: 0 11px; font-size: 14px; }
+    .run-grid { grid-template-columns: minmax(0, 1fr); }
+    .policy summary { font-size: 22px; }
+    .signup form { flex-direction: column; }
+    .foot-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 360px) {
+    .header-row { gap: 8px; }
+    .wordmark { font-size: 21px; }
+    .header-buy, .menu-btn { padding: 0 10px; font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+<style id="today-style">[data-today] { white-space: normal !important; } #events { scroll-margin-top: calc(var(--hh) + 24px); } #events-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } @media (max-width: 760px) { #events-grid { grid-template-columns: minmax(0, 1fr); } } .status-closed::before, .status[data-today="closed"]::before { background: transparent !important; box-shadow: inset 0 0 0 2px currentColor; }</style>
+</head>
+<body>
+
+<div class="concept">
+  <p><strong>A design concept for Mt. Ashland</strong> by Dayne Petera. Conditions shown are sample data.</p>
+</div>
+
+<header class="site-header" id="top">
+  <div class="wrap header-row">
+    <a class="wordmark" href="scoreboard.html">Mt. Ashland</a>
+    <nav class="nav" aria-label="Main">
+      <a href="report-playbill.html" aria-current="page">Mountain report</a>
+      <a href="scoreboard.html#plan">Tickets &amp; passes</a>
+      <a href="scoreboard.html#plan">Lessons &amp; rentals</a>
+      <a href="scoreboard.html#mountain">The mountain</a>
+      <a href="scoreboard.html#support">Support</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-gold header-buy" href="scoreboard.html#plan">Buy tickets</a>
+      <button class="btn btn-line-light menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <div class="menu-top">
+    <span class="wordmark">Mt. Ashland</span>
+    <button class="btn btn-line-light btn-sm menu-close" type="button">Close</button>
+  </div>
+  <nav aria-label="Main">
+    <a href="report-playbill.html">Mountain report</a>
+    <a href="scoreboard.html#plan">Tickets &amp; passes</a>
+    <a href="scoreboard.html#plan">Lessons &amp; rentals</a>
+    <a href="scoreboard.html#mountain">The mountain</a>
+    <a href="scoreboard.html#other">Summer &amp; events</a>
+    <a href="scoreboard.html#support">Support the mountain</a>
+    <a href="scoreboard.html#info">Getting here</a>
+  </nav>
+  <div class="menu-foot">
+    <a class="btn btn-gold" href="scoreboard.html#plan">Buy lift tickets</a>
+    <p style="font-size: 16px; color: rgba(255,255,255,.75)">11 Mt. Ashland Ski Road, Ashland, Oregon</p>
+  </div>
+</div>
+
+<main>
+  <section class="marquee" aria-labelledby="page-title">
+    <div class="duo" aria-hidden="true"><img src="https://www.mtashland.com/wp-content/uploads/2021/12/Sunrise_1.30.21-scaled.jpg" alt="" style="object-position: 50% 55%" fetchpriority="high" /></div>
+    <div class="wrap marquee-copy">
+      <p class="presents">Mt. Ashland presents</p>
+      <h1 id="page-title">The mountain report</h1>
+      <div class="curtain-meta">
+        <p class="status" data-today="open">Open today, 9 AM to 4 PM</p>
+        <p class="when">Sample report, updated today at 7:00 AM</p>
+      </div>
+      <div class="double-rule" aria-hidden="true"></div>
+      <dl class="billing">
+        <div class="bill bill-star"><dt>Inches of new snow in the last 24 hours</dt><dd>9</dd></div>
+        <div class="bill bill-a"><dt>Summit depth</dt><dd>74<small>in</small></dd></div>
+        <div class="bill bill-b"><dt>Temperature</dt><dd>24<small>°F</small></dd></div>
+      </dl>
+      <div class="double-rule" aria-hidden="true"></div>
+      <div class="marquee-foot">
+        <p>Updated at 7 AM every day the mountain is open, and whenever conditions change. The mountain report is brought to you by Lithia Motors through Lithia4Kids.</p>
+        <div class="marquee-links">
+          <a class="btn btn-gold btn-sm" href="#weather">Webcams</a>
+          <a class="btn btn-line-light btn-sm" href="#acts">Runs open</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap program">
+    <nav class="contents" aria-label="Today's program">
+      <p class="contents-title">Today's program</p>
+      <ul>
+        <li><a href="#house"><span class="t">From the house</span><span class="p">Note</span></a></li>
+        <li><a href="#setting"><span class="t">The setting</span><span class="p">Snow</span></a></li>
+        <li><a href="#company"><span class="t">The company</span><span class="p">Lifts</span></a></li>
+        <li><a href="#acts"><span class="t">The acts</span><span class="p">Runs</span></a></li>
+        <li><a href="#weather"><span class="t">Weather</span><span class="p">Forecast</span></a></li>
+        <li><a href="#getting"><span class="t">Getting here</span><span class="p">Road</span></a></li>
+        <li><a href="#rules"><span class="t">House rules</span><span class="p">Uphill</span></a></li>
+        <li><a href="#thanks"><span class="t">With thanks</span><span class="p">Sponsors</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="scenes">
+      <section class="scene" id="house" aria-labelledby="house-title">
+        <div class="house">
+          <p class="from">A note from the house</p>
+          <h2 id="house-title">Season passes now print at the ski area</h2>
+          <p>Once the season starts, passes are printed only at the ski area. Gift cards for lift tickets, lessons and rentals are sold online and in person.</p>
+          <a class="btn btn-claret" href="scoreboard.html#plan">Season passes</a>
+        </div>
+      </section>
+
+      <section class="scene" id="setting" aria-labelledby="setting-title">
+        <div class="scene-head">
+          <h2 id="setting-title">The setting</h2>
+          <p class="plain">Snowfall and snow depth</p>
+        </div>
+        <div class="setting">
+          <div>
+            <p class="depth-title">New snow</p>
+            <dl class="falls">
+              <div class="fall"><dt>Last 24 hours</dt><dd>9<small>in</small></dd></div>
+              <div class="fall"><dt>Last 7 days</dt><dd>22<small>in</small></dd></div>
+              <div class="fall"><dt>This season</dt><dd>118<small>in</small></dd></div>
+            </dl>
+            <p class="credit">Snow report sponsored by KDRV NewsWatch 12</p>
+          </div>
+          <div>
+            <p class="depth-title" id="depth-title">Snow depth</p>
+            <dl class="sr-only" aria-labelledby="depth-title">
+              <dt>Lower mountain</dt><dd>48 inches</dd>
+              <dt>Mid-mountain</dt><dd>61 inches</dd>
+              <dt>Summit</dt><dd>74 inches</dd>
+            </dl>
+            <div class="stakes" aria-hidden="true">
+              <div class="plot">
+                <div class="stake" style="--d: 48"><span class="val">48<small>in</small></span><span class="bar"></span><span class="tip">Lower mountain, 4 ft</span></div>
+                <div class="stake" style="--d: 61"><span class="val">61<small>in</small></span><span class="bar"></span><span class="tip">Mid-mountain, 5 ft 1 in</span></div>
+                <div class="stake" style="--d: 74"><span class="val">74<small>in</small></span><span class="bar"></span><span class="tip">Summit, 6 ft 2 in</span></div>
+              </div>
+              <div class="names"><span>Lower mountain</span><span>Mid-mountain</span><span>Summit</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene on-light" id="company" aria-labelledby="company-title">
+        <div class="scene-head">
+          <h2 id="company-title">The company</h2>
+          <p class="plain">Lifts, 5 of 6 running</p>
+        </div>
+        <ul class="cast">
+          <li><span class="who"><span class="role">First Act</span><span class="type">Learning carpet</span></span><span class="leader" aria-hidden="true"></span><span class="status">Open</span></li>
+          <li><span class="who"><span class="role">Sonnet</span><span class="type">Triple chair, easiest terrain</span></span><span class="leader" aria-hidden="true"></span><span class="status">Open</span></li>
+          <li><span class="who"><span class="role">Lithia</span><span class="type">Triple chair</span></span><span class="leader" aria-hidden="true"></span><span class="status">Open</span></li>
+          <li><span class="who"><span class="role">Comer</span><span class="type">Triple chair</span></span><span class="leader" aria-hidden="true"></span><span class="status">Open</span></li>
+          <li><span class="who"><span class="role">Windsor</span><span class="type">Double chair</span></span><span class="leader" aria-hidden="true"></span><span class="status">Open</span></li>
+          <li><span class="who"><span class="role">Ariel</span><span class="type">Double chair</span></span><span class="leader" aria-hidden="true"></span><span class="status status-later">Opens 10:30</span></li>
+        </ul>
+      </section>
+
+      <section class="scene on-light" id="acts" aria-labelledby="acts-title">
+        <div class="scene-head">
+          <h2 id="acts-title">The acts</h2>
+          <p class="plain" id="runs-total"></p>
+        </div>
+        <div class="filters">
+          <div class="seg" role="group" aria-label="Difficulty">
+            <button type="button" data-diff="all" aria-pressed="true">All runs</button>
+            <button type="button" data-diff="gc" aria-pressed="false"><span class="sym sym-gc" aria-hidden="true"></span>Easiest</button>
+            <button type="button" data-diff="bs" aria-pressed="false"><span class="sym sym-bs" aria-hidden="true"></span>More difficult</button>
+            <button type="button" data-diff="bd" aria-pressed="false"><span class="sym sym-bd" aria-hidden="true"></span>Most difficult</button>
+            <button type="button" data-diff="dd" aria-pressed="false"><span class="sym sym-dd" aria-hidden="true"></span>Experts only</button>
+          </div>
+          <label class="check"><input type="checkbox" id="open-only" /> Open runs only</label>
+          <span class="shown" id="shown" aria-live="polite"></span>
+        </div>
+        <div id="acts-list"></div>
+      </section>
+
+      <section class="scene" id="weather" aria-labelledby="weather-title">
+        <div class="scene-head">
+          <h2 id="weather-title">Weather</h2>
+          <p class="plain">On the mountain right now, from the weather station</p>
+        </div>
+        <dl class="readings">
+          <div class="reading"><dt>Temperature</dt><dd>24<small>°F</small></dd></div>
+          <div class="reading"><dt>Wind<span>From the southwest</span></dt><dd>12<small>mph</small></dd></div>
+          <div class="reading"><dt>Humidity</dt><dd>86<small>%</small></dd></div>
+        </dl>
+        <p class="credit">Weather station sponsored by True South Solar</p>
+        <div class="weather-row">
+          <div>
+            <h3 class="forecast-title">Forecast</h3>
+            <ul class="periods">
+              <li><span class="p-name">This afternoon</span><span class="p-sky">Partly sunny</span><span class="p-temp">27°<small>High</small></span></li>
+              <li><span class="p-name">Tonight</span><span class="p-sky">Partly cloudy</span><span class="p-temp">15°<small>Low</small></span></li>
+              <li><span class="p-name">Tomorrow</span><span class="p-sky">Snow likely, 3 to 5 in</span><span class="p-temp">25°<small>High</small></span></li>
+            </ul>
+            <a class="link" href="#weather">Detailed forecast</a>
+          </div>
+          <a class="cams" href="#weather">
+            <div class="duo"><img src="https://www.mtashland.com/wp-content/uploads/2020/06/Mt.-Ashland-Lodge_2560px.jpg" alt="The Mt. Ashland lodge in deep snow beside the lift" loading="lazy" /></div>
+            <div class="body">
+              <h3>Webcams</h3>
+              <p>See the lodge and Comer cams before you drive up.</p>
+              <span class="go">Open the webcams</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section class="scene on-light" id="getting" aria-labelledby="getting-title">
+        <div class="scene-head">
+          <h2 id="getting-title">Getting here</h2>
+          <p class="plain">The access road, and what else is open today</p>
+        </div>
+        <div class="getting">
+          <div>
+            <h3>Access road</h3>
+            <p class="status lede-status">Plowed this morning</p>
+            <p class="body-copy">Carry chains or traction tires. ODOT maintains the road, so check TripCheck for chain requirements before you drive up.</p>
+            <a class="btn btn-claret btn-sm" href="http://www.tripcheck.com/">TripCheck road conditions</a>
+            <p class="permit">Sno-Park permit required: $6 for the day or $30 for the year, sold in the rental shop and the lodge.</p>
+          </div>
+          <div>
+            <h3>Also today</h3>
+            <dl class="facts">
+              <div><dt>Ski surface</dt><dd>Packed powder</dd></div>
+              <div><dt>Rogue Terrain Parks</dt><dd><span class="status">Open</span></dd></div>
+              <div><dt>Uphill access</dt><dd><span class="status">Open</span></dd></div>
+              <div><dt>Youth program closures</dt><dd>None today</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene rules" id="rules" aria-labelledby="rules-title">
+        <div class="scene-head">
+          <h2 id="rules-title">House rules</h2>
+          <p class="plain">Uphill and off-hours access</p>
+        </div>
+        <div class="on-light">
+          <p class="status">Uphill access is open</p>
+        </div>
+        <p class="lead">Outside the winter season and outside operating hours, the ski area is uncontrolled and unpatrolled, and unmarked hazards may exist. In an emergency, call 911.</p>
+        <div class="actions">
+          <a class="btn btn-claret" href="#policy" id="read-policy">Read the full policy</a>
+          <a class="btn btn-line" href="#weather">Check the weather</a>
+        </div>
+        <div class="policy" id="policy">
+          <details>
+            <summary>Please note</summary>
+            <div class="text">
+              <p>Outside of the winter operating season and outside of designated operating hours, Mt. Ashland Ski Area is uncontrolled and unpatrolled, and unmarked hazards may exist. Individuals accessing the mountain do so at their own risk and should plan accordingly. In the event of an emergency, call 911.</p>
+              <p>Some expenses incurred while utilizing ski area equipment and supplies used in lost skier searches are compensable under county law, and such restitution will be pursued by the ski area.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Closures</summary>
+            <div class="text">
+              <p>Mt. Ashland Ski Area personnel reserve the right to close uphill access and designated areas within the ski area's permit boundary at any time and for any reason.</p>
+              <p>Closures may be indicated by, but are not limited to, signage, rope lines, active grooming operations (including winch-cat grooming), mountain maintenance, special events, and avalanche mitigation work.</p>
+              <p>For the safety of our guests and employees, all closures must be respected, regardless of the time of day or season. Entering a closed area or run may result in the loss of skiing and snowboarding privileges.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Sledding and features</summary>
+            <div class="text">
+              <p>Sledding is not allowed at the ski area at any time.</p>
+              <p>Please don't bring your own features onto Mt. Ashland slopes.</p>
+              <p>Failure to comply with any aspect of this policy, including requests of ski patrol or other mountain personnel, may result in suspension or loss of ski and ride privileges or referral to law enforcement.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="scene" id="thanks" aria-labelledby="thanks-title">
+        <div class="scene-head">
+          <h2 id="thanks-title">With thanks</h2>
+          <p class="plain">The sponsors who bring you this report</p>
+        </div>
+        <div class="thanks">
+          <ul>
+            <li><span class="for">The mountain report</span><span class="who">Lithia Motors, through Lithia4Kids</span></li>
+            <li><span class="for">The snow report</span><span class="who">KDRV NewsWatch 12</span></li>
+            <li><span class="for">The weather station</span><span class="who">True South Solar</span></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="signup">
+      <div>
+        <h2>Mountain news by email</h2>
+        <p>Opening day, events and pass sales.</p>
+      </div>
+      <form id="signup">
+        <label for="email">Email address</label>
+        <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+        <button class="btn btn-gold" type="submit">Sign up</button>
+      </form>
+    </div>
+    <div class="foot-links">
+      <div><h3>The mountain</h3><ul><li><a href="report-playbill.html">Mountain report</a></li><li><a href="#weather">Webcams</a></li><li><a href="scoreboard.html#mountain">Trail maps</a></li><li><a href="scoreboard.html#report">Operating schedule</a></li><li><a href="#rules">Uphill policy</a></li></ul></div>
+      <div><h3>Tickets &amp; passes</h3><ul><li><a href="scoreboard.html#plan">Lift tickets</a></li><li><a href="scoreboard.html#plan">Season passes</a></li><li><a href="scoreboard.html#plan">Gold passes</a></li><li><a href="scoreboard.html#plan">Gift cards</a></li></ul></div>
+      <div><h3>Learn</h3><ul><li><a href="scoreboard.html#plan">Group lessons</a></li><li><a href="scoreboard.html#plan">Private lessons</a></li><li><a href="scoreboard.html#plan">School programs</a></li><li><a href="scoreboard.html#plan">Rentals</a></li></ul></div>
+      <div><h3>Summer</h3><ul><li><a href="scoreboard.html#other">Hiking</a></li><li><a href="scoreboard.html#other">Disc golf</a></li><li><a href="scoreboard.html#other">Camps</a></li><li><a href="scoreboard.html#other">Events</a></li><li><a href="scoreboard.html#other">Weddings</a></li></ul></div>
+      <div><h3>About</h3><ul><li><a href="scoreboard.html#support">Nonprofit</a></li><li><a href="scoreboard.html#support">Donate</a></li><li><a href="scoreboard.html#support">Volunteer</a></li><li><a href="scoreboard.html#support">Employment</a></li><li><a href="scoreboard.html#info">Contact</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <div><span class="wordmark">Mt. Ashland</span>11 Mt. Ashland Ski Road, Ashland, Oregon<br />Business office: 693 Washington Street, Suite A, Ashland</div>
+      <div style="max-width: 44ch">A design concept by Dayne Petera, dayne.design. Not the live site.<br />Run names, difficulties and sponsors from mtashland.com. Conditions are sample data.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  /* Runs and difficulty from the Mt. Ashland trail report (the icons, not their alt text).
+     gc easiest, bs more difficult, bd most difficult, dd experts only.
+     A third value of 1 marks a closure in the sample report. */
+  const pods = [
+    { act: 'Act one', name: 'Sonnet and Lithia', lifts: [['Sonnet', 'Open'], ['Lithia', 'Open']], runs: [
+      ['Sonnet', 'gc'], ['Blossom', 'gc'], ['Bumblebee', 'bs'], ['Lupine', 'bs'], ['Poma', 'bs', 1] ] },
+    { act: 'Act two', name: 'Comer and Windsor', lifts: [['Comer', 'Open'], ['Windsor', 'Open']], runs: [
+      ['Aisle One', 'bs'], ["Doug's Way", 'bs'], ['Upper Juliet', 'bd'], ['Lower Juliet', 'bs'], ['Mercutio', 'bd'],
+      ['Upper Romeo', 'bd'], ['Lower Romeo', 'bs'], ["Dan's Slot", 'bs'], ['Titus', 'bd'], ['Windsor Chairline', 'bd'],
+      ['Upper Bottom', 'bd'], ['Lower Bottom', 'bs'], ['Betwixt', 'bs'], ['Avon', 'bs'], ['Lower Tempest', 'bs'],
+      ['Brutus', 'bd'], ['Lower Winter', 'bs'] ] },
+    { act: 'Act three', name: 'Ariel', lifts: [['Ariel', 'Opens 10:30']], runs: [
+      ['Ado', 'bd'], ['Ariel Chairline', 'bd'], ['Balcony', 'bd'], ['Birnam Wood', 'bd'], ['Pistol', 'bd'],
+      ['Coolwater', 'bd'], ['Upper Winter', 'bd'], ['Upper Tempest', 'bd'], ['Upper Dream', 'bs'], ['Lower Dream', 'bs'],
+      ['West Dream', 'bs'], ['Caliban', 'bs'], ['Rodgers Way', 'bs'], ["Wong's", 'bd'],
+      ['Chute 1', 'dd', 1], ['Chute 2', 'dd', 1], ['Chute 3', 'dd', 1], ['Chute 4', 'dd', 1], ['Chute 5', 'dd', 1],
+      ['2nd Bowl', 'bd', 1], ['Moraine Glade', 'bd', 1] ] },
+  ];
+  const label = { gc: 'Easiest', bs: 'More difficult', bd: 'Most difficult', dd: 'Experts only' };
+  const list = document.getElementById('acts-list');
+  let total = 0, open = 0;
+  pods.forEach((p, k) => {
+    const podOpen = p.runs.filter(r => !r[2]).length;
+    total += p.runs.length; open += podOpen;
+    const act = document.createElement('article');
+    act.className = 'act';
+    act.id = `act-${k + 1}`;
+    const served = p.lifts.map(([n, s]) => `<span class="status${s === 'Open' ? '' : ' status-later'}">${n} ${s === 'Open' ? 'open' : s.toLowerCase()}</span>`).join('');
+    act.innerHTML = `<div class="act-head"><p class="act-no">${p.act}</p><h3>${p.name}</h3><span class="rule" aria-hidden="true"></span>` +
+      `<p class="served">${served}</p><p class="act-count">${podOpen} of ${p.runs.length} runs open</p></div>`;
+    const ul = document.createElement('ul');
+    ul.className = 'run-grid';
+    p.runs.forEach(([name, diff, closed]) => {
+      const li = document.createElement('li');
+      li.className = 'run' + (closed ? ' closed' : '');
+      li.dataset.diff = diff;
+      if (!closed) li.dataset.open = '';
+      li.innerHTML = `<span class="sym sym-${diff}" role="img" aria-label="${label[diff]}"></span><span class="name">${name}</span><span class="state">${closed ? 'Closed' : 'Open'}</span>`;
+      ul.appendChild(li);
+    });
+    const empty = document.createElement('p');
+    empty.className = 'act-empty';
+    empty.hidden = true;
+    empty.textContent = 'No runs in this act match.';
+    act.append(ul, empty);
+    list.appendChild(act);
+  });
+  document.getElementById('runs-total').textContent = `Runs by terrain pod, ${open} of ${total} open today`;
+
+  /* Filters: one difficulty at a time, plus open runs only */
+  const segBtns = [...document.querySelectorAll('.seg button')];
+  const openOnly = document.getElementById('open-only');
+  const shown = document.getElementById('shown');
+  let diff = 'all';
+  const apply = () => {
+    let count = 0;
+    list.querySelectorAll('.act').forEach(act => {
+      let n = 0;
+      act.querySelectorAll('.run').forEach(li => {
+        const show = (diff === 'all' || li.dataset.diff === diff) && (!openOnly.checked || li.hasAttribute('data-open'));
+        li.hidden = !show;
+        if (show) n++;
+      });
+      act.querySelector('.act-empty').hidden = n > 0;
+      count += n;
+    });
+    shown.textContent = (diff === 'all' && !openOnly.checked) ? '' : `Showing ${count} ${count === 1 ? 'run' : 'runs'}`;
+  };
+  segBtns.forEach(b => b.addEventListener('click', () => {
+    diff = b.dataset.diff;
+    segBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    apply();
+  }));
+  openOnly.addEventListener('change', apply);
+
+  /* The contents list marks the scene on screen */
+  const links = [...document.querySelectorAll('.contents a')];
+  const scenes = links.map(a => document.querySelector(a.getAttribute('href')));
+  if ('IntersectionObserver' in window) {
+    const seen = new Map();
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => seen.set(e.target, e.isIntersecting));
+      const current = scenes.find(s => seen.get(s));
+      links.forEach((a, i) => a.setAttribute('aria-current', String(scenes[i] === current)));
+      const on = links.find(a => a.getAttribute('aria-current') === 'true');
+      const strip = on && on.closest('ul');
+      if (strip && strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: on.parentElement.offsetLeft - 16, behavior: 'auto' });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    scenes.forEach(s => io.observe(s));
+  }
+
+  /* Menu (small screens) */
+  const menu = document.getElementById('menu');
+  const menuBtn = document.querySelector('.menu-btn');
+  const shut = () => { menu.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
+  menuBtn.addEventListener('click', () => { menu.hidden = false; menuBtn.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; menu.querySelector('.menu-close').focus(); });
+  menu.querySelector('.menu-close').addEventListener('click', () => { shut(); menuBtn.focus(); });
+  menu.querySelectorAll('nav a, .menu-foot a').forEach(a => a.addEventListener('click', shut));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { shut(); menuBtn.focus(); } });
+
+  /* Read the full policy opens every section of it */
+  document.getElementById('read-policy').addEventListener('click', e => {
+    e.preventDefault();
+    const all = [...document.querySelectorAll('#policy details')];
+    all.forEach(d => { d.open = true; });
+    all[0].querySelector('summary').focus({ preventScroll: true });
+    all[0].scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+
+  document.getElementById('signup').addEventListener('submit', e => {
+    e.preventDefault();
+    e.target.outerHTML = '<p class="signup-done">Signed up. On the real site, this goes to the newsletter list.</p>';
+  });
+})();
+</script>
+<script src="site-alerts.js?v=0d2282c2"></script>
+<script src="dev-panel.js?v=3b1d5e6d"></script>
+</body>
+</html>

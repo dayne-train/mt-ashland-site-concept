@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mountain report (Kit) | Mt. Ashland</title>
+<meta name="description" content="The shared type sizes, colors and components the minimal Mt. Ashland mountain report versions are built from." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@40,400,0,0&icon_names=ac_unit,air,altitude,clear_day,clear_night,cloud,cloudy_snowing,device_thermostat,foggy,partly_cloudy_day,partly_cloudy_night,rainy,severe_cold,thermometer,thunderstorm,weather_mix,weather_snowy&display=block" rel="stylesheet" />
+<link rel="stylesheet" href="report-kit.css?v=435a225d" />
+<style>
+  /* Layout only. Every size, color and component comes from report-kit.css. */
+  .col { max-width: 900px; }
+  .demo { padding-top: var(--sp-5); display: grid; gap: var(--sp-4); }
+  .demo > .k-muted { max-width: 62ch; }
+  .type div { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; align-items: baseline; gap: var(--sp-4); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+  .type dd { color: var(--muted); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--sp-4) var(--sp-5); }
+  .swatches li { display: flex; gap: var(--sp-3); align-items: center; }
+  .sw { width: 44px; height: 44px; border-radius: var(--r); box-shadow: inset 0 0 0 1px rgba(8, 24, 38, 0.12); flex: none; }
+  .rules li { padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+  .statuses { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); }
+  .btns { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-4); align-items: center; }
+  .kit-stats { max-width: 560px; }
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--sp-4) var(--sp-5); }
+  .icons li { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: var(--sp-3); }
+  .icons li > :first-child { justify-self: center; }
+  .kit-dark { border-radius: var(--r); padding: var(--sp-5); }
+  .kit-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 560px; }
+  .kit-card { max-width: 300px; }
+  .kit-hero { border-radius: var(--r); min-height: 300px; }
+  @media (max-width: 600px) { .type div { grid-template-columns: minmax(0, 1fr); gap: var(--sp-1); } }
+</style>
+</head>
+<body>
+
+<div class="concept">
+  <p><strong>A design concept for Mt. Ashland</strong> by Dayne Petera. Conditions shown are sample data.</p>
+</div>
+
+<header class="k-header" id="top">
+  <div class="k-wrap">
+    <a class="k-wordmark" href="index.html"><img src="https://www.mtashland.com/wp-content/uploads/2024/09/Mt.Ashland-Tagline-Website-Logo_2024.png" alt="Mt. Ashland" width="879" height="250" /></a>
+    <nav class="k-nav" aria-label="Main"><a href="report-headline.html">Mountain report</a><a href="webcams.html">Webcams</a><div class="k-nav-group"><button type="button" aria-expanded="false" aria-controls="nav-0">Tickets &amp; passes</button><div class="k-nav-panel" id="nav-0" hidden><a href="tickets.html">Lift tickets</a><a href="season-passes.html">Season passes</a><a href="tickets.html#groups">Group rates</a><a href="tickets.html#gift">Gift cards</a></div></div><div class="k-nav-group"><button type="button" aria-expanded="false" aria-controls="nav-1">Lessons &amp; rentals</button><div class="k-nav-panel" id="nav-1" hidden><a href="lessons.html">Lessons</a><a href="rentals.html">Rentals and tuning</a><a href="school-programs.html">School and youth groups</a></div></div><div class="k-nav-group"><button type="button" aria-expanded="false" aria-controls="nav-2">Plan your visit</button><div class="k-nav-panel" id="nav-2" hidden><a href="visit.html">Before you go</a><a href="getting-here.html">Getting here</a><a href="events.html">Events and hours</a><a href="trail-maps.html">Trail maps</a><a href="food.html">Food and drink</a><a href="safety.html">Safety</a><a href="uphill.html">Uphill access</a><a href="faq.html">FAQ</a></div></div><div class="k-nav-group"><button type="button" aria-expanded="false" aria-controls="nav-3">Summer</button><div class="k-nav-panel" id="nav-3" hidden><a href="summer.html">Things to do</a><a href="camps.html">Alpine Adventure Camps</a><a href="hiking.html">Hiking and running</a><a href="disc-golf.html">Disc golf</a><a href="weddings.html">Weddings and events</a></div></div><div class="k-nav-group"><button type="button" aria-expanded="false" aria-controls="nav-4">About</button><div class="k-nav-panel" id="nav-4" hidden><a href="about.html">Nonprofit ski area</a><a href="donate.html">Donate</a><a href="volunteer.html">Volunteer</a><a href="jobs.html">Employment</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></div></div></nav>
+    <div class="k-header-actions">
+      <a class="k-btn k-btn--solid k-buy" href="tickets.html">Buy tickets</a>
+      <button class="k-btn k-menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<div class="k-menu" id="menu" hidden>
+  <div class="k-menu-top">
+    <span class="k-wordmark"><img src="https://www.mtashland.com/wp-content/uploads/2024/09/Mt.Ashland-Tagline-Website-Logo_2024.png" alt="Mt. Ashland" width="879" height="250" /></span>
+    <button class="k-btn k-btn--small k-menu-close" type="button">Close</button>
+  </div>
+  <nav aria-label="Main"><a href="report-headline.html">Mountain report</a><a href="webcams.html">Webcams</a><details class="k-menu-group"><summary>Tickets &amp; passes</summary><a href="tickets.html">Lift tickets</a><a href="season-passes.html">Season passes</a><a href="tickets.html#groups">Group rates</a><a href="tickets.html#gift">Gift cards</a></details><details class="k-menu-group"><summary>Lessons &amp; rentals</summary><a href="lessons.html">Lessons</a><a href="rentals.html">Rentals and tuning</a><a href="school-programs.html">School and youth groups</a></details><details class="k-menu-group"><summary>Plan your visit</summary><a href="visit.html">Before you go</a><a href="getting-here.html">Getting here</a><a href="events.html">Events and hours</a><a href="trail-maps.html">Trail maps</a><a href="food.html">Food and drink</a><a href="safety.html">Safety</a><a href="uphill.html">Uphill access</a><a href="faq.html">FAQ</a></details><details class="k-menu-group"><summary>Summer</summary><a href="summer.html">Things to do</a><a href="camps.html">Alpine Adventure Camps</a><a href="hiking.html">Hiking and running</a><a href="disc-golf.html">Disc golf</a><a href="weddings.html">Weddings and events</a></details><details class="k-menu-group"><summary>About</summary><a href="about.html">Nonprofit ski area</a><a href="donate.html">Donate</a><a href="volunteer.html">Volunteer</a><a href="jobs.html">Employment</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></details></nav>
+  <div class="k-menu-foot">
+    <a class="k-btn k-btn--solid" href="tickets.html">Buy tickets</a>
+    <p>11 Mt. Ashland Ski Road, Ashland, Oregon</p>
+  </div>
+</div>
+
+<main>
+<div class="k-wrap"><div class="col">
+  <div class="k-title">
+    <h1>Report kit</h1>
+    <p class="k-muted">Clear and its variations, Summary, Rows, Tiles and the Simple home page are built only from the pieces on this page, in one stylesheet and one script. A page adds layout, never a new size or color.</p>
+  </div>
+
+  <section class="k-section" aria-labelledby="rules-h">
+    <div class="k-head"><h2 class="k-h" id="rules-h">Rules</h2></div>
+    <ul class="rules">
+      <li>Only numbers get big, and one headline when it sits on a photo.</li>
+      <li>A run shows a status only when it's closed. Open runs are just names.</li>
+      <li>A closed section still answers: "Sonnet and Lithia, 4 of 5 open."</li>
+      <li>Color means state, and only on a dot: green is open, an amber ring opens later. Photos bring the rest of the color.</li>
+      <li>Snow depth is the one chart: three bars on one scale, in one blue, with the number printed.</li>
+      <li>Counts are worked out from the same run list, so they can't disagree.</li>
+    </ul>
+  </section>
+
+  <section class="k-section" aria-labelledby="type-h">
+    <div class="k-head"><h2 class="k-h" id="type-h">Type</h2></div>
+    <dl class="type">
+      <div><dt><span class="k-fig">74<span class="k-unit">in</span></span></dt><dd>Figure, 48 to 72 px. Numbers, and a headline on a photo.</dd></div>
+      <div><dt><span class="k-h">Runs by area</span></dt><dd>Large, 24 px. Headings, units, short text values.</dd></div>
+      <div><dt>Packed powder. Rogue Terrain Parks are open.</dt><dd>Body, 17 px. Rows, run names, sentences.</dd></div>
+      <div><dt><span class="k-label">24-hour snowfall</span></dt><dd>Small, 14 px. Labels, notes, the updated line.</dd></div>
+    </dl>
+    <p class="k-note" style="padding-top: var(--sp-3)">One family, Raleway, the one mtashland.com uses, in two weights. On phones the sizes step down to 46, 21, 16 and 14.</p>
+  </section>
+
+  <section class="k-section" aria-labelledby="color-h">
+    <div class="k-head"><h2 class="k-h" id="color-h">Color</h2></div>
+    <ul class="swatches demo"><li><span class="sw" style="background:#005a96"></span><span><span class="k-strong">Mt. Ashland blue</span> #005a96<br /><span class="k-note">Panels, bands, solid buttons, links, focus rings</span></span></li><li><span class="sw" style="background:#0089d0"></span><span><span class="k-strong">Logo blue</span> #0089d0<br /><span class="k-note">Small accents and the depth bars. Too light for small text</span></span></li><li><span class="sw" style="background:#14242f"></span><span><span class="k-strong">Ink</span> #14242f<br /><span class="k-note">Text and rules</span></span></li><li><span class="sw" style="background:#54646f"></span><span><span class="k-strong">Muted</span> #54646f<br /><span class="k-note">Labels and secondary text</span></span></li><li><span class="sw" style="background:#dde6e9"></span><span><span class="k-strong">Line</span> #dde6e9<br /><span class="k-note">Hairlines between rows</span></span></li><li><span class="sw" style="background:#f2f6f7"></span><span><span class="k-strong">Tint</span> #f2f6f7<br /><span class="k-note">Boxes and the footer</span></span></li><li><span class="sw" style="background:#1f9d63"></span><span><span class="k-strong">Open</span> #1f9d63<br /><span class="k-note">The open dot</span></span></li><li><span class="sw" style="background:#c77c00"></span><span><span class="k-strong">Later</span> #c77c00<br /><span class="k-note">The opens-later ring</span></span></li><li><span class="sw" style="background:#7fe3ab"></span><span><span class="k-strong">Open on a photo</span> #7fe3ab<br /><span class="k-note">The open dot over a photo</span></span></li></ul>
+  </section>
+
+  <section class="k-section" aria-labelledby="c-status">
+    <div class="k-head"><h2 class="k-h" id="c-status">Status</h2></div>
+    <div class="demo">
+      <p class="k-muted">A dot and a word. Used on lifts, parks and uphill access, never on every run.</p>
+      <div class="statuses"><span class="k-status">Open</span><span class="k-status k-status--later">Opens 10:30</span><span class="k-status k-status--closed">Closed</span></div>
+    </div>
+  </section>
+
+  <section class="k-section" aria-labelledby="c-dark">
+    <div class="k-head"><h2 class="k-h" id="c-dark">Dark panel</h2></div>
+    <div class="demo">
+      <p class="k-muted">Mt. Ashland's blue as a background, for the one thing on a page that should be read first. Stats, rows and text turn white inside it. One per page.</p>
+      <div class="k-dark kit-dark"><div class="k-stats"><div class="k-stat"><p class="k-label">24-hour snowfall</p><p class="k-fig">9<span class="k-unit">in</span></p></div><div class="k-stat"><p class="k-label">Summit snow base</p><p class="k-fig">74<span class="k-unit">in</span></p></div><div class="k-stat"><p class="k-label">Temperature</p><p class="k-fig">24<span class="k-unit">°F</span></p></div></div></div>
+    </div>
+  </section>
+
+  <section class="k-section" aria-labelledby="c-icon">
+    <div class="k-head"><h2 class="k-h" id="c-icon">Weather icons</h2></div>
+    <div class="demo">
+      <p class="k-muted">Icons are for weather and snow only, and they follow the numbers. Each one sits beside the words it stands for, in the text color, with no circle or tile behind it.</p>
+      <ul class="icons"><li><span class="k-flakes" aria-hidden="true"><span class="k-icon" aria-hidden="true">ac_unit</span></span><span>New snow, 1 to 5 in</span></li><li><span class="k-flakes" aria-hidden="true"><span class="k-icon" aria-hidden="true">ac_unit</span><span class="k-icon" aria-hidden="true">ac_unit</span></span><span>New snow, 6 to 11 in</span></li><li><span class="k-flakes" aria-hidden="true"><span class="k-icon" aria-hidden="true">ac_unit</span><span class="k-icon" aria-hidden="true">ac_unit</span><span class="k-icon" aria-hidden="true">ac_unit</span></span><span>New snow, 12 in or more</span></li><li><span class="k-icon" aria-hidden="true">thermometer</span><span>At or below freezing</span></li><li><span class="k-icon" aria-hidden="true">device_thermostat</span><span>Above freezing</span></li><li><span class="k-icon" aria-hidden="true">severe_cold</span><span>10°F or colder</span></li><li><span class="k-icon" aria-hidden="true">altitude</span><span>Summit snow base</span></li><li><span class="k-icon" aria-hidden="true">clear_day</span><span>Sunny</span></li><li><span class="k-icon" aria-hidden="true">partly_cloudy_day</span><span>Partly sunny</span></li><li><span class="k-icon" aria-hidden="true">cloud</span><span>Cloudy</span></li><li><span class="k-icon" aria-hidden="true">cloudy_snowing</span><span>Light snow, or a chance</span></li><li><span class="k-icon" aria-hidden="true">weather_snowy</span><span>Snow</span></li><li><span class="k-icon" aria-hidden="true">weather_mix</span><span>Snow and rain, or sleet</span></li><li><span class="k-icon" aria-hidden="true">rainy</span><span>Rain</span></li><li><span class="k-icon" aria-hidden="true">thunderstorm</span><span>Thunderstorms</span></li><li><span class="k-icon" aria-hidden="true">foggy</span><span>Fog or smoke</span></li><li><span class="k-icon" aria-hidden="true">clear_night</span><span>Clear night</span></li><li><span class="k-icon" aria-hidden="true">partly_cloudy_night</span><span>Partly cloudy night</span></li><li><span class="k-icon" aria-hidden="true">air</span><span>Windy</span></li></ul>
+    </div>
+  </section>
+
+  <section class="k-section" aria-labelledby="c-fact">
+    <div class="k-head"><h2 class="k-h" id="c-fact">Fact card</h2></div>
+    <div class="demo">
+      <p class="k-muted">A title, the answer, and a line that explains it. Dots or signs can follow when the answer has parts. A long list or a set of rules goes in one wide card that opens.</p>
+      <div class="k-facts"><div class="k-fact"><h3>Lifts</h3><p class="k-fact-value"><span data-kit="lifts-open">5 of 6</span> running</p><p data-kit="lifts-say">Ariel opens at 10:30.</p><ul class="k-marks k-marks--2" data-kit="lifts-dots" aria-label="Each lift"></ul></div><div class="k-fact"><h3>Runs</h3><p class="k-fact-value"><span data-kit="runs-open">35 of 43</span> open</p><p data-kit="runs-say">Poma, Chutes 1 to 5, 2nd Bowl and Moraine Glade are closed.</p><ul class="k-marks" data-kit="diff-marks" aria-label="Runs open by difficulty"></ul></div><div class="k-fact"><h3>Ski surface</h3><p class="k-fact-value">Packed powder</p><p>Rogue Terrain Parks are open.</p></div></div>
+    </div>
+  </section>
+
+  <section class="k-section" aria-labelledby="c-stat">
+    <div class="k-head"><h2 class="k-h" id="c-stat">Stat and tile</h2></div>
+    <div class="demo">
+      <p class="k-muted">A label, a number and an optional note. In a row, the numbers line up even when a label wraps. Boxed, it becomes a tile.</p>
+      <div class="k-stats kit-stats"><div class="k-stat"><p class="k-label">24-hour snowfall</p><p class="k-fig">9<span class="k-unit">in</span></p></div><div class="k-stat"><p class="k-label">Summit snow base</p><p class="k-fig">74<span class="k-unit">in</span></p></div><div class="k-stat"><p class="k-label">Temperature</p><p class="k-fig">24<span class="k-unit">°F</span></p></div></div>
+      <div class="k-tiles kit-tiles"><div class="k-stat"><p class="k-label">Lifts running</p><p class="k-fig"><span data-kit="lifts-open-n">5</span><span class="k-unit">of 6</span></p><p class="k-note"><span data-kit="lifts-later">Ariel opens at 10:30</span></p></div><div class="k-stat"><p class="k-label">Surface</p><p class="k-fig k-fig--text">Packed powder</p><p class="k-note">Rogue Terrain Parks are open</p></div></div>
+    </div>
+  </section>
+
+  <section class="k-section" aria-labelledby="c-rows">
+    <div class="k-head"><h2 class="k-h" id="c-rows">Rows and lines</h2></div>
+    <div class="demo">
+      <p class="k-muted">A label and its value. The sentence version gives a short label and a full answer.</p>
+      <dl class="k-rows"><div><dt>Depth, mid-mountain</dt><dd>61 in</dd></div><div><dt>Wind</dt><dd>12 mph from the southwest</dd></div></dl>
+      <dl class="k-rows k-rows--text"><div><dt>Runs</dt><dd><span data-kit="runs-open">35 of 43</span> open. Closed: <span data-kit="runs-closed">Poma, Chutes 1 to 5, 2nd Bowl and Moraine Glade</span>.</dd></div></dl>
+    </div>
+  </section>
+
+  <section class="k-section" aria-labelledby="c-acc">
+    <div class="k-head"><h2 class="k-h" id="c-acc">Accordion</h2><button class="k-btn k-btn--small" type="button" data-kit-toggle="kit-acc">Open all</button></div>
+    <div class="demo">
+      <p class="k-muted">Difficulty counts sit above the areas. Closed, an accordion shows its answer. Open, it lists the runs, and only a closed run gets a word. A line is the same row with nothing to open.</p>
+      <ul class="k-diffs" data-kit="diffs" aria-label="Runs open by difficulty"></ul>
+      <div><div id="kit-acc" data-kit="runs" data-by="area"></div><div class="k-line"><span>Youth program closures</span><span>None today</span></div></div>
+    </div>
+  </section>
+
+  <section class="k-section" aria-labelledby="c-photo">
+    <div class="k-head"><h2 class="k-h" id="c-photo">Photo and photo header</h2></div>
+    <div class="demo">
+      <p class="k-muted">Real photos of the mountain, cropped wide, landscape or to fill tiles. A caption sits on the photo in a white pill. A photo header puts a page's title on one.</p>
+      <figure class="k-photo k-photo--wide"><img src="https://www.mtashland.com/wp-content/uploads/2020/06/Mt.-Ashland-Lodge_2560px.jpg" alt="The Mt. Ashland lodge in deep snow beside the lift" loading="lazy" /><figcaption>Lodge<span>Photo caption</span></figcaption></figure>
+      <section class="k-hero kit-hero" aria-label="Photo header example"><img src="https://www.mtashland.com/wp-content/uploads/2021/12/Sunrise_1.30.21-scaled.jpg" alt="" loading="lazy" /><div class="k-wrap"><p class="k-strong" style="color: #fff">A title on a photo</p><p>White text, on a shade that darkens toward the bottom.</p></div></section>
+    </div>
+  </section>
+
+  <section class="k-section" aria-labelledby="c-bars">
+    <div class="k-head"><h2 class="k-h" id="c-bars">Bars</h2></div>
+    <div class="demo">
+      <p class="k-muted">Snow depth as stakes laid on their side. Every bar starts at zero on the same scale, and the number is printed, so the bar is only there to compare.</p>
+      <dl class="k-bars" aria-label="Snow depth"><div><dt>Summit</dt><dd class="k-bar" aria-hidden="true"><span style="width:92.5%"></span></dd><dd>74 in</dd></div><div><dt>Mid-mountain</dt><dd class="k-bar" aria-hidden="true"><span style="width:76.2%"></span></dd><dd>61 in</dd></div><div><dt>Lower mountain</dt><dd class="k-bar" aria-hidden="true"><span style="width:60.0%"></span></dd><dd>48 in</dd></div></dl>
+    </div>
+  </section>
+
+  <section class="k-section" aria-labelledby="c-card">
+    <div class="k-head"><h2 class="k-h" id="c-card">Card and field</h2></div>
+    <div class="demo">
+      <p class="k-muted">A card is a photo, a title, one line and one action. A field is one input with its button.</p>
+      <a class="k-card kit-card" href="tickets.html"><img src="https://www.mtashland.com/wp-content/uploads/2026/04/DSC2007-1-2-1-scaled.jpg" alt="A young skier in goggles smiling on a snowy slope" loading="lazy" /><div class="k-card-body"><h3>Lift tickets</h3><p>Buy online before you drive up. Kids 6 and under ski free.</p><span class="k-link">Buy lift tickets</span></div></a>
+      <form class="k-field" style="max-width: 480px" data-kit-signup><label class="k-hidden" for="kit-email">Email address</label><input id="kit-email" type="email" placeholder="you@example.com" autocomplete="email" required /><button class="k-btn k-btn--solid" type="submit">Sign up</button></form>
+    </div>
+  </section>
+
+  <section class="k-section" aria-labelledby="c-box">
+    <div class="k-head"><h2 class="k-h" id="c-box">Box and buttons</h2></div>
+    <div class="demo">
+      <div class="k-box"><p class="k-strong">Sno-Park permit required</p><p>$6 for the day or $30 for the year, sold in the rental shop and the lodge.</p></div>
+      <div class="btns"><a class="k-btn k-btn--solid" href="http://www.tripcheck.com/">TripCheck road conditions</a><a class="k-btn" href="season-passes.html">Season passes</a><a class="k-link" href="trail-maps.html">Winter trail map</a></div>
+    </div>
+  </section>
+</div></div>
+</main>
+
+
+<footer class="k-foot">
+  <div class="k-wrap">
+    <div class="k-foot-links"><div><h2>The mountain</h2><ul><li><a href="report-headline.html">Mountain report</a></li><li><a href="webcams.html">Webcams</a></li><li><a href="trail-maps.html">Trail maps</a></li><li><a href="events.html#hours">Operating schedule</a></li></ul></div><div><h2>Tickets &amp; passes</h2><ul><li><a href="tickets.html">Lift tickets</a></li><li><a href="season-passes.html">Season passes</a></li><li><a href="tickets.html#groups">Group rates</a></li><li><a href="tickets.html#gift">Gift cards</a></li></ul></div><div><h2>Lessons &amp; rentals</h2><ul><li><a href="lessons.html">Lessons</a></li><li><a href="rentals.html">Rentals and tuning</a></li><li><a href="school-programs.html">School and youth groups</a></li></ul></div><div><h2>Plan your visit</h2><ul><li><a href="visit.html">Before you go</a></li><li><a href="getting-here.html">Getting here</a></li><li><a href="events.html">Events and hours</a></li><li><a href="trail-maps.html">Trail maps</a></li><li><a href="food.html">Food and drink</a></li><li><a href="safety.html">Safety</a></li><li><a href="uphill.html">Uphill access</a></li><li><a href="faq.html">FAQ</a></li></ul></div><div><h2>Summer</h2><ul><li><a href="summer.html">Things to do</a></li><li><a href="camps.html">Alpine Adventure Camps</a></li><li><a href="hiking.html">Hiking and running</a></li><li><a href="disc-golf.html">Disc golf</a></li><li><a href="weddings.html">Weddings and events</a></li></ul></div><div><h2>About</h2><ul><li><a href="about.html">Nonprofit ski area</a></li><li><a href="donate.html">Donate</a></li><li><a href="volunteer.html">Volunteer</a></li><li><a href="jobs.html">Employment</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div></div>
+    <div class="k-foot-base">
+      <div><span class="k-wordmark"><img src="https://www.mtashland.com/wp-content/uploads/2024/09/Mt.Ashland-Tagline-Website-Logo_2024.png" alt="Mt. Ashland" width="879" height="250" /></span>11 Mt. Ashland Ski Road, Ashland, OR 97520<br />(541) 482-2897<br />Snow phone (541) 482-2754<br />info@mtashland.com</div>
+      <div class="k-foot-small"><p class="k-actions"><a href="https://www.mtashland.com/terms-privacy/">Terms and privacy</a><a href="https://www.mtashland.com/web-accessibility-statement/">Accessibility</a></p>
+      <p>A design concept by Dayne Petera, dayne.design. Not the live site. Prices, run names and photos from mtashland.com. Conditions are sample data.</p></div>
+    </div>
+  </div>
+</footer>
+<nav class="k-quick" aria-label="Quick links"><a href="report-headline.html">Report</a><a href="webcams.html">Webcams</a><a href="tickets.html">Tickets</a></nav>
+
+<script src="site-alerts.js?v=0d2282c2"></script>
+<script src="report-kit.js?v=67616fb3"></script>
+<script src="dev-panel.js?v=3b1d5e6d"></script>
+</body>
+</html>

@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mountain report (Patrol) | Mt. Ashland</title>
+<meta name="description" content="A design concept for the Mt. Ashland mountain report, written in the language of the mountain's own signs. Conditions shown are sample data." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Overpass:wght@600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  /* Patrol: the mountain's own signs. Black and white plates, blaze orange for
+     closures and the one thing to act on, caution yellow for "opens later",
+     guide-sign green only for the road. */
+  :root {
+    color-scheme: light;
+    --black: #000;
+    --white: #fff;
+    --blaze: #ff5b14;
+    --blaze-deep: #e64a06;
+    --caution: #ffd21f;
+    --guide: #00704a;
+    --ground: #ededed;
+    --gray: #5a5a5a;
+    --trail-green: #00953f;
+    --trail-blue: #0057b8;
+
+    --sign: "Overpass", "Arial Narrow", sans-serif;
+    --max: 1320px;
+    --pad: clamp(16px, 4vw, 48px);
+    --hh: 72px;
+    --r: 16px;
+    --rim: 5px;
+    --line: 3px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--black);
+    font-family: "Atkinson Hyperlegible", system-ui, -apple-system, sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  button, input { font: inherit; color: inherit; }
+  h1, h2, h3, p, dl, dd, ul { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  :focus-visible { outline: 3px solid var(--blaze); outline-offset: 3px; border-radius: 6px; }
+  .plate-orange :focus-visible, .plate-white :focus-visible, .plate-yellow :focus-visible { outline-color: var(--black); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .nowrap { white-space: nowrap; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+
+  /* A sign plate: the plate color, then a thin rim line set in from the edge */
+  .plate {
+    --plate: var(--black); --rim-color: var(--white); --fg: var(--white);
+    position: relative; background: var(--plate); color: var(--fg); border-radius: var(--r);
+    box-shadow: inset 0 0 0 var(--rim) var(--plate), inset 0 0 0 calc(var(--rim) + var(--line)) var(--rim-color);
+    padding: clamp(20px, 2.4vw, 32px);
+  }
+  .plate-white { --plate: var(--white); --rim-color: var(--black); --fg: var(--black); }
+  .plate-orange { --plate: var(--blaze); --rim-color: var(--black); --fg: var(--black); }
+  .plate-yellow { --plate: var(--caution); --rim-color: var(--black); --fg: var(--black); }
+  .plate-green { --plate: var(--guide); --rim-color: var(--white); --fg: var(--white); }
+
+  .sign-h { font-family: var(--sign); font-weight: 900; line-height: 0.95; letter-spacing: -0.01em; }
+  .h2 { font-family: var(--sign); font-weight: 900; font-size: clamp(40px, 5.2vw, 72px); line-height: 0.95; letter-spacing: -0.015em; text-wrap: balance; }
+  .h3 { font-family: var(--sign); font-weight: 900; font-size: 28px; line-height: 1; letter-spacing: -0.01em; }
+  .small { font-size: 16px; line-height: 1.45; }
+  .muted { color: var(--gray); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 50px; padding: 0 22px; border-radius: 10px; border: 3px solid transparent;
+    font-family: var(--sign); font-weight: 800; font-size: 18px; line-height: 1; text-decoration: none; cursor: pointer;
+    background: none; white-space: nowrap;
+  }
+  .btn-sm { min-height: 42px; padding: 0 16px; font-size: 16px; }
+  .btn-blaze { background: var(--blaze); color: var(--black); }
+  .btn-blaze:hover { background: var(--blaze-deep); }
+  .btn-black { background: var(--black); color: var(--white); }
+  .btn-black:hover { background: #262626; }
+  .btn-white { background: var(--white); color: var(--black); }
+  .btn-white:hover { background: #e6e6e6; }
+  .btn-line { border-color: var(--black); color: var(--black); background: var(--white); }
+  .btn-line:hover { background: var(--black); color: var(--white); }
+  .btn-line-white { border-color: var(--white); color: var(--white); }
+  .btn-line-white:hover { background: var(--white); color: var(--black); }
+  .link { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+
+  /* Status chips: small plates. Open is white, opens later is caution yellow, closed is blaze. */
+  .chip { display: inline-flex; align-items: center; min-height: 30px; padding: 2px 10px 0; border-radius: 7px; font-family: var(--sign); font-weight: 800; font-size: 15px; line-height: 1; white-space: nowrap; background: var(--white); color: var(--black); }
+  .chip-later { background: var(--caution); }
+  .chip-closed { background: var(--blaze); }
+  .chip-dark { background: var(--black); color: var(--white); }
+
+  /* Concept ribbon */
+  .concept { background: var(--black); color: rgba(255, 255, 255, 0.72); font-size: 13px; line-height: 1.4; padding: 8px var(--pad); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 18px; text-align: center; }
+  .concept strong { color: var(--white); font-weight: 700; }
+  .versions { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+  .versions a { white-space: nowrap; padding: 3px 10px; border-radius: 999px; text-decoration: none; font-weight: 700; color: var(--white); }
+  .versions a:hover { background: rgba(255, 255, 255, 0.14); }
+  .versions span { padding: 3px 4px 3px 0; color: rgba(255, 255, 255, 0.55); }
+  .versions a[aria-current="page"] { background: var(--blaze); color: var(--black); }
+
+  /* Header: a white bar with a black edge, like the top of a sign */
+  .site-header { position: sticky; top: 0; z-index: 30; height: var(--hh); background: var(--white); border-bottom: 3px solid var(--black); }
+  .header-row { height: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; }
+  .wordmark { font-family: var(--sign); font-weight: 900; font-size: 28px; line-height: 1; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; }
+  .nav { display: flex; justify-content: center; gap: 26px; }
+  .nav a { font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap; text-underline-offset: 0.35em; text-decoration-thickness: 3px; }
+  .nav a:hover { text-decoration-line: underline; }
+  .nav a[aria-current="page"] { text-decoration-line: underline; text-decoration-color: var(--blaze); }
+  .header-actions { display: flex; align-items: center; gap: 10px; }
+  .header-buy { min-height: 44px; }
+  .menu-btn { display: none; min-height: 42px; padding: 0 16px; font-size: 16px; }
+
+  .menu { position: fixed; inset: 0; z-index: 40; background: var(--black); color: var(--white); display: flex; flex-direction: column; padding: 0 var(--pad) 32px; overflow-y: auto; }
+  .menu[hidden] { display: none; }
+  .menu-top { height: var(--hh); display: flex; align-items: center; justify-content: space-between; flex: none; }
+  .menu nav { display: grid; margin-top: 12px; }
+  .menu nav a { font-family: var(--sign); font-weight: 900; font-size: 40px; line-height: 1.15; letter-spacing: -0.015em; text-decoration: none; padding: 4px 0; }
+  .menu .menu-foot { margin-top: auto; padding-top: 32px; display: grid; gap: 12px; }
+
+  /* The trailhead board: one big black plate holding the day at a glance */
+  .trailhead { padding: clamp(20px, 3vw, 40px) 0 0; }
+  .board { padding: clamp(22px, 3vw, 40px); }
+  .board-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px 32px; margin-bottom: clamp(18px, 2.2vw, 28px); }
+  .board h1 { font-family: var(--sign); font-weight: 900; font-size: clamp(54px, 7.4vw, 112px); line-height: 0.88; letter-spacing: -0.025em; }
+  .board h1 span { display: block; font-size: 0.34em; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 0.18em; color: rgba(255, 255, 255, 0.72); }
+  .open-plate { display: grid; grid-template-columns: auto auto; align-items: center; gap: 4px 18px; padding: 16px 22px 14px 18px; --r: 12px; --rim: 4px; }
+  .open-plate .word { grid-row: 1 / 3; font-family: var(--sign); font-weight: 900; font-size: clamp(40px, 4vw, 58px); line-height: 0.8; letter-spacing: -0.02em; padding-top: 6px; }
+  .open-plate .hours { font-family: var(--sign); font-weight: 800; font-size: 21px; line-height: 1.05; text-wrap: balance; }
+  .open-plate .updated { font-size: 14px; color: var(--gray); }
+
+  .board-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 18px); }
+  .board-grid > * { --r: 12px; --rim: 4px; }
+  .snow { grid-column: span 5; display: flex; flex-direction: column; }
+  .depth { grid-column: span 4; }
+  .now { grid-column: span 3; display: flex; flex-direction: column; }
+  .lifts { grid-column: span 8; }
+  .runs-plate { grid-column: span 4; display: flex; flex-direction: column; }
+  .plate-title { font-family: var(--sign); font-weight: 900; font-size: 24px; line-height: 1; letter-spacing: -0.01em; }
+  .plate-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .plate-head .count { font-family: var(--sign); font-weight: 800; font-size: 16px; white-space: nowrap; }
+
+  .snow-figs { margin-top: 14px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px clamp(20px, 2.4vw, 36px); align-items: end; }
+  .snow-big { grid-row: 1 / 3; display: flex; flex-direction: column; }
+  .snow-big dt { order: 2; }
+  .snow-big dd { padding-top: 0.06em; font-family: var(--sign); font-weight: 900; font-size: clamp(120px, 13vw, 200px); line-height: 0.8; letter-spacing: -0.04em; white-space: nowrap; }
+  .snow-big dd small, .snow-side dd small, .now-temp small, .mile dd small { font-size: 0.32em; font-weight: 800; letter-spacing: 0; margin-left: 0.08em; }
+  .snow-big dt { margin-top: 12px; font-weight: 700; font-size: 16px; }
+  .snow-side { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0; border-top: 3px solid var(--black); }
+  .snow-side dt { font-weight: 700; font-size: 16px; }
+  .snow-side dd { font-family: var(--sign); font-weight: 900; font-size: clamp(36px, 3.2vw, 48px); line-height: 0.9; letter-spacing: -0.02em; white-space: nowrap; }
+  .snow .credit { margin-top: auto; padding-top: 16px; font-size: 14px; font-weight: 700; }
+
+  /* Snow depth as a mileage sign: places on the left, numbers on the right */
+  .miles { margin-top: 12px; }
+  .mile { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 10px 0; border-top: 2px solid rgba(255, 255, 255, 0.28); }
+  .mile:first-child { border-top: 0; }
+  .mile dt { font-family: var(--sign); font-weight: 800; font-size: clamp(20px, 1.8vw, 25px); line-height: 1.05; }
+  .mile dd { font-family: var(--sign); font-weight: 900; font-size: clamp(40px, 3.6vw, 54px); line-height: 0.9; letter-spacing: -0.02em; white-space: nowrap; }
+
+  .now-temp { margin-top: 14px; font-family: var(--sign); font-weight: 900; font-size: clamp(76px, 7vw, 108px); line-height: 0.78; letter-spacing: -0.04em; white-space: nowrap; }
+  .now dl { margin-top: 16px; display: grid; gap: 6px; }
+  .now dl div { display: flex; justify-content: space-between; gap: 10px; font-size: 16px; }
+  .now dt { color: rgba(255, 255, 255, 0.75); }
+  .now dd { font-weight: 700; text-align: right; }
+  .now dd small { display: block; font-weight: 400; font-size: 14px; color: rgba(255, 255, 255, 0.75); }
+  .now .credit { margin-top: auto; padding-top: 14px; font-size: 14px; color: rgba(255, 255, 255, 0.62); }
+
+  .lift-grid { margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; }
+  .lift-grid li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 2px solid rgba(255, 255, 255, 0.28); }
+  .lift-name { font-family: var(--sign); font-weight: 900; font-size: 24px; line-height: 1; letter-spacing: -0.01em; }
+  .lift-name small { display: block; margin-top: 4px; font-family: "Atkinson Hyperlegible", sans-serif; font-weight: 400; font-size: 14px; letter-spacing: 0; color: rgba(255, 255, 255, 0.7); }
+
+  .runs-plate .big { margin-top: 10px; font-family: var(--sign); font-weight: 900; font-size: clamp(70px, 6.4vw, 100px); line-height: 0.8; letter-spacing: -0.04em; white-space: nowrap; }
+  .runs-plate .big small { font-size: 0.42em; letter-spacing: -0.01em; }
+  .runs-plate p { margin-top: 8px; font-weight: 700; font-size: 17px; }
+  .runs-plate .btn { margin-top: auto; align-self: flex-start; }
+  .runs-plate .btn-wrap { margin-top: auto; padding-top: 16px; }
+
+  .board-foot { margin-top: clamp(14px, 1.8vw, 20px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 14px; color: rgba(255, 255, 255, 0.68); }
+
+  /* Two posts under the board, so it stands like a trailhead sign */
+  .posts { display: flex; justify-content: space-between; padding: 0 12%; height: 30px; }
+  .posts span { width: 22px; background: var(--black); }
+
+  /* Sections */
+  .band { padding: clamp(48px, 6vw, 84px) 0; scroll-margin-top: var(--hh); }
+  .band + .band { padding-top: 0; }
+  .band-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 24px; margin-bottom: clamp(20px, 2.6vw, 32px); }
+
+  /* Note from the mountain */
+  .note { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px 32px; }
+  .note .from { font-weight: 700; font-size: 16px; color: var(--gray); }
+  .note h2 { margin-top: 4px; font-family: var(--sign); font-weight: 900; font-size: clamp(30px, 3.2vw, 44px); line-height: 1; letter-spacing: -0.015em; }
+  .note p:last-child { margin-top: 8px; max-width: 62ch; }
+
+  /* Runs: a trail junction per terrain area */
+  .runs-total { font-family: var(--sign); font-weight: 800; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.1; margin-top: 6px; }
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-bottom: 18px; }
+  .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+  .seg button { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 3px solid var(--black); background: var(--white); font-family: var(--sign); font-weight: 800; font-size: 16px; cursor: pointer; }
+  .seg button:hover { background: #f4f4f4; }
+  .seg button[aria-pressed="true"] { background: var(--black); color: var(--white); }
+  .seg button:focus-visible { outline-color: var(--blaze); }
+  /* Trail markers sit on a small white plate, so they read on a pressed (black) button too */
+  .mark { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 5px; border-radius: 5px; background: var(--white); box-shadow: inset 0 0 0 1.5px var(--black); }
+  .check { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; font-size: 16px; cursor: pointer; }
+  .check input { width: 22px; height: 22px; accent-color: var(--black); margin: 0; }
+  .shown { font-size: 16px; color: var(--gray); }
+
+  .sym { display: inline-block; flex: none; position: relative; width: 16px; height: 16px; }
+  .sym-gc { border-radius: 50%; background: var(--trail-green); }
+  .sym-bs { width: 15px; height: 15px; background: var(--trail-blue); }
+  .sym-bd::before, .sym-dd::before, .sym-dd::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; background: var(--black); rotate: 45deg; }
+  .sym-dd { width: 30px; }
+  .sym-dd::after { left: 16px; }
+
+  .pods { display: grid; gap: 16px; }
+  .pod-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 20px; margin-bottom: 8px; }
+  .pod-head h3 { font-family: var(--sign); font-weight: 900; font-size: clamp(28px, 2.6vw, 36px); line-height: 1; letter-spacing: -0.015em; }
+  .served { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 10px; }
+  .served .chip { border: 2px solid var(--black); min-height: 30px; }
+  .pod-count { font-family: var(--sign); font-weight: 800; font-size: 18px; white-space: nowrap; }
+  .run-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); column-gap: 28px; }
+  .run { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 50px; border-bottom: 2px solid #d9d9d9; }
+  .run[hidden] { display: none; }
+  .run .name { font-family: var(--sign); font-weight: 800; font-size: 19px; line-height: 1.1; }
+  .run .state { font-family: var(--sign); font-weight: 800; font-size: 15px; }
+  .run.closed .name { color: var(--gray); }
+  .pod-empty { padding: 12px 0; color: var(--gray); font-size: 16px; }
+  .pod-empty[hidden] { display: none; }
+
+  /* Road and the snow surface */
+  .road-row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; align-items: stretch; }
+  .road { display: grid; gap: 18px; align-content: start; }
+  .road .kicker { font-family: var(--sign); font-weight: 800; font-size: 20px; color: rgba(255, 255, 255, 0.85); }
+  .road h3 { margin-top: 6px; font-family: var(--sign); font-weight: 900; font-size: clamp(40px, 4.4vw, 64px); line-height: 0.92; letter-spacing: -0.02em; text-wrap: balance; }
+  .road .copy { display: grid; gap: 16px; }
+  .road .copy p { max-width: 56ch; color: rgba(255, 255, 255, 0.92); }
+  .road .copy .permit { --r: 10px; --rim: 3px; --line: 2px; padding: 16px 20px; font-size: 16px; color: var(--black); max-width: none; }
+  .road .btn { justify-self: start; }
+
+  .facts div { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 13px 0; border-top: 2px solid #d9d9d9; }
+  .facts div:first-child { border-top: 0; padding-top: 4px; }
+  .facts dt { font-weight: 700; font-size: 17px; }
+  .facts dd { text-align: right; }
+  .facts .val { font-family: var(--sign); font-weight: 800; font-size: 18px; white-space: nowrap; }
+  .surface { display: flex; flex-direction: column; }
+  .surface .plate-title { margin-bottom: 12px; font-size: 30px; }
+  .surface .link { margin-top: auto; padding-top: 16px; font-size: 16px; }
+
+  /* Weather ahead + webcams */
+  .weather { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.25fr); gap: 16px; }
+  .period { display: flex; flex-direction: column; --r: 12px; --rim: 4px; }
+  .period .when { font-family: var(--sign); font-weight: 900; font-size: 24px; line-height: 1; }
+  .period .temp { margin-top: 18px; font-family: var(--sign); font-weight: 900; font-size: clamp(64px, 5.6vw, 88px); line-height: 0.78; letter-spacing: -0.04em; }
+  .period .hl { margin-top: 8px; font-weight: 700; font-size: 15px; color: var(--gray); }
+  .period .sky { margin-top: auto; padding-top: 16px; font-weight: 700; font-size: 17px; }
+  .period.snowing { --plate: var(--black); --rim-color: var(--white); --fg: var(--white); }
+  .period.snowing .hl { color: rgba(255, 255, 255, 0.7); }
+  .cams { display: flex; flex-direction: column; text-decoration: none; padding: 0; overflow: hidden; --r: 12px; }
+  .cams .photo { position: relative; flex: 1; min-height: 160px; margin: calc(var(--rim) + var(--line) + 8px); margin-bottom: 0; border-radius: 6px; overflow: hidden; }
+  .cams .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cams .body { padding: 16px 22px 22px; }
+  .cams h3 { font-family: var(--sign); font-weight: 900; font-size: 28px; line-height: 1; }
+  .cams p { margin-top: 6px; font-size: 16px; color: rgba(255, 255, 255, 0.8); }
+  .cams .go { display: inline-block; margin-top: 10px; font-weight: 700; font-size: 16px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+  .cams:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.15em; }
+  .weather-foot { margin-top: 14px; font-size: 15px; }
+
+  /* Uphill and off-hours access: a regulatory sign, white with a black rim */
+  .uphill { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 56px); align-items: start; padding: clamp(26px, 4vw, 52px); }
+  .uphill .status-row { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .uphill .status-row .chip { min-height: 36px; font-size: 18px; padding: 3px 14px 0; }
+  .uphill .lead { margin-top: 14px; max-width: 46ch; }
+  .uphill .actions { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .policy details { border-top: 3px solid var(--black); }
+  .policy details:last-child { border-bottom: 3px solid var(--black); }
+  .policy summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-family: var(--sign); font-weight: 900; font-size: 26px; line-height: 1; letter-spacing: -0.01em; }
+  .policy summary::-webkit-details-marker { display: none; }
+  .policy summary::after { content: "+"; font-weight: 800; font-size: 30px; line-height: 1; }
+  .policy details[open] summary::after { content: "\2212"; }
+  .policy .text { padding-bottom: 20px; display: grid; gap: 12px; font-size: 17px; }
+
+  /* Footer */
+  .site-footer { background: var(--black); color: var(--white); padding: clamp(48px, 6vw, 80px) 0 40px; }
+  .signup { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px 32px; align-items: center; padding: clamp(24px, 4vw, 44px); }
+  .signup h2 { font-family: var(--sign); font-weight: 900; font-size: clamp(34px, 3.8vw, 52px); line-height: 0.95; letter-spacing: -0.015em; }
+  .signup p { color: var(--gray); margin-top: 10px; }
+  .signup form { display: flex; gap: 10px; }
+  .signup label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .signup input { flex: 1; min-width: 0; min-height: 54px; padding: 0 18px; border-radius: 10px; border: 3px solid var(--black); background: var(--white); color: var(--black); font-size: 17px; }
+  .signup .btn { min-height: 54px; }
+  .signup-done { font-weight: 700; }
+  .foot-links { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px; padding: clamp(40px, 5vw, 56px) 0; }
+  .foot-links h3 { font-family: var(--sign); font-weight: 900; font-size: 21px; margin-bottom: 12px; }
+  .foot-links li + li { margin-top: 8px; }
+  .foot-links a { color: rgba(255, 255, 255, 0.72); text-decoration: none; font-size: 16px; }
+  .foot-links a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 0.2em; }
+  .foot-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; padding-top: 28px; border-top: 2px solid rgba(255, 255, 255, 0.24); color: rgba(255, 255, 255, 0.62); font-size: 15px; line-height: 1.55; }
+  .foot-base .wordmark { color: var(--white); font-size: 26px; display: block; margin-bottom: 8px; }
+
+  @media (max-width: 1180px) {
+    .nav { display: none; }
+    .menu-btn { display: inline-flex; }
+    .header-row { grid-template-columns: auto auto; justify-content: space-between; gap: 12px; }
+    .snow { grid-column: span 7; }
+    .depth { grid-column: span 5; }
+    .now { grid-column: span 5; }
+    .runs-plate { grid-column: span 7; }
+    .lifts { grid-column: 1 / -1; }
+    .weather { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .weather .cams { grid-column: 1 / -1; flex-direction: row; }
+    .weather .cams .photo { flex: 0 0 42%; min-height: 200px; margin-bottom: calc(var(--rim) + var(--line) + 8px); margin-right: 0; }
+    .weather .cams .body { align-self: center; padding: 22px 26px; }
+    .foot-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 900px) {
+    .board-grid > .snow, .board-grid > .depth, .board-grid > .now, .board-grid > .runs-plate, .board-grid > .lifts { grid-column: 1 / -1; }
+    .lift-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .road-row, .uphill, .signup { grid-template-columns: minmax(0, 1fr); }
+    .note { grid-template-columns: minmax(0, 1fr); }
+    .note .btn { justify-self: start; }
+    .posts { padding: 0 18%; }
+  }
+  @media (max-width: 700px) {
+    .weather { grid-template-columns: minmax(0, 1fr); }
+    .weather .cams { flex-direction: column; }
+    .weather .cams .photo { flex: none; aspect-ratio: 16 / 9; min-height: 0; margin-bottom: 0; margin-right: calc(var(--rim) + var(--line) + 8px); }
+    .period { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "when temp" "sky temp" "hl temp"; align-items: center; column-gap: 16px; }
+    .period .when { grid-area: when; }
+    .period .temp { grid-area: temp; margin-top: 0; font-size: 64px; }
+    .period .hl { grid-area: hl; margin-top: 2px; }
+    .period .sky { grid-area: sky; padding-top: 6px; margin-top: 0; }
+  }
+  @media (max-width: 600px) {
+    :root { --hh: 62px; --r: 14px; --rim: 4px; }
+    body { font-size: 17px; }
+    .wordmark { font-size: 24px; }
+    .header-buy { min-height: 38px; padding: 0 12px; font-size: 15px; }
+    .header-actions { gap: 6px; }
+    .menu-btn { min-height: 38px; padding: 0 12px; font-size: 15px; }
+    .trailhead .wrap { padding: 0 10px; }
+    .board { padding: 20px 16px; }
+    .board h1 { font-size: 15vw; }
+    .open-plate { width: 100%; }
+    .board-grid > * { padding: 18px 16px; }
+    .snow-big dd { font-size: 33vw; }
+    .snow-figs { grid-template-columns: minmax(0, 1fr); }
+    .snow-big { grid-row: auto; margin-bottom: 10px; }
+    .lift-grid { grid-template-columns: minmax(0, 1fr); }
+    .lift-name { font-size: 22px; }
+    .posts span { width: 16px; }
+    .seg button { min-height: 42px; padding: 0 11px; font-size: 15px; }
+    .run-grid { grid-template-columns: minmax(0, 1fr); }
+    .policy summary { font-size: 23px; }
+    .signup form { flex-direction: column; }
+    .foot-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 380px) {
+    .header-row { gap: 8px; }
+    .wordmark { font-size: 20px; }
+    .header-buy, .menu-btn { padding: 0 9px; font-size: 14px; border-width: 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+<style id="today-style">[data-today] { white-space: normal !important; } #events { scroll-margin-top: calc(var(--hh) + 24px); } #events-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } @media (max-width: 760px) { #events-grid { grid-template-columns: minmax(0, 1fr); } } .status-closed::before, .status[data-today="closed"]::before { background: transparent !important; box-shadow: inset 0 0 0 2px currentColor; }</style>
+</head>
+<body>
+
+<div class="concept">
+  <p><strong>A design concept for Mt. Ashland</strong> by Dayne Petera. Conditions shown are sample data.</p>
+</div>
+
+<header class="site-header" id="top">
+  <div class="wrap header-row">
+    <a class="wordmark" href="scoreboard.html">Mt. Ashland</a>
+    <nav class="nav" aria-label="Main">
+      <a href="report-patrol.html" aria-current="page">Mountain report</a>
+      <a href="scoreboard.html#plan">Tickets &amp; passes</a>
+      <a href="scoreboard.html#plan">Lessons &amp; rentals</a>
+      <a href="scoreboard.html#mountain">The mountain</a>
+      <a href="scoreboard.html#support">Support</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-blaze header-buy" href="scoreboard.html#plan">Buy tickets</a>
+      <button class="btn btn-line menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <div class="menu-top">
+    <span class="wordmark">Mt. Ashland</span>
+    <button class="btn btn-line-white btn-sm menu-close" type="button">Close</button>
+  </div>
+  <nav aria-label="Main">
+    <a href="report-patrol.html">Mountain report</a>
+    <a href="scoreboard.html#plan">Tickets &amp; passes</a>
+    <a href="scoreboard.html#plan">Lessons &amp; rentals</a>
+    <a href="scoreboard.html#mountain">The mountain</a>
+    <a href="scoreboard.html#other">Summer &amp; events</a>
+    <a href="scoreboard.html#support">Support the mountain</a>
+    <a href="scoreboard.html#info">Getting here</a>
+  </nav>
+  <div class="menu-foot">
+    <a class="btn btn-blaze" href="scoreboard.html#plan">Buy lift tickets</a>
+    <p class="small" style="color: rgba(255,255,255,.75)">11 Mt. Ashland Ski Road, Ashland, Oregon</p>
+  </div>
+</div>
+
+<main>
+  <!-- The trailhead board: the day at a glance on one sign -->
+  <section class="trailhead" aria-labelledby="report-title">
+    <div class="wrap">
+      <div class="plate board">
+        <div class="board-top">
+          <h1 id="report-title"><span>Mt. Ashland</span>Mountain report</h1>
+          <div class="plate plate-white open-plate">
+            <span class="word" data-today="open" data-word>Open</span>
+            <span class="hours" data-today="open" data-hours>Today, 9 AM to 4 PM</span>
+            <span class="updated">Sample report, updated today at 7:00 AM</span>
+          </div>
+        </div>
+
+        <div class="board-grid">
+          <section class="plate plate-orange snow" aria-labelledby="snow-title">
+            <h2 class="plate-title" id="snow-title">New snow</h2>
+            <dl class="snow-figs">
+              <div class="snow-big"><dt>Last 24 hours</dt><dd>9<small>in</small></dd></div>
+              <div class="snow-side"><dt>Last 7 days</dt><dd>22<small>in</small></dd></div>
+              <div class="snow-side"><dt>This season</dt><dd>118<small>in</small></dd></div>
+            </dl>
+            <p class="credit">Snow report sponsored by KDRV NewsWatch 12</p>
+          </section>
+
+          <section class="plate depth" aria-labelledby="depth-title">
+            <h2 class="plate-title" id="depth-title">Snow depth</h2>
+            <dl class="miles">
+              <div class="mile"><dt>Lower mountain</dt><dd>48<small>in</small></dd></div>
+              <div class="mile"><dt>Mid-mountain</dt><dd>61<small>in</small></dd></div>
+              <div class="mile"><dt>Summit</dt><dd>74<small>in</small></dd></div>
+            </dl>
+          </section>
+
+          <section class="plate now" aria-labelledby="now-title">
+            <h2 class="plate-title" id="now-title">Weather station</h2>
+            <p class="now-temp" aria-label="Temperature 24 degrees Fahrenheit">24<small>°F</small></p>
+            <dl>
+              <div><dt>Wind</dt><dd>12 mph<small>From the southwest</small></dd></div>
+              <div><dt>Humidity</dt><dd>86%</dd></div>
+            </dl>
+            <p class="credit">Weather station sponsored by True South Solar</p>
+          </section>
+
+          <section class="plate lifts" aria-labelledby="lifts-title">
+            <div class="plate-head"><h2 class="plate-title" id="lifts-title">Lifts</h2><span class="count">5 of 6 running</span></div>
+            <ul class="lift-grid">
+              <li><span class="lift-name">First Act<small>Learning carpet</small></span><span class="chip">Open</span></li>
+              <li><span class="lift-name">Sonnet<small>Triple chair, easiest terrain</small></span><span class="chip">Open</span></li>
+              <li><span class="lift-name">Lithia<small>Triple chair</small></span><span class="chip">Open</span></li>
+              <li><span class="lift-name">Comer<small>Triple chair</small></span><span class="chip">Open</span></li>
+              <li><span class="lift-name">Windsor<small>Double chair</small></span><span class="chip">Open</span></li>
+              <li><span class="lift-name">Ariel<small>Double chair</small></span><span class="chip chip-later">Opens 10:30</span></li>
+            </ul>
+          </section>
+
+          <section class="plate plate-white runs-plate" aria-labelledby="runs-plate-title">
+            <h2 class="plate-title" id="runs-plate-title">Runs</h2>
+            <p class="big" id="runs-big"></p>
+            <p>open today</p>
+            <div class="btn-wrap"><a class="btn btn-black" href="#runs">See every run</a></div>
+          </section>
+        </div>
+
+        <div class="board-foot">
+          <p>Updated at 7 AM every day the mountain is open, and whenever conditions change.</p>
+          <p>The mountain report is brought to you by Lithia Motors through Lithia4Kids.</p>
+        </div>
+      </div>
+      <div class="posts" aria-hidden="true"><span></span><span></span></div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="note-title">
+    <div class="wrap">
+      <div class="plate plate-white note">
+        <div>
+          <p class="from">A note from the mountain</p>
+          <h2 id="note-title">Season passes now print at the ski area</h2>
+          <p>Once the season starts, passes are printed only at the ski area. Gift cards for lift tickets, lessons and rentals are sold online and in person.</p>
+        </div>
+        <a class="btn btn-blaze" href="scoreboard.html#plan">Season passes</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="runs" aria-labelledby="runs-title">
+    <div class="wrap">
+      <div class="band-head">
+        <div>
+          <h2 class="h2" id="runs-title">Runs</h2>
+          <p class="runs-total" id="runs-total"></p>
+        </div>
+        <a class="btn btn-line btn-sm" href="scoreboard.html#mountain">Winter trail map</a>
+      </div>
+      <div class="filters">
+        <div class="seg" role="group" aria-label="Difficulty">
+          <button type="button" data-diff="all" aria-pressed="true">All runs</button>
+          <button type="button" data-diff="gc" aria-pressed="false"><span class="mark" aria-hidden="true"><span class="sym sym-gc" aria-hidden="true"></span></span>Easiest</button>
+          <button type="button" data-diff="bs" aria-pressed="false"><span class="mark" aria-hidden="true"><span class="sym sym-bs" aria-hidden="true"></span></span>More difficult</button>
+          <button type="button" data-diff="bd" aria-pressed="false"><span class="mark" aria-hidden="true"><span class="sym sym-bd" aria-hidden="true"></span></span>Most difficult</button>
+          <button type="button" data-diff="dd" aria-pressed="false"><span class="mark" aria-hidden="true"><span class="sym sym-dd" aria-hidden="true"></span></span>Experts only</button>
+        </div>
+        <label class="check"><input type="checkbox" id="open-only" /> Open runs only</label>
+        <span class="shown" id="shown" aria-live="polite"></span>
+      </div>
+      <div class="pods" id="pods"></div>
+    </div>
+  </section>
+
+  <section class="band" id="road" aria-labelledby="road-title">
+    <div class="wrap road-row">
+      <article class="plate plate-green road" aria-labelledby="road-title">
+        <div>
+          <p class="kicker">Access road</p>
+          <h3 id="road-title">Plowed this morning</h3>
+        </div>
+        <div class="copy">
+          <p>Carry chains or traction tires. ODOT maintains the road, so check TripCheck for chain requirements before you drive up.</p>
+          <a class="btn btn-white btn-sm" href="http://www.tripcheck.com/">TripCheck road conditions</a>
+          <p class="plate plate-white permit">Sno-Park permit required: $6 for the day or $30 for the year, sold in the rental shop and the lodge.</p>
+        </div>
+      </article>
+
+      <article class="plate plate-white surface" aria-labelledby="surface-title">
+        <h3 class="plate-title" id="surface-title">On the snow</h3>
+        <dl class="facts">
+          <div><dt>Ski surface</dt><dd><span class="val">Packed powder</span></dd></div>
+          <div><dt>Rogue Terrain Parks</dt><dd><span class="chip chip-dark">Open</span></dd></div>
+          <div><dt>Uphill access</dt><dd><span class="chip chip-dark">Open</span></dd></div>
+          <div><dt>Youth program closures</dt><dd><span class="val">None today</span></dd></div>
+        </dl>
+        <a class="link" href="#uphill">Uphill and off-hours policy</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="band" id="weather" aria-labelledby="weather-title">
+    <div class="wrap">
+      <div class="band-head">
+        <h2 class="h2" id="weather-title">Weather ahead</h2>
+        <a class="link" href="#weather">Detailed forecast</a>
+      </div>
+      <div class="weather">
+        <article class="plate plate-white period">
+          <h3 class="when">This afternoon</h3>
+          <p class="temp">27°</p>
+          <p class="hl">High</p>
+          <p class="sky">Partly sunny</p>
+        </article>
+        <article class="plate plate-white period">
+          <h3 class="when">Tonight</h3>
+          <p class="temp">15°</p>
+          <p class="hl">Low</p>
+          <p class="sky">Partly cloudy</p>
+        </article>
+        <article class="plate period snowing">
+          <h3 class="when">Tomorrow</h3>
+          <p class="temp">25°</p>
+          <p class="hl">High</p>
+          <p class="sky">Snow likely, 3 to 5 in</p>
+        </article>
+        <a class="plate cams" href="#weather">
+          <div class="photo"><img src="https://www.mtashland.com/wp-content/uploads/2020/06/Mt.-Ashland-Lodge_2560px.jpg" alt="The Mt. Ashland lodge in deep snow beside the lift" loading="lazy" /></div>
+          <div class="body">
+            <h3>Webcams</h3>
+            <p>See the lodge and Comer cams before you drive up.</p>
+            <span class="go">Open the webcams</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="uphill" aria-labelledby="uphill-title">
+    <div class="wrap">
+      <div class="plate plate-white uphill">
+        <div>
+          <h2 class="h2" id="uphill-title">Uphill and <span class="nowrap">off-hours</span> access</h2>
+          <div class="status-row"><span class="chip chip-dark">Open</span><span class="small">Uphill access is open</span></div>
+          <p class="lead">Outside the winter season and outside operating hours, the ski area is uncontrolled and unpatrolled, and unmarked hazards may exist. In an emergency, call 911.</p>
+          <div class="actions">
+            <a class="btn btn-black" href="#uphill">Read the full policy</a>
+            <a class="btn btn-line" href="#weather">Check the weather</a>
+          </div>
+        </div>
+        <div class="policy">
+          <details>
+            <summary>Please note</summary>
+            <div class="text">
+              <p>Outside of the winter operating season and outside of designated operating hours, Mt. Ashland Ski Area is uncontrolled and unpatrolled, and unmarked hazards may exist. Individuals accessing the mountain do so at their own risk and should plan accordingly. In the event of an emergency, call 911.</p>
+              <p>Some expenses incurred while utilizing ski area equipment and supplies used in lost skier searches are compensable under county law, and such restitution will be pursued by the ski area.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Closures</summary>
+            <div class="text">
+              <p>Mt. Ashland Ski Area personnel reserve the right to close uphill access and designated areas within the ski area's permit boundary at any time and for any reason.</p>
+              <p>Closures may be indicated by, but are not limited to, signage, rope lines, active grooming operations (including winch-cat grooming), mountain maintenance, special events, and avalanche mitigation work.</p>
+              <p>For the safety of our guests and employees, all closures must be respected, regardless of the time of day or season. Entering a closed area or run may result in the loss of skiing and snowboarding privileges.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Sledding and features</summary>
+            <div class="text">
+              <p>Sledding is not allowed at the ski area at any time.</p>
+              <p>Please don't bring your own features onto Mt. Ashland slopes.</p>
+              <p>Failure to comply with any aspect of this policy, including requests of ski patrol or other mountain personnel, may result in suspension or loss of ski and ride privileges or referral to law enforcement.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="plate plate-white signup">
+      <div>
+        <h2>Mountain news by email</h2>
+        <p>Opening day, events and pass sales.</p>
+      </div>
+      <form id="signup">
+        <label for="email">Email address</label>
+        <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+        <button class="btn btn-blaze" type="submit">Sign up</button>
+      </form>
+    </div>
+    <div class="foot-links">
+      <div><h3>The mountain</h3><ul><li><a href="report-patrol.html">Mountain report</a></li><li><a href="#weather">Webcams</a></li><li><a href="scoreboard.html#mountain">Trail maps</a></li><li><a href="scoreboard.html#report">Operating schedule</a></li><li><a href="#uphill">Uphill policy</a></li></ul></div>
+      <div><h3>Tickets &amp; passes</h3><ul><li><a href="scoreboard.html#plan">Lift tickets</a></li><li><a href="scoreboard.html#plan">Season passes</a></li><li><a href="scoreboard.html#plan">Gold passes</a></li><li><a href="scoreboard.html#plan">Gift cards</a></li></ul></div>
+      <div><h3>Learn</h3><ul><li><a href="scoreboard.html#plan">Group lessons</a></li><li><a href="scoreboard.html#plan">Private lessons</a></li><li><a href="scoreboard.html#plan">School programs</a></li><li><a href="scoreboard.html#plan">Rentals</a></li></ul></div>
+      <div><h3>Summer</h3><ul><li><a href="scoreboard.html#other">Hiking</a></li><li><a href="scoreboard.html#other">Disc golf</a></li><li><a href="scoreboard.html#other">Camps</a></li><li><a href="scoreboard.html#other">Events</a></li><li><a href="scoreboard.html#other">Weddings</a></li></ul></div>
+      <div><h3>About</h3><ul><li><a href="scoreboard.html#support">Nonprofit</a></li><li><a href="scoreboard.html#support">Donate</a></li><li><a href="scoreboard.html#support">Volunteer</a></li><li><a href="scoreboard.html#support">Employment</a></li><li><a href="scoreboard.html#info">Contact</a></li></ul></div>
+    </div>
+    <div class="foot-base">
+      <div><span class="wordmark">Mt. Ashland</span>11 Mt. Ashland Ski Road, Ashland, Oregon<br />Business office: 693 Washington Street, Suite A, Ashland</div>
+      <div style="max-width: 44ch">A design concept by Dayne Petera, dayne.design. Not the live site.<br />Run names, difficulties and sponsors from mtashland.com. Conditions are sample data.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  /* Runs and difficulty from the Mt. Ashland trail report (the icons, not their alt text).
+     gc easiest, bs more difficult, bd most difficult, dd experts only.
+     A third value of 1 marks a closure in the sample report. */
+  const pods = [
+    { name: 'Sonnet and Lithia', lifts: [['Sonnet', 'Open'], ['Lithia', 'Open']], runs: [
+      ['Sonnet', 'gc'], ['Blossom', 'gc'], ['Bumblebee', 'bs'], ['Lupine', 'bs'], ['Poma', 'bs', 1] ] },
+    { name: 'Comer and Windsor', lifts: [['Comer', 'Open'], ['Windsor', 'Open']], runs: [
+      ['Aisle One', 'bs'], ["Doug's Way", 'bs'], ['Upper Juliet', 'bd'], ['Lower Juliet', 'bs'], ['Mercutio', 'bd'],
+      ['Upper Romeo', 'bd'], ['Lower Romeo', 'bs'], ["Dan's Slot", 'bs'], ['Titus', 'bd'], ['Windsor Chairline', 'bd'],
+      ['Upper Bottom', 'bd'], ['Lower Bottom', 'bs'], ['Betwixt', 'bs'], ['Avon', 'bs'], ['Lower Tempest', 'bs'],
+      ['Brutus', 'bd'], ['Lower Winter', 'bs'] ] },
+    { name: 'Ariel', lifts: [['Ariel', 'Opens 10:30']], runs: [
+      ['Ado', 'bd'], ['Ariel Chairline', 'bd'], ['Balcony', 'bd'], ['Birnam Wood', 'bd'], ['Pistol', 'bd'],
+      ['Coolwater', 'bd'], ['Upper Winter', 'bd'], ['Upper Tempest', 'bd'], ['Upper Dream', 'bs'], ['Lower Dream', 'bs'],
+      ['West Dream', 'bs'], ['Caliban', 'bs'], ['Rodgers Way', 'bs'], ["Wong's", 'bd'],
+      ['Chute 1', 'dd', 1], ['Chute 2', 'dd', 1], ['Chute 3', 'dd', 1], ['Chute 4', 'dd', 1], ['Chute 5', 'dd', 1],
+      ['2nd Bowl', 'bd', 1], ['Moraine Glade', 'bd', 1] ] },
+  ];
+  const label = { gc: 'Easiest', bs: 'More difficult', bd: 'Most difficult', dd: 'Experts only' };
+  const podsEl = document.getElementById('pods');
+  let total = 0, open = 0;
+  pods.forEach(p => {
+    const podOpen = p.runs.filter(r => !r[2]).length;
+    total += p.runs.length; open += podOpen;
+    const card = document.createElement('article');
+    card.className = 'plate plate-white pod';
+    const served = p.lifts.map(([n, s]) => `<span class="chip${s === 'Open' ? '' : ' chip-later'}">${n} ${s === 'Open' ? 'open' : s.toLowerCase()}</span>`).join('');
+    card.innerHTML = `<div class="pod-head"><div><h3>${p.name}</h3><div class="served">${served}</div></div>` +
+      `<span class="pod-count">${podOpen} of ${p.runs.length} open</span></div>`;
+    const ul = document.createElement('ul');
+    ul.className = 'run-grid';
+    p.runs.forEach(([name, diff, closed]) => {
+      const li = document.createElement('li');
+      li.className = 'run' + (closed ? ' closed' : '');
+      li.dataset.diff = diff;
+      if (!closed) li.dataset.open = '';
+      li.innerHTML = `<span class="sym sym-${diff}" role="img" aria-label="${label[diff]}"></span><span class="name">${name}</span>` +
+        (closed ? '<span class="chip chip-closed state">Closed</span>' : '<span class="state">Open</span>');
+      ul.appendChild(li);
+    });
+    const empty = document.createElement('p');
+    empty.className = 'pod-empty';
+    empty.hidden = true;
+    empty.textContent = 'No runs here match.';
+    card.append(ul, empty);
+    podsEl.appendChild(card);
+  });
+  document.getElementById('runs-total').textContent = `${open} of ${total} open today`;
+  document.getElementById('runs-big').innerHTML = `${open}<small> of ${total}</small>`;
+
+  /* Filters: one difficulty at a time, plus open runs only */
+  const segBtns = [...document.querySelectorAll('.seg button')];
+  const openOnly = document.getElementById('open-only');
+  const shown = document.getElementById('shown');
+  let diff = 'all';
+  const apply = () => {
+    let count = 0;
+    podsEl.querySelectorAll('.pod').forEach(pod => {
+      let podCount = 0;
+      pod.querySelectorAll('.run').forEach(li => {
+        const show = (diff === 'all' || li.dataset.diff === diff) && (!openOnly.checked || li.hasAttribute('data-open'));
+        li.hidden = !show;
+        if (show) podCount++;
+      });
+      pod.querySelector('.pod-empty').hidden = podCount > 0;
+      count += podCount;
+    });
+    shown.textContent = (diff === 'all' && !openOnly.checked) ? '' : `Showing ${count} ${count === 1 ? 'run' : 'runs'}`;
+  };
+  segBtns.forEach(b => b.addEventListener('click', () => {
+    diff = b.dataset.diff;
+    segBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    apply();
+  }));
+  openOnly.addEventListener('change', apply);
+
+  /* Menu (small screens) */
+  const menu = document.getElementById('menu');
+  const menuBtn = document.querySelector('.menu-btn');
+  const shut = () => { menu.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
+  menuBtn.addEventListener('click', () => { menu.hidden = false; menuBtn.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; menu.querySelector('.menu-close').focus(); });
+  menu.querySelector('.menu-close').addEventListener('click', () => { shut(); menuBtn.focus(); });
+  menu.querySelectorAll('nav a, .menu-foot a').forEach(a => a.addEventListener('click', shut));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { shut(); menuBtn.focus(); } });
+
+  document.getElementById('signup').addEventListener('submit', e => {
+    e.preventDefault();
+    e.target.outerHTML = '<p class="signup-done">Signed up. On the real site, this goes to the newsletter list.</p>';
+  });
+})();
+</script>
+<script src="site-alerts.js?v=0d2282c2"></script>
+<script src="dev-panel.js?v=3b1d5e6d"></script>
+</body>
+</html>

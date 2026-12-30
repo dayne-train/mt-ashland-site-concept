@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Home page (Simple) | Mt. Ashland</title>
+<meta name="description" content="A minimal Mt. Ashland home page built from the same kit as the minimal mountain reports." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="report-kit.css?v=435a225d" />
+<style>
+  /* Layout only. Every size, color and component comes from report-kit.css. */
+  .k-section > .k-wrap > .k-head + * { margin-top: var(--sp-5); }
+  .home-hero > .k-wrap { padding-top: var(--sp-7); }
+  .home-hero::after { background: linear-gradient(to top, rgba(5, 18, 30, 0.88), rgba(5, 18, 30, 0.66) 45%, rgba(5, 18, 30, 0.34) 75%, rgba(5, 18, 30, 0.18)); }
+  .now { width: 100%; margin-top: var(--sp-6); display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "meta links" "figs figs"; gap: var(--sp-4) var(--sp-5); align-items: center; }
+  .now > .k-meta { grid-area: meta; }
+  .now > .k-actions { grid-area: links; margin-top: 0; }
+  .now > .k-stats { grid-area: figs; grid-template-columns: repeat(3, minmax(min-content, 1fr)); }
+  .today { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--sp-7); align-items: start; }
+  .today .k-rows--text > div:first-child { padding-top: 0; }
+  .quick { margin-top: var(--sp-5); }
+  .k-cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 860px) { .k-cards--3 { grid-template-columns: minmax(0, 1fr); } }
+  .mtn { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-6) var(--sp-7); align-items: start; }
+  .mtn-about { display: grid; gap: var(--sp-5); }
+  .mtn-about > p { max-width: 56ch; }
+  .runs-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-2) var(--sp-4); padding-bottom: var(--sp-3); border-bottom: 1px solid var(--line); }
+  .feature { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--sp-6) var(--sp-7); align-items: center; }
+  .feature-copy { display: grid; gap: var(--sp-4); justify-items: start; }
+  .lede { max-width: 60ch; }
+  .support { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--sp-6) var(--sp-7); align-items: start; margin-top: var(--sp-6); }
+  .project { display: grid; gap: var(--sp-4); justify-items: start; }
+  .project > .k-photo { width: 100%; }
+  .project > p { max-width: 60ch; }
+  .side-items { display: grid; gap: var(--sp-6); }
+  .side-item { display: grid; gap: var(--sp-2); justify-items: start; padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+  .info { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-5); align-items: start; }
+  .rachel { object-position: 50% 22%; }
+  .getting { display: grid; gap: var(--sp-3); }
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp-5); }
+  .getting .k-acc { border-top: 1px solid var(--line); }
+  .signup { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: var(--sp-4) var(--sp-6); padding: var(--sp-6); }
+  @media (max-width: 1060px) {
+    .info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .getting { grid-column: 1 / -1; }
+  }
+  @media (max-width: 860px) {
+    .today, .mtn, .feature, .support, .signup { grid-template-columns: minmax(0, 1fr); }
+    .now { grid-template-columns: minmax(0, 1fr); grid-template-areas: "meta" "figs" "links"; }
+    .today > .k-rows--text + .k-rows--text > div:first-child { padding-top: var(--sp-3); }
+    .feature > .k-photo { order: -1; }
+  }
+  @media (max-width: 360px) {
+    .now > .k-stats { column-gap: var(--sp-2); }
+  }
+  @media (max-width: 600px) {
+    .info { grid-template-columns: minmax(0, 1fr); }
+    .facts { grid-template-columns: minmax(0, 1fr); }
+    .signup { padding: var(--sp-5); }
+  }
+</style>
+</head>
+<body>
+
+<div class="concept">
+  <p><strong>A design concept for Mt. Ashland</strong> by Dayne Petera. Conditions shown are sample data.</p>
+</div>
+
+<header class="k-header" id="top">
+  <div class="k-wrap">
+    <a class="k-wordmark" href="index.html"><img src="https://www.mtashland.com/wp-content/uploads/2024/09/Mt.Ashland-Tagline-Website-Logo_2024.png" alt="Mt. Ashland" width="879" height="250" /></a>
+    <nav class="k-nav" aria-label="Main"><a href="report-headline.html">Mountain report</a><a href="webcams.html">Webcams</a><div class="k-nav-group"><button type="button" aria-expanded="false" aria-controls="nav-0">Tickets &amp; passes</button><div class="k-nav-panel" id="nav-0" hidden><a href="tickets.html">Lift tickets</a><a href="season-passes.html">Season passes</a><a href="tickets.html#groups">Group rates</a><a href="tickets.html#gift">Gift cards</a></div></div><div class="k-nav-group"><button type="button" aria-expanded="false" aria-controls="nav-1">Lessons &amp; rentals</button><div class="k-nav-panel" id="nav-1" hidden><a href="lessons.html">Lessons</a><a href="rentals.html">Rentals and tuning</a><a href="school-programs.html">School and youth groups</a></div></div><div class="k-nav-group"><button type="button" aria-expanded="false" aria-controls="nav-2">Plan your visit</button><div class="k-nav-panel" id="nav-2" hidden><a href="visit.html">Before you go</a><a href="getting-here.html">Getting here</a><a href="events.html">Events and hours</a><a href="trail-maps.html">Trail maps</a><a href="food.html">Food and drink</a><a href="safety.html">Safety</a><a href="uphill.html">Uphill access</a><a href="faq.html">FAQ</a></div></div><div class="k-nav-group"><button type="button" aria-expanded="false" aria-controls="nav-3">Summer</button><div class="k-nav-panel" id="nav-3" hidden><a href="summer.html">Things to do</a><a href="camps.html">Alpine Adventure Camps</a><a href="hiking.html">Hiking and running</a><a href="disc-golf.html">Disc golf</a><a href="weddings.html">Weddings and events</a></div></div><div class="k-nav-group"><button type="button" aria-expanded="false" aria-controls="nav-4">About</button><div class="k-nav-panel" id="nav-4" hidden><a href="about.html">Nonprofit ski area</a><a href="donate.html">Donate</a><a href="volunteer.html">Volunteer</a><a href="jobs.html">Employment</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></div></div></nav>
+    <div class="k-header-actions">
+      <a class="k-btn k-btn--solid k-buy" href="tickets.html">Buy tickets</a>
+      <button class="k-btn k-menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<div class="k-menu" id="menu" hidden>
+  <div class="k-menu-top">
+    <span class="k-wordmark"><img src="https://www.mtashland.com/wp-content/uploads/2024/09/Mt.Ashland-Tagline-Website-Logo_2024.png" alt="Mt. Ashland" width="879" height="250" /></span>
+    <button class="k-btn k-btn--small k-menu-close" type="button">Close</button>
+  </div>
+  <nav aria-label="Main"><a href="report-headline.html">Mountain report</a><a href="webcams.html">Webcams</a><details class="k-menu-group"><summary>Tickets &amp; passes</summary><a href="tickets.html">Lift tickets</a><a href="season-passes.html">Season passes</a><a href="tickets.html#groups">Group rates</a><a href="tickets.html#gift">Gift cards</a></details><details class="k-menu-group"><summary>Lessons &amp; rentals</summary><a href="lessons.html">Lessons</a><a href="rentals.html">Rentals and tuning</a><a href="school-programs.html">School and youth groups</a></details><details class="k-menu-group"><summary>Plan your visit</summary><a href="visit.html">Before you go</a><a href="getting-here.html">Getting here</a><a href="events.html">Events and hours</a><a href="trail-maps.html">Trail maps</a><a href="food.html">Food and drink</a><a href="safety.html">Safety</a><a href="uphill.html">Uphill access</a><a href="faq.html">FAQ</a></details><details class="k-menu-group"><summary>Summer</summary><a href="summer.html">Things to do</a><a href="camps.html">Alpine Adventure Camps</a><a href="hiking.html">Hiking and running</a><a href="disc-golf.html">Disc golf</a><a href="weddings.html">Weddings and events</a></details><details class="k-menu-group"><summary>About</summary><a href="about.html">Nonprofit ski area</a><a href="donate.html">Donate</a><a href="volunteer.html">Volunteer</a><a href="jobs.html">Employment</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></details></nav>
+  <div class="k-menu-foot">
+    <a class="k-btn k-btn--solid" href="tickets.html">Buy tickets</a>
+    <p>11 Mt. Ashland Ski Road, Ashland, Oregon</p>
+  </div>
+</div>
+
+<main>
+<section class="k-hero home-hero" aria-labelledby="hero-h">
+  <img src="https://www.mtashland.com/wp-content/uploads/2025/08/Edited-scaled.jpg" alt="" fetchpriority="high" />
+  <div class="k-wrap">
+    <h1 id="hero-h">Your local mountain playground</h1>
+    <div class="k-actions"><a class="k-btn k-btn--light" href="#plan">Buy lift tickets</a><a class="k-btn k-btn--clear" href="#plan">Book a lesson</a></div>
+    <div class="now" role="group" aria-label="Conditions today">
+      <p class="k-meta"><span class="k-status">Open today, 9 AM to 4 PM</span><span>Holiday period, open daily</span><span>Sample report, updated <time datetime="2026-12-22T07:00" data-kit="when">Tuesday, Dec 22 at&nbsp;7:00&nbsp;AM</time></span></p>
+      <div class="k-actions"><a class="k-btn k-btn--small k-btn--clear" href="report-headline.html">Mountain report</a></div>
+      <div class="k-stats"><div class="k-stat"><p class="k-label">24-hour snowfall</p><p class="k-fig">9<span class="k-unit">in</span></p><p class="k-note">22 in over 7 days</p></div><div class="k-stat"><p class="k-label">Summit snow base</p><p class="k-fig">74<span class="k-unit">in</span></p><p class="k-note">Mid-mountain 61 in</p></div><div class="k-stat"><p class="k-label">Temperature</p><p class="k-fig">24<span class="k-unit">°F</span></p><p class="k-note">Wind 21 mph</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="k-section" id="report" aria-labelledby="today-h">
+  <div class="k-wrap">
+    <div class="k-head"><h2 class="k-h" id="today-h">Mountain report</h2><a class="k-link" href="report-headline.html">Full report</a></div>
+    <div class="today">
+      <dl class="k-rows k-rows--text">
+        <div><dt>Lifts</dt><dd><span data-kit="lifts-open">5 of 6</span> running. <span data-kit="lifts-later">Ariel opens at 10:30</span>.</dd></div>
+        <div><dt>Runs</dt><dd><span data-kit="runs-open">35 of 43</span> open</dd></div>
+        <div><dt>Road</dt><dd>Plowed this morning. Carry chains or traction tires.</dd></div>
+        <div><dt>Parking</dt><dd>You need a Sno-Park permit.</dd></div>
+      </dl>
+      <dl class="k-rows k-rows--text"><div><dt>This afternoon</dt><dd>Snow likely, high of 28°</dd></div><div><dt>Tonight</dt><dd>Snow, low of 21°</dd></div><div><dt>Tomorrow</dt><dd>Chance of light snow, high of 26°</dd></div></dl><p class="k-note">National Weather Service summit forecast, updated 2:01 PM</p>
+    </div>
+    <div class="k-actions quick"><a class="k-btn k-btn--small" href="report-headline.html#weather">Webcams</a><a class="k-btn k-btn--small" href="http://www.tripcheck.com/">Road cameras</a><a class="k-btn k-btn--small" href="report-headline.html#weather">Weather station</a></div>
+  </div>
+</section>
+
+<section class="k-section" id="plan" aria-labelledby="plan-h">
+  <div class="k-wrap">
+    <div class="k-head"><h2 class="k-h" id="plan-h">Explore winter</h2><a class="k-link" href="events.html#hours">Winter operating schedule</a></div>
+    <div class="k-cards"><a class="k-card" href="#plan"><img src="https://www.mtashland.com/wp-content/uploads/2026/04/DSC2007-1-2-1-scaled.jpg" alt="A young skier in goggles smiling on a snowy slope" loading="lazy" /><div class="k-card-body"><h3>Lift tickets</h3><p>Kids 6 and under ski free.</p><span class="k-link">Buy lift tickets</span></div></a><a class="k-card" href="#plan"><img src="https://www.mtashland.com/wp-content/uploads/2023/01/Instructor-2-scaled.jpg" alt="An instructor with a group of young skiers in a lesson" loading="lazy" /><div class="k-card-body"><h3>Lessons</h3><p>Group lessons from age 4. Private lessons for any level.</p><span class="k-link">Book a lesson</span></div></a><a class="k-card" href="#plan"><img src="https://www.mtashland.com/wp-content/uploads/2020/06/Mt.-Ashland-Lodge_2560px.jpg" alt="The Mt. Ashland lodge in deep snow beside the lift" loading="lazy" /><div class="k-card-body"><h3>Rentals</h3><p>Open at 8 AM. 20% off with a lesson.</p><span class="k-link">Rental rates</span></div></a><a class="k-card" href="#plan"><img src="https://www.mtashland.com/wp-content/uploads/2020/05/Dreamtime.jpg" alt="A skier on a groomed run with mountains on the horizon" loading="lazy" /><div class="k-card-body"><h3>Season passes</h3><p>No blackout dates.</p><span class="k-link">Buy a season pass</span></div></a></div>
+  </div>
+</section>
+
+<section class="k-section" id="events" aria-labelledby="ev-h">
+  <div class="k-wrap">
+    <div class="k-head"><h2 class="k-h" id="ev-h">Upcoming events</h2><a class="k-link" href="events.html">All events</a></div>
+    <div class="k-cards k-cards--3"><a class="k-card" href="event-nye.html"><img src="https://www.mtashland.com/wp-content/uploads/2020/06/Mt.-Ashland-Lodge_2560px.jpg" alt="The Mt. Ashland lodge in deep snow beside the lift" loading="lazy" /><div class="k-card-body"><p class="k-note">Thursday, December 31, 3 PM to 9 PM</p><h3>New Year&#x27;s Eve twilight</h3><p>Sample event. The lifts run until 9 PM.</p><p class="k-note">Lodge</p></div></a><a class="k-card" href="event-learn.html"><img src="https://www.mtashland.com/wp-content/uploads/2023/01/Instructor-2-scaled.jpg" alt="An instructor with a group of young skiers in a lesson" loading="lazy" /><div class="k-card-body"><p class="k-note">January 4 to 8, all day</p><h3>Learn to ski and ride week</h3><p>Sample event. Group lessons for first-timers.</p><p class="k-note">Ski school</p></div></a><a class="k-card" href="event-race.html"><img src="https://www.mtashland.com/wp-content/uploads/2020/05/Dreamtime.jpg" alt="A skier on a groomed run with mountains on the horizon" loading="lazy" /><div class="k-card-body"><p class="k-note">Saturday, January 9, 9:30 AM to 2 PM</p><h3>Youth race series: slalom</h3><p>Sample event.</p><p class="k-note">Windsor</p></div></a></div>
+  </div>
+</section>
+
+<section class="k-section" id="mountain" aria-labelledby="mtn-h">
+  <div class="k-wrap">
+    <div class="k-head"><h2 class="k-h" id="mtn-h">Maps and statistics</h2></div>
+    <div class="mtn">
+      <div class="mtn-about">
+        <dl class="k-rows facts"><div><dt>Summit</dt><dd>7,533 ft</dd></div><div><dt>Base</dt><dd>6,344 ft</dd></div><div><dt>Vertical drop</dt><dd>1,150 ft</dd></div><div><dt>Acres</dt><dd>223</dd></div><div><dt>Runs</dt><dd>45</dd></div><div><dt>Annual snowfall</dt><dd>223 in</dd></div></dl>
+        <div class="k-actions"><a class="k-btn k-btn--small" href="#mountain">Winter trail map</a><a class="k-btn k-btn--small" href="#mountain">Summer trail map</a></div>
+      </div>
+      <div>
+        <div class="runs-head"><p class="k-strong">Runs open: <span data-kit="runs-open">35 of 43</span></p><button class="k-btn k-btn--small" type="button" data-kit-toggle="home-runs">Open all</button></div>
+        <div id="home-runs" data-kit="runs" data-by="area"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="k-section" id="other" aria-labelledby="other-h">
+  <div class="k-wrap">
+    <div class="feature">
+      <figure class="k-photo k-photo--land"><img src="https://www.mtashland.com/wp-content/uploads/2025/05/DSC9237-scaled.jpg" alt="A nature trail sign on a fir in summer" loading="lazy" /></figure>
+      <div class="feature-copy">
+        <h2 class="k-h" id="other-h">Explore summer</h2>
+        <p>Hiking, disc golf, kids' camps and drive-in movies.</p>
+        <a class="k-btn k-btn--solid" href="#other">Things to do</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="k-section" id="support" aria-labelledby="sup-h">
+  <div class="k-wrap">
+    <div class="k-head"><h2 class="k-h" id="sup-h">A 501(c)(3) serving our community since 1964</h2></div>
+    <div class="support">
+      <div class="project">
+        <figure class="k-photo k-photo--wide"><img src="https://www.mtashland.com/wp-content/uploads/2020/05/Windsor.jpg" alt="The Windsor chairlift rising through snow-covered firs above the clouds" loading="lazy" /></figure>
+        <h3 class="k-h">Chairlift replacement project</h3>
+        <p>The Ariel and Windsor chairlifts are more than 45 years old. Windsor is paid for and gets replaced in spring 2027. We are still raising money for Ariel.</p>
+        <div class="k-actions"><a class="k-btn k-btn--solid" href="#support">Donate today</a><a class="k-btn" href="#info">About the project</a></div>
+      </div>
+      <div class="side-items">
+        <div class="side-item"><p class="k-strong">Volunteer</p><p class="k-muted">More than 150 people volunteer with the After School Youth Program each year.</p><a class="k-link" href="#support">How to volunteer</a></div>
+        <div class="side-item"><p class="k-strong">Employment</p><p class="k-muted">We hire more than 200 people each winter.</p><a class="k-link" href="#support">See open jobs</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="k-section" id="info" aria-labelledby="info-h">
+  <div class="k-wrap">
+    <div class="k-head"><h2 class="k-h" id="info-h">Latest news</h2><a class="k-link" href="#info">All posts</a></div>
+    <div class="info">
+      <a class="k-card" href="#info"><img class="rachel" src="https://www.mtashland.com/wp-content/uploads/2026/08/Mt.-Ashland-Association_Rachel-Canada_1-2.jpg" alt="Portrait of Rachel Canada" loading="lazy" /><div class="k-card-body"><h3>Mt. Ashland Association appoints Rachel Canada as general manager</h3><p>Canada started on September 1, 2026.</p><span class="k-link">Read more</span></div></a><a class="k-card" href="#info"><img src="https://www.mtashland.com/wp-content/uploads/2025/05/DSC5057-2-4-scaled.jpg" alt="A red chairlift chair over a snowy run" loading="lazy" /><div class="k-card-body"><h3>Windsor chairlift replacement fully funded, construction set for spring 2027</h3><p>The new triple chair should be running for the 2027/28 season.</p><span class="k-link">Read more</span></div></a>
+      <div class="getting">
+        <h3 class="k-h">Getting here</h3>
+        <p class="k-strong">11 Mt. Ashland Ski Road</p>
+        <p class="k-muted">Exit 6 off I-5, then 8.5 miles up the access road. Carry chains in winter.</p>
+        <div class="k-box"><p class="k-strong">Sno-Park permit required</p><p>$6 for the day or $30 for the year, sold in the rental shop and the lodge.</p></div>
+        <details class="k-acc"><summary><span class="k-acc-title">Driving distances</span><span class="k-acc-value">22 mi from Ashland</span></summary><div class="k-acc-body"><dl class="k-rows"><div><dt>Ashland</dt><dd>22 mi</dd></div><div><dt>Medford</dt><dd>36 mi</dd></div><div><dt>Klamath Falls</dt><dd>81 mi</dd></div><div><dt>Redding</dt><dd>134 mi</dd></div><div><dt>Eugene</dt><dd>196 mi</dd></div><div><dt>Sacramento</dt><dd>293 mi</dd></div><div><dt>Portland</dt><dd>304 mi</dd></div><div><dt>San Francisco</dt><dd>348 mi</dd></div></dl></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="k-section" aria-labelledby="email-h">
+  <div class="k-wrap">
+    <div class="k-box signup">
+      <div><h2 class="k-h" id="email-h">Join our email list</h2></div>
+      <form class="k-field" data-kit-signup><label class="k-hidden" for="email">Email address</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email" required /><button class="k-btn k-btn--solid" type="submit">Sign up</button></form>
+    </div>
+  </div>
+</section>
+</main>
+
+
+<footer class="k-foot">
+  <div class="k-wrap">
+    <div class="k-foot-links"><div><h2>The mountain</h2><ul><li><a href="report-headline.html">Mountain report</a></li><li><a href="webcams.html">Webcams</a></li><li><a href="trail-maps.html">Trail maps</a></li><li><a href="events.html#hours">Operating schedule</a></li></ul></div><div><h2>Tickets &amp; passes</h2><ul><li><a href="tickets.html">Lift tickets</a></li><li><a href="season-passes.html">Season passes</a></li><li><a href="tickets.html#groups">Group rates</a></li><li><a href="tickets.html#gift">Gift cards</a></li></ul></div><div><h2>Lessons &amp; rentals</h2><ul><li><a href="lessons.html">Lessons</a></li><li><a href="rentals.html">Rentals and tuning</a></li><li><a href="school-programs.html">School and youth groups</a></li></ul></div><div><h2>Plan your visit</h2><ul><li><a href="visit.html">Before you go</a></li><li><a href="getting-here.html">Getting here</a></li><li><a href="events.html">Events and hours</a></li><li><a href="trail-maps.html">Trail maps</a></li><li><a href="food.html">Food and drink</a></li><li><a href="safety.html">Safety</a></li><li><a href="uphill.html">Uphill access</a></li><li><a href="faq.html">FAQ</a></li></ul></div><div><h2>Summer</h2><ul><li><a href="summer.html">Things to do</a></li><li><a href="camps.html">Alpine Adventure Camps</a></li><li><a href="hiking.html">Hiking and running</a></li><li><a href="disc-golf.html">Disc golf</a></li><li><a href="weddings.html">Weddings and events</a></li></ul></div><div><h2>About</h2><ul><li><a href="about.html">Nonprofit ski area</a></li><li><a href="donate.html">Donate</a></li><li><a href="volunteer.html">Volunteer</a></li><li><a href="jobs.html">Employment</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div></div>
+    <div class="k-foot-base">
+      <div><span class="k-wordmark"><img src="https://www.mtashland.com/wp-content/uploads/2024/09/Mt.Ashland-Tagline-Website-Logo_2024.png" alt="Mt. Ashland" width="879" height="250" /></span>11 Mt. Ashland Ski Road, Ashland, OR 97520<br />(541) 482-2897<br />Snow phone (541) 482-2754<br />info@mtashland.com</div>
+      <div class="k-foot-small"><p class="k-actions"><a href="https://www.mtashland.com/terms-privacy/">Terms and privacy</a><a href="https://www.mtashland.com/web-accessibility-statement/">Accessibility</a></p>
+      <p>A design concept by Dayne Petera, dayne.design. Not the live site. Prices, run names and photos from mtashland.com. Conditions are sample data.</p></div>
+    </div>
+  </div>
+</footer>
+<nav class="k-quick" aria-label="Quick links"><a href="report-headline.html">Report</a><a href="webcams.html">Webcams</a><a href="tickets.html">Tickets</a></nav>
+
+<script src="site-alerts.js?v=0d2282c2"></script>
+<script src="report-kit.js?v=67616fb3"></script>
+<script src="dev-panel.js?v=3b1d5e6d"></script>
+</body>
+</html>

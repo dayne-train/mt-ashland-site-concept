@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="en" data-season="winter">
+<head>
+<meta charset="utf-8" /><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Home page (Cards) | Mt. Ashland</title>
+<meta name="description" content="A design concept for the Mt. Ashland Ski Area website. Conditions shown are sample data." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    color-scheme: light;
+    --snow: #ffffff;
+    --drift: #eef3f5;
+    --tile: #f3f7f8;
+    --fir: #0f2a22;
+    --fir-card: #19392f;
+    --lichen: #56655f;
+    --line: #dde6e9;
+    --line-strong: #c7d3d7;
+    --sky: #0090d0;
+    --open: #1f9d63;
+    --open-bg: #e2f3ea;
+    --open-ink: #12663f;
+    --later: #c77c00;
+    --later-bg: #fbefd9;
+    --later-ink: #8a5600;
+    --closed-bg: #eceff0;
+    --closed-ink: #5b6662;
+
+    --max: 1320px;
+    --pad: clamp(16px, 4vw, 48px);
+    --hh: 76px;
+    --hg: 12px;
+    --ice: #e3f1f8;
+    --r-lg: 22px;
+    --r-md: 16px;
+    --r-sm: 12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--drift);
+    color: var(--fir);
+    font-family: "Archivo", system-ui, -apple-system, sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  h1, h2, h3, p, dl, dd, ul, figure { margin: 0; }
+  ul { padding: 0; list-style: none; }
+
+  :focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 6px; }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+
+  html[data-season="winter"] [data-only="summer"],
+  html[data-season="summer"] [data-only="winter"] { display: none !important; }
+
+  /* Type */
+  .h2 {
+    font-stretch: 125%;
+    font-weight: 650;
+    font-size: clamp(28px, 3.3vw, 44px);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .h3 {
+    font-stretch: 125%;
+    font-weight: 600;
+    font-size: 21px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .muted { color: var(--lichen); }
+  .small { font-size: 15px; line-height: 1.45; }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.24em;
+    font-weight: 600;
+  }
+  .link:hover { text-decoration-thickness: 2px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    background: none;
+    white-space: nowrap;
+  }
+  .btn-sm { min-height: 38px; padding: 0 16px; font-size: 14px; }
+  .btn-light { background: var(--snow); color: var(--fir); }
+  .btn-light:hover { background: var(--drift); }
+  .btn-dark { background: var(--fir); color: var(--snow); }
+  .btn-dark:hover { background: var(--fir-card); }
+  .btn-line-light { color: var(--snow); border-color: rgba(255, 255, 255, 0.6); }
+  .btn-line-light:hover { border-color: var(--snow); }
+  .btn-line-dark { color: var(--fir); border-color: var(--line-strong); background: var(--snow); }
+  .btn-line-dark:hover { border-color: var(--fir); }
+
+  /* Cards */
+  .card {
+    background: var(--snow);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+  }
+  .card-pad { padding: 24px; }
+  a.card { text-decoration: none; display: flex; flex-direction: column; transition: border-color 0.15s ease, transform 0.15s ease; }
+  a.card:hover { border-color: var(--line-strong); }
+  a.card:hover .card-cta { text-decoration-thickness: 2px; }
+
+  /* Status: a small dot and a word. Quiet on purpose, so the numbers lead. */
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--open); flex: none; }
+  .status-later { color: var(--later-ink); }
+  .status-later::before { background: transparent; box-shadow: inset 0 0 0 2px var(--later); }
+
+  /* Concept note + version switcher */
+  .concept {
+    background: var(--snow);
+    color: var(--lichen);
+    font-size: 13px;
+    line-height: 1.4;
+    padding: 8px var(--pad);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px 18px;
+    text-align: center;
+  }
+  .concept strong { color: var(--fir); font-weight: 600; }
+  .versions { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+  .versions a { white-space: nowrap; padding: 3px 10px; border-radius: 999px; text-decoration: none; font-weight: 600; color: var(--fir); }
+  .versions a:hover { background: var(--drift); }
+  .versions span { padding: 3px 4px 3px 0; color: var(--lichen); }
+  .versions a[aria-current="page"] { background: var(--fir); color: var(--snow); }
+
+  /* Header: a white card that floats over the photo, readable at every scroll position */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    height: var(--hh);
+    margin-bottom: calc(-1 * var(--hh));
+    padding-top: var(--hg);
+    pointer-events: none;
+  }
+  .header-row {
+    pointer-events: auto;
+    height: calc(var(--hh) - var(--hg));
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 24px;
+    padding: 0 10px 0 22px;
+    background: var(--snow);
+    color: var(--fir);
+    border-radius: var(--r-md);
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .wordmark { font-stretch: 125%; font-weight: 750; font-size: 21px; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
+  .nav { display: flex; justify-content: center; gap: 28px; }
+  .nav a { font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+  .nav a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+  .header-actions { display: flex; align-items: center; gap: 10px; }
+  .header-buy { min-height: 40px; padding: 0 18px; font-size: 15px; }
+  .menu-btn { display: none; min-height: 40px; padding: 0 16px; font-size: 15px; }
+
+  /* Menu panel (small screens) */
+  .menu { position: fixed; inset: 0; z-index: 40; background: var(--fir); color: var(--snow); display: flex; flex-direction: column; padding: 0 var(--pad) 32px; overflow-y: auto; }
+  .menu[hidden] { display: none; }
+  .menu-top { height: var(--hh); display: flex; align-items: center; justify-content: space-between; flex: none; }
+  .menu nav { display: grid; gap: 4px; margin-top: 16px; }
+  .menu nav a { font-stretch: 125%; font-weight: 600; font-size: 30px; line-height: 1.25; text-decoration: none; padding: 6px 0; }
+  .menu .menu-foot { margin-top: auto; padding-top: 32px; display: grid; gap: 12px; }
+
+  /* Hero */
+  .hero { position: relative; min-height: min(86vh, 880px); min-height: min(86svh, 880px); display: flex; align-items: flex-end; color: var(--snow); background: var(--fir); isolation: isolate; }
+  .hero-media { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+  .hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.7s ease; }
+  .hero-media .img-winter { object-position: 57% 40%; }
+  .hero-media .img-summer { object-position: 50% 62%; opacity: 0; }
+  html[data-season="summer"] .hero-media .img-winter { opacity: 0; }
+  html[data-season="summer"] .hero-media .img-summer { opacity: 1; }
+  .hero-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(8, 22, 18, 0.28) 0%, rgba(8, 22, 18, 0) 26%),
+      linear-gradient(to top, rgba(8, 22, 18, 0.78) 0%, rgba(8, 22, 18, 0.3) 42%, rgba(8, 22, 18, 0) 68%);
+  }
+  .hero-inner { width: 100%; padding-top: calc(var(--hh) + 48px); padding-bottom: clamp(32px, 6vw, 64px); }
+  .hero h1 { font-stretch: 125%; font-weight: 720; font-size: clamp(42px, 8vw, 112px); line-height: 0.92; letter-spacing: -0.025em; }
+  .hero .lede { margin-top: 22px; font-size: 19px; line-height: 1.5; max-width: 36ch; }
+  .hero-actions { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* Sections */
+  .section { padding: clamp(56px, 7vw, 96px) 0; scroll-margin-top: var(--hh); }
+  .section + .section { padding-top: 0; }
+  .section-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 28px; }
+  .section-head p { margin-top: 8px; }
+
+  /* Report */
+  .report-panel {
+    position: relative;
+    background: var(--snow);
+    border-radius: var(--r-lg);
+    padding: clamp(20px, 3vw, 36px);
+    margin-top: clamp(-96px, -7vw, -56px);
+  }
+  .report-panel .section-head { margin: 0 0 24px; }
+  .report-panel .section-head .status { align-self: center; }
+  .readings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .reading { background: var(--ice); border-radius: var(--r-md); padding: 22px 26px 24px; display: flex; flex-direction: column; }
+  .reading dt { font-size: 16px; font-weight: 600; }
+  .reading dd { margin-top: 18px; font-stretch: 125%; font-weight: 640; font-size: clamp(60px, 8.6vw, 132px); line-height: 0.82; letter-spacing: -0.04em; white-space: nowrap; }
+  .reading dd small { font-size: 0.28em; font-weight: 600; letter-spacing: 0; margin-left: 6px; }
+  .reading .sub { margin-top: 16px; font-size: 15px; color: var(--lichen); line-height: 1.4; }
+
+  .report-lower { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 12px; margin-top: 12px; }
+  .sub-card { border: 1px solid var(--line); border-radius: var(--r-sm); padding: 20px; }
+  .sub-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+  .lifts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .lift { background: var(--tile); border-radius: 10px; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 2px; }
+  .lift .name { font-stretch: 125%; font-weight: 600; font-size: 18px; line-height: 1.2; }
+  .lift .role { font-size: 14px; color: var(--lichen); }
+  .lift .status { margin-top: 10px; font-size: 14px; font-weight: 500; color: var(--lichen); }
+  .lift .status-later { color: var(--later-ink); }
+  .road p + p { margin-top: 6px; }
+  .road .status { margin-bottom: 10px; }
+  .quick { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* Photo cards */
+  .card-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .photo-card { overflow: hidden; }
+  .photo-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .photo-card .body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+  .photo-card p { margin-top: 8px; color: var(--lichen); font-size: 15px; line-height: 1.5; }
+  .card-cta { margin-top: auto; padding-top: 16px; font-weight: 600; font-size: 15px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.24em; }
+  .badge { display: inline-block; margin-top: 12px; padding: 4px 10px; border-radius: 999px; background: var(--drift); font-size: 13px; font-weight: 600; align-self: flex-start; }
+
+  /* Mountain */
+  .mountain-band { background: var(--fir); color: var(--snow); padding: clamp(56px, 7vw, 96px) 0; scroll-margin-top: var(--hh); }
+  .mountain-band .section-head p { color: rgba(255, 255, 255, 0.74); max-width: 52ch; }
+  .stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  .stat { background: var(--fir-card); border-radius: var(--r-sm); padding: 18px 20px; display: flex; flex-direction: column; }
+  .stat dd { font-stretch: 125%; font-weight: 600; font-size: clamp(24px, 2.3vw, 32px); line-height: 1; letter-spacing: -0.015em; white-space: nowrap; }
+  .stat dd small { font-size: 0.5em; margin-left: 3px; letter-spacing: 0; }
+  .stat dt { order: 2; margin-top: 8px; font-size: 14px; color: rgba(255, 255, 255, 0.64); }
+
+  .pods { margin-top: 16px; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.1fr) minmax(0, 1.1fr); gap: 16px; align-items: start; }
+  .pod { background: var(--fir-card); border-radius: var(--r-md); padding: 22px; }
+  .pod-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-bottom: 18px; }
+  .pod-head h3 { font-stretch: 125%; font-weight: 600; font-size: 20px; line-height: 1.2; }
+  .pod-head p { font-size: 14px; color: rgba(255, 255, 255, 0.6); margin-top: 4px; }
+  .pod-count { font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, 0.75); white-space: nowrap; padding-top: 4px; }
+  .runs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .runs li {
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 550;
+    line-height: 1.2;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.5);
+    transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease;
+  }
+  .runs li.lit { background: var(--snow); border-color: var(--snow); color: var(--fir); }
+  html[data-season="summer"] .runs li { background: rgba(255, 255, 255, 0.1); border-color: transparent; color: var(--snow); transition: none; }
+  .wall-foot { margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; font-size: 15px; color: rgba(255, 255, 255, 0.72); }
+  .legend { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .legend .sw { padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  .legend .sw-open { background: var(--snow); color: var(--fir); }
+  .legend .sw-closed { border: 1px solid rgba(255, 255, 255, 0.25); color: rgba(255, 255, 255, 0.55); }
+  .wall-foot .maps { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* The other season */
+  .feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: var(--r-lg); overflow: hidden; background: var(--snow); border: 1px solid var(--line); }
+  .feature img { width: 100%; height: 100%; min-height: 340px; object-fit: cover; }
+  .feature-copy { padding: clamp(28px, 4vw, 56px); display: flex; flex-direction: column; justify-content: center; }
+  .feature-copy p { margin-top: 16px; font-size: 18px; max-width: 40ch; }
+  .feature-copy .btn { margin-top: 26px; align-self: flex-start; }
+
+  /* Support */
+  .support-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; }
+  .project { overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+  .project img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .project .body { padding: 24px 28px 28px; }
+  .project p { margin-top: 10px; color: var(--lichen); max-width: 52ch; }
+  .project-actions { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .side-stack { display: grid; gap: 16px; grid-template-rows: 1fr 1fr; }
+  .side-stack .card-cta { margin-top: auto; }
+  .side-card { padding: 24px; }
+  .side-card .big { font-stretch: 125%; font-weight: 600; font-size: 36px; line-height: 1; letter-spacing: -0.015em; }
+  .side-card p { margin-top: 6px; color: var(--lichen); font-size: 15px; }
+  .side-card .link { display: inline-block; margin-top: 14px; font-size: 15px; }
+
+  /* News + getting here */
+  .info-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+  .news-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .news-card .rachel { object-position: 50% 22%; }
+  .news-card .body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+  .news-card .kind { font-size: 13px; font-weight: 600; color: var(--lichen); }
+  .news-card h3 { margin-top: 6px; font-size: 19px; font-weight: 600; line-height: 1.3; }
+  .news-card p { margin-top: 8px; color: var(--lichen); font-size: 15px; }
+  .getting { padding: 24px; display: flex; flex-direction: column; }
+  .getting address { font-style: normal; margin-top: 4px; color: var(--lichen); font-size: 15px; }
+  .getting > p { margin-top: 14px; font-size: 15px; }
+  .permit { margin-top: 14px; background: var(--tile); border-radius: 10px; padding: 12px 14px; font-size: 14px; line-height: 1.45; }
+  .miles { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
+  .miles div { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .miles dd { font-variant-numeric: tabular-nums; color: var(--lichen); }
+
+  /* Footer */
+  .site-footer { background: var(--fir); color: var(--snow); padding: clamp(48px, 6vw, 80px) 0 40px; }
+  .signup { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px 32px; align-items: center; background: var(--fir-card); border-radius: var(--r-lg); padding: clamp(24px, 4vw, 40px); }
+  .signup p { color: rgba(255, 255, 255, 0.72); margin-top: 8px; }
+  .signup form { display: flex; gap: 10px; }
+  .signup label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .signup input { flex: 1; min-width: 0; min-height: 52px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(0, 0, 0, 0.15); color: var(--snow); font: inherit; font-size: 16px; }
+  .signup input::placeholder { color: rgba(255, 255, 255, 0.55); }
+  .signup .btn { min-height: 52px; }
+  .signup-done { color: var(--snow); font-weight: 600; }
+  .foot-links { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px; padding: clamp(40px, 5vw, 56px) 0; }
+  .foot-links h3 { font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+  .foot-links li + li { margin-top: 8px; }
+  .foot-links a { color: rgba(255, 255, 255, 0.72); text-decoration: none; font-size: 15px; }
+  .foot-links a:hover { color: var(--snow); text-decoration: underline; text-underline-offset: 0.2em; }
+  .foot-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, 0.2); color: rgba(255, 255, 255, 0.6); font-size: 14px; line-height: 1.55; }
+  .foot-base .wordmark { color: var(--snow); font-size: 18px; display: block; margin-bottom: 6px; }
+
+  /* Responsive */
+  @media (max-width: 1080px) {
+    .nav { display: none; }
+    .menu-btn { display: inline-flex; }
+    .header-row { grid-template-columns: auto auto; justify-content: space-between; gap: 12px; }
+    .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pods { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .pods .pod:first-child { grid-column: 1 / -1; }
+    .info-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .info-grid .getting { grid-column: 1 / -1; }
+    .foot-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 860px) {
+    .report-lower, .support-grid, .signup { grid-template-columns: minmax(0, 1fr); }
+    .feature { grid-template-columns: minmax(0, 1fr); }
+    .feature img { min-height: 0; aspect-ratio: 3 / 2; }
+    .pods { grid-template-columns: minmax(0, 1fr); }
+    .side-stack { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  }
+  @media (max-width: 600px) {
+    :root { --hh: 64px; --hg: 8px; }
+    body { font-size: 16px; }
+    .header-row { padding: 0 6px 0 14px; border-radius: 14px; gap: 8px; }
+    .hero .lede { font-size: 17px; }
+    .wordmark { font-size: 17px; }
+    .header-buy { min-height: 38px; padding: 0 12px; font-size: 14px; }
+    .header-actions { gap: 6px; }
+    .menu-btn { padding: 0 12px; font-size: 14px; min-height: 36px; }
+    .hero-actions .btn { flex: 1 1 auto; }
+    .lifts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .report-panel { padding: 20px 14px 14px; border-radius: 18px; }
+    .report-panel .section-head { padding: 0 4px; }
+    .readings { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .reading {
+      display: grid;
+      grid-template-columns: minmax(124px, auto) minmax(0, 1fr);
+      grid-template-areas: "num label" "num sub";
+      column-gap: 18px;
+      padding: 16px 18px;
+    }
+    .reading dt { grid-area: label; align-self: end; }
+    .reading dd { grid-area: num; margin: 0; align-self: center; font-size: 64px; }
+    .reading .sub { grid-area: sub; margin-top: 2px; align-self: start; font-size: 14px; }
+    .sub-card { padding: 16px 12px 12px; }
+    .sub-card-head { padding: 0 4px; }
+    .lift { padding: 12px; }
+    .lift .name { font-size: 17px; }
+    /* Photo cards become a swipeable row */
+    .card-grid.swipe {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 80%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      margin: 0 calc(-1 * var(--pad));
+      padding: 0 var(--pad) 4px;
+      scroll-padding: 0 var(--pad);
+      scrollbar-width: none;
+    }
+    .card-grid.swipe::-webkit-scrollbar { display: none; }
+    .card-grid.swipe > * { scroll-snap-align: start; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .side-stack, .info-grid { grid-template-columns: minmax(0, 1fr); }
+    .miles { grid-template-columns: minmax(0, 1fr); }
+    .signup form { flex-direction: column; }
+    .foot-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 380px) {
+    .wordmark { font-size: 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+<style id="today-style">[data-today] { white-space: normal !important; } #events { scroll-margin-top: calc(var(--hh) + 24px); } #events-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } @media (max-width: 760px) { #events-grid { grid-template-columns: minmax(0, 1fr); } } .status-closed::before, .status[data-today="closed"]::before { background: transparent !important; box-shadow: inset 0 0 0 2px currentColor; }</style>
+</head>
+<body>
+
+<div class="concept">
+  <p><strong>A design concept for Mt. Ashland</strong> by Dayne Petera. Conditions shown are sample data.</p>
+</div>
+
+<header class="site-header" id="top">
+  <div class="wrap"><div class="header-row">
+    <a class="wordmark" href="#top">Mt. Ashland</a>
+    <nav class="nav" aria-label="Main">
+      <a href="report-headline.html">Mountain report</a>
+      <a href="#plan">Tickets &amp; passes</a>
+      <a href="#plan">Lessons &amp; rentals</a>
+      <a href="#mountain">The mountain</a>
+      <a href="#support">Support</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-dark header-buy" href="#plan" data-only="winter">Buy tickets</a>
+      <a class="btn btn-dark header-buy" href="#plan" data-only="summer">Events</a>
+      <button class="btn btn-line-dark menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </div></div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <div class="menu-top">
+    <span class="wordmark">Mt. Ashland</span>
+    <button class="btn btn-line-light menu-close" type="button">Close</button>
+  </div>
+  <nav aria-label="Main">
+    <a href="report-headline.html">Mountain report</a>
+    <a href="#plan">Tickets &amp; passes</a>
+    <a href="#plan">Lessons &amp; rentals</a>
+    <a href="#mountain">The mountain</a>
+    <a href="events.html">Events &amp; hours</a>
+    <a href="#other">Summer</a>
+    <a href="#support">Support the mountain</a>
+    <a href="#info">Getting here</a>
+  </nav>
+  <div class="menu-foot">
+    <a class="btn btn-light" href="#plan">Buy lift tickets</a>
+    <p class="small" style="color: rgba(255,255,255,.6)">11 Mt. Ashland Ski Road, Ashland, Oregon</p>
+  </div>
+</div>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-media" aria-hidden="true">
+      <img class="img-winter" src="https://www.mtashland.com/wp-content/uploads/2025/08/Edited-scaled.jpg" alt="" fetchpriority="high" />
+      <img class="img-summer" src="https://www.mtashland.com/wp-content/uploads/2025/05/DSC0192-2-scaled.jpg" alt="" loading="lazy" />
+    </div>
+    <div class="wrap hero-inner">
+      <h1 id="hero-title">Your local mountain playground</h1>
+      <p class="lede" data-only="summer">Trails, disc golf, camps and summer events on southern Oregon's community mountain.</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="#plan" data-only="winter">Buy lift tickets</a>
+        <a class="btn btn-line-light" href="#plan" data-only="winter">Book a lesson</a>
+        <a class="btn btn-light" href="#plan" data-only="summer">See summer events</a>
+        <a class="btn btn-line-light" href="#plan" data-only="summer">Register for camp</a>
+      </div>
+      <div style="height: clamp(56px, 7vw, 96px)"></div>
+    </div>
+  </section>
+
+  <section class="section report" id="report" aria-labelledby="report-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="report-panel">
+        <div class="section-head">
+          <div>
+            <h2 class="h2" id="report-title">
+              <span data-only="winter">Mountain report</span>
+              <span data-only="summer">This week on the mountain</span>
+            </h2>
+            <p class="small muted">Sample report, updated Dec 22, 7:00 AM</p>
+          </div>
+          <p class="status" data-only="winter" data-today="open">Open today, 9 AM to 4 PM</p>
+          <p class="status" data-only="summer">Trails open today</p>
+        </div>
+
+        <dl class="readings" data-only="winter">
+          <div class="reading"><dt>New snow</dt><dd>9<small>in</small></dd><p class="sub">Last 24 hours</p></div>
+          <div class="reading"><dt>Summit base</dt><dd>74<small>in</small></dd><p class="sub">Mid-mountain 61 in</p></div>
+          <div class="reading"><dt>Summit temp</dt><dd>24<small>°F</small></dd><p class="sub">Wind 21 mph</p></div>
+        </dl>
+        <dl class="readings" data-only="summer">
+          <div class="reading"><dt>Summit temp</dt><dd>61<small>°F</small></dd><p class="sub">At 7,533 feet</p></div>
+          <div class="reading"><dt>Wind</dt><dd>8<small>mph</small></dd><p class="sub">At the summit</p></div>
+          <div class="reading"><dt>Sunset</dt><dd>8:39<small>PM</small></dd><p class="sub">Tonight</p></div>
+        </dl>
+
+        <div class="report-lower">
+          <div class="sub-card">
+            <div class="sub-card-head">
+              <h3 class="h3" data-only="winter">Lifts</h3>
+              <h3 class="h3" data-only="summer">Trails and courses</h3>
+              <span class="small muted" data-only="winter">5 of 6 running</span>
+              <span class="small muted" data-only="summer">All open</span>
+            </div>
+            <ul class="lifts" data-only="winter">
+              <li class="lift"><span class="name">First Act</span><span class="role">Learning carpet</span><span class="status">Open</span></li>
+              <li class="lift"><span class="name">Sonnet</span><span class="role">Triple, easiest terrain</span><span class="status">Open</span></li>
+              <li class="lift"><span class="name">Lithia</span><span class="role">Triple chair</span><span class="status">Open</span></li>
+              <li class="lift"><span class="name">Comer</span><span class="role">Triple chair</span><span class="status">Open</span></li>
+              <li class="lift"><span class="name">Windsor</span><span class="role">Double chair</span><span class="status">Open</span></li>
+              <li class="lift"><span class="name">Ariel</span><span class="role">Double chair</span><span class="status status-later">Opens 10:30</span></li>
+            </ul>
+            <ul class="lifts" data-only="summer">
+              <li class="lift"><span class="name">Summit Trail</span><span class="role">Hiking to the top</span><span class="status">Open</span></li>
+              <li class="lift"><span class="name">Siskiyou Crest</span><span class="role">Disc golf course</span><span class="status">Open</span></li>
+              <li class="lift"><span class="name">Uphill routes</span><span class="role">Designated routes</span><span class="status">Open</span></li>
+            </ul>
+          </div>
+
+          <div class="sub-card road">
+            <div data-only="winter">
+              <h3 class="h3" style="margin-bottom:12px">Getting up the hill</h3>
+              <p class="status">Plowed this morning</p>
+              <p class="small">Carry chains or traction tires.</p>
+              <p class="small muted">An Oregon Sno-Park permit is required to park.</p>
+            </div>
+            <div data-only="summer">
+              <h3 class="h3" style="margin-bottom:12px">Before you head up</h3>
+              <p class="small">Uphill travel is open at all times on designated routes.</p>
+              <p class="small muted">Sledding is never allowed at the ski area.</p>
+            </div>
+            <div class="quick">
+              <a class="btn btn-line-dark btn-sm" href="report-headline.html#weather">Webcams</a>
+              <a class="btn btn-line-dark btn-sm" href="#report">Road cameras</a>
+              <a class="btn btn-line-dark btn-sm" href="report-headline.html#weather">Weather station</a>
+              <a class="btn btn-line-dark btn-sm" href="report-headline.html">Full report</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="plan" aria-labelledby="plan-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h2" id="plan-title">
+          <span data-only="winter">Explore winter</span>
+          <span data-only="summer">Plan a summer day</span>
+        </h2>
+        <a class="link small" href="events.html#hours" data-only="winter">Winter operating schedule</a>
+        <a class="link small" href="#other" data-only="summer">All summer events</a>
+      </div>
+
+      <div class="card-grid swipe" data-only="winter">
+        <a class="card photo-card" href="#plan">
+          <img src="https://www.mtashland.com/wp-content/uploads/2026/04/DSC2007-1-2-1-scaled.jpg" alt="A young skier in goggles smiling on a snowy slope" loading="lazy" />
+          <div class="body">
+            <h3 class="h3">Lift tickets</h3>
+            <p>Kids 6 and under ski free.</p>
+            <span class="card-cta">Buy lift tickets</span>
+          </div>
+        </a>
+        <a class="card photo-card" href="#plan">
+          <img src="https://www.mtashland.com/wp-content/uploads/2023/01/Instructor-2-scaled.jpg" alt="An instructor with a group of young skiers in a lesson" loading="lazy" />
+          <div class="body">
+            <h3 class="h3">Lessons</h3>
+            <p>Group lessons from age 4. Private lessons for any level.</p>
+            <span class="badge">Walk-ups when instructors are free</span>
+            <span class="card-cta">Book a lesson</span>
+          </div>
+        </a>
+        <a class="card photo-card" href="#plan">
+          <img src="https://www.mtashland.com/wp-content/uploads/2020/06/Mt.-Ashland-Lodge_2560px.jpg" alt="The Mt. Ashland lodge in deep snow beside the lift" loading="lazy" />
+          <div class="body">
+            <h3 class="h3">Rentals</h3>
+            <p>Open at 8 AM.</p>
+            <span class="badge">20% off with a lesson</span>
+            <span class="card-cta">See rental rates</span>
+          </div>
+        </a>
+        <a class="card photo-card" href="#plan">
+          <img src="https://www.mtashland.com/wp-content/uploads/2020/05/Dreamtime.jpg" alt="A skier on a groomed run with mountains on the horizon" loading="lazy" />
+          <div class="body">
+            <h3 class="h3">Season passes</h3>
+            <p>Partner perks at mountains from Tahoe to Alaska.</p>
+            <span class="badge">No blackout dates</span>
+            <span class="card-cta">Buy a season pass</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="card-grid swipe" data-only="summer">
+        <a class="card photo-card" href="#plan">
+          <img src="https://www.mtashland.com/wp-content/uploads/2025/05/DSC9139-scaled.jpg" alt="A hiker and dog walking up a summer slope near the summit" loading="lazy" />
+          <div class="body">
+            <h3 class="h3">Hiking</h3>
+            <p>The Summit Trail runs from the parking lot to the highest peak in the Siskiyous, 1.8 miles round trip.</p>
+            <span class="badge">Advanced trail</span>
+            <span class="card-cta">See the trails</span>
+          </div>
+        </a>
+        <a class="card photo-card" href="#plan">
+          <img src="https://www.mtashland.com/wp-content/uploads/2025/05/Website-Hero-Image-Banners-scaled.jpg" alt="Players on the disc golf course among the firs" loading="lazy" style="object-position: 40% 50%" />
+          <div class="body">
+            <h3 class="h3">Disc golf</h3>
+            <p>The Siskiyou Crest course has 18 holes, par 56, and is free to play.</p>
+            <span class="badge">Open daily</span>
+            <span class="card-cta">See the course</span>
+          </div>
+        </a>
+        <a class="card photo-card" href="#plan">
+          <img src="https://www.mtashland.com/wp-content/uploads/2026/03/DSC0502-scaled.jpg" alt="A group of kids at camp in the forest" loading="lazy" />
+          <div class="body">
+            <h3 class="h3">Alpine Adventure Camps</h3>
+            <p>A week of hiking, games, nature and art for kids.</p>
+            <span class="badge">$339 a week</span>
+            <span class="card-cta">Register for camp</span>
+          </div>
+        </a>
+        <a class="card photo-card" href="#plan">
+          <img src="https://www.mtashland.com/wp-content/uploads/2019/05/Mt_Ashland_Groups.jpg" alt="Guests playing a giant stacking game at a mountain event" loading="lazy" />
+          <div class="body">
+            <h3 class="h3">Events and weddings</h3>
+            <p>Drive-in movie nights and concerts in summer. The mountain also hosts weddings and private events.</p>
+            <span class="card-cta">See upcoming events</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- events -->
+  <section class="section" id="events" aria-labelledby="events-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h2" id="events-title">Upcoming events</h2>
+        <a class="link small" href="events.html">All events</a>
+      </div>
+      <div class="info-grid" id="events-grid"><a class="card news-card" href="event-nye.html" style="overflow:hidden"><img src="https://www.mtashland.com/wp-content/uploads/2020/06/Mt.-Ashland-Lodge_2560px.jpg" alt="The Mt. Ashland lodge in deep snow beside the lift" loading="lazy" /><div class="body"><p>Thursday, December 31, 3 PM to 9 PM</p><h3>New Year&#x27;s Eve twilight</h3><p>Sample event. The lifts run until 9 PM.</p><span class="card-cta">See the event</span></div></a><a class="card news-card" href="event-learn.html" style="overflow:hidden"><img src="https://www.mtashland.com/wp-content/uploads/2023/01/Instructor-2-scaled.jpg" alt="An instructor with a group of young skiers in a lesson" loading="lazy" /><div class="body"><p>January 4 to 8, all day</p><h3>Learn to ski and ride week</h3><p>Sample event. Group lessons for first-timers.</p><span class="card-cta">See the event</span></div></a><a class="card news-card" href="event-race.html" style="overflow:hidden"><img src="https://www.mtashland.com/wp-content/uploads/2020/05/Dreamtime.jpg" alt="A skier on a groomed run with mountains on the horizon" loading="lazy" /><div class="body"><p>Saturday, January 9, 9:30 AM to 2 PM</p><h3>Youth race series: slalom</h3><p>Sample event.</p><span class="card-cta">See the event</span></div></a></div>
+    </div>
+  </section>
+  <!-- /events -->
+
+  <section class="mountain-band" id="mountain" aria-labelledby="mountain-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 class="h2" id="mountain-title">Maps and statistics</h2>
+        </div>
+      </div>
+
+      <dl class="stats">
+        <div class="stat"><dt>Summit</dt><dd>7,533<small>ft</small></dd></div>
+        <div class="stat"><dt>Base</dt><dd>6,344<small>ft</small></dd></div>
+        <div class="stat"><dt>Vertical drop</dt><dd>1,150<small>ft</small></dd></div>
+        <div class="stat"><dt>Acres</dt><dd>223</dd></div>
+        <div class="stat"><dt>Runs</dt><dd>45</dd></div>
+        <div class="stat"><dt>Annual snowfall</dt><dd>223<small>in</small></dd></div>
+      </dl>
+
+      <div class="pods" id="pods"></div>
+
+      <div class="wall-foot">
+        <span class="legend" data-only="winter">
+          <span class="sw sw-open">Open</span><span class="sw sw-closed">Closed</span>
+          <span id="open-count"></span>
+        </span>
+        <span data-only="summer">In summer, the slopes open for hiking and disc golf.</span>
+        <span class="maps">
+          <a class="btn btn-line-light btn-sm" href="#mountain">Winter trail map</a>
+          <a class="btn btn-line-light btn-sm" href="#mountain">Summer trail map</a>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="other" aria-labelledby="other-title">
+    <div class="wrap">
+      <div class="feature">
+        <img data-only="winter" src="https://www.mtashland.com/wp-content/uploads/2025/05/DSC9237-scaled.jpg" alt="A nature trail sign on a fir in summer" loading="lazy" />
+        <img data-only="summer" src="https://www.mtashland.com/wp-content/uploads/2020/05/Mt_Ashland_Season_Pass-scaled.jpg" alt="A skier carving through fresh powder past snow-covered trees" loading="lazy" />
+        <div class="feature-copy">
+          <h2 class="h2" id="other-title">
+            <span data-only="winter">The mountain in summer</span>
+            <span data-only="summer">The mountain in winter</span>
+          </h2>
+          <p data-only="winter">Hiking, disc golf, kids' camps and drive-in movies.</p>
+          <p data-only="summer">The season runs from mid-December to mid-April, with twilight skiing until 9 PM on select nights and passes with no blackout dates.</p>
+          <a class="btn btn-dark" href="#other" data-only="winter">Explore summer</a>
+          <a class="btn btn-dark" href="#other" data-only="summer">Explore winter</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="support" aria-labelledby="support-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 class="h2" id="support-title">A 501(c)(3) serving our community since 1964</h2>
+        </div>
+      </div>
+      <div class="support-grid">
+        <div class="card project">
+          <img src="https://www.mtashland.com/wp-content/uploads/2020/05/Windsor.jpg" alt="The Windsor chairlift rising through snow-covered firs above the clouds" loading="lazy" />
+          <div class="body">
+            <h3 class="h3">The chairlift project</h3>
+            <p>The Ariel and Windsor chairlifts are more than 45 years old. Windsor is paid for and gets replaced in spring 2027. We are still raising money for Ariel.</p>
+            <div class="project-actions">
+              <a class="btn btn-dark" href="#support">Donate to the chairlift project</a>
+              <a class="btn btn-line-dark" href="#info">Read the latest update</a>
+            </div>
+          </div>
+        </div>
+        <div class="side-stack">
+          <a class="card side-card" href="#support">
+            <h3 class="h3">Volunteer</h3>
+            <p>More than 150 people volunteer with the After School Youth Program each year.</p>
+            <span class="card-cta" style="padding-top:12px">Volunteer with us</span>
+          </a>
+          <a class="card side-card" href="#support">
+            <h3 class="h3">Work on the mountain</h3>
+            <p>We hire more than 200 people each winter.</p>
+            <span class="card-cta" style="padding-top:12px">See open jobs</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="info" aria-labelledby="info-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h2" id="info-title">Latest news</h2>
+        <a class="link small" href="#info">All news</a>
+      </div>
+      <div class="info-grid">
+        <a class="card news-card" href="#info" style="overflow:hidden">
+          <img class="rachel" src="https://www.mtashland.com/wp-content/uploads/2026/08/Mt.-Ashland-Association_Rachel-Canada_1-2.jpg" alt="Portrait of Rachel Canada" loading="lazy" />
+          <div class="body">
+            <h3>Mt. Ashland Association appoints Rachel Canada as general manager</h3>
+            <p>Canada started on September 1, 2026.</p>
+            <span class="card-cta">Read more</span>
+          </div>
+        </a>
+        <a class="card news-card" href="#info" style="overflow:hidden">
+          <img src="https://www.mtashland.com/wp-content/uploads/2025/05/DSC5057-2-4-scaled.jpg" alt="A red chairlift chair over a snowy run" loading="lazy" />
+          <div class="body">
+            <h3>Windsor chairlift replacement fully funded, construction set for spring 2027</h3>
+            <p>The new triple chair should be running for the 2027/28 season.</p>
+            <span class="card-cta">Read more</span>
+          </div>
+        </a>
+        <div class="card getting">
+          <h3 class="h3">Getting here</h3>
+          <address>11 Mt. Ashland Ski Road</address>
+          <p>Exit 6 off I-5, then 8.5 miles up the access road. Carry chains in winter.</p>
+          <p class="permit">Sno-Park permit required: $6 for the day or $30 for the year, sold in the rental shop and the lodge.</p>
+          <dl class="miles" aria-label="Driving distances in miles">
+            <div><dt>Ashland</dt><dd>22 mi</dd></div>
+            <div><dt>Medford</dt><dd>36 mi</dd></div>
+            <div><dt>Klamath Falls</dt><dd>81 mi</dd></div>
+            <div><dt>Redding</dt><dd>134 mi</dd></div>
+            <div><dt>Eugene</dt><dd>196 mi</dd></div>
+            <div><dt>Sacramento</dt><dd>293 mi</dd></div>
+            <div><dt>Portland</dt><dd>304 mi</dd></div>
+            <div><dt>San Francisco</dt><dd>348 mi</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="signup">
+      <div>
+        <h2 class="h2" style="font-size: clamp(24px, 2.6vw, 34px)">Join our email list</h2>
+      </div>
+      <form id="signup">
+        <label for="email">Email address</label>
+        <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+        <button class="btn btn-light" type="submit">Sign up</button>
+      </form>
+    </div>
+
+    <div class="foot-links">
+      <div>
+        <h3>The mountain</h3>
+        <ul><li><a href="report-headline.html">Mountain report</a></li><li><a href="report-headline.html#weather">Webcams</a></li><li><a href="#mountain">Trail maps</a></li><li><a href="events.html#hours">Operating schedule</a></li><li><a href="#mountain">Safety</a></li></ul>
+      </div>
+      <div>
+        <h3>Tickets &amp; passes</h3>
+        <ul><li><a href="#plan">Lift tickets</a></li><li><a href="#plan">Season passes</a></li><li><a href="#plan">Gold passes</a></li><li><a href="#plan">Gift cards</a></li></ul>
+      </div>
+      <div>
+        <h3>Learn</h3>
+        <ul><li><a href="#plan">Group lessons</a></li><li><a href="#plan">Private lessons</a></li><li><a href="#plan">School programs</a></li><li><a href="#plan">Rentals</a></li></ul>
+      </div>
+      <div>
+        <h3>Summer</h3>
+        <ul><li><a href="#other">Hiking</a></li><li><a href="#other">Disc golf</a></li><li><a href="#other">Camps</a></li><li><a href="events.html">Events</a></li><li><a href="#other">Weddings</a></li></ul>
+      </div>
+      <div>
+        <h3>About</h3>
+        <ul><li><a href="#support">Nonprofit</a></li><li><a href="#support">Donate</a></li><li><a href="#support">Volunteer</a></li><li><a href="#support">Employment</a></li><li><a href="#info">Contact</a></li></ul>
+      </div>
+    </div>
+
+    <div class="foot-base">
+      <div>
+        <span class="wordmark">Mt. Ashland</span>
+        11 Mt. Ashland Ski Road, Ashland, Oregon<br />
+        Business office: 693 Washington Street, Suite A, Ashland
+      </div>
+      <div style="max-width: 44ch">
+        A design concept by Dayne Petera, dayne.design. Not the live site.<br />
+        Photos, facts and run names from mtashland.com. Conditions are sample data.
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const header = document.querySelector('.site-header');
+  const hero = document.querySelector('.hero');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Runs from the Mt. Ashland trail report, grouped by terrain pod.
+     A second value of 1 marks a closure in the sample report. */
+  const pods = [
+    { name: 'Sonnet and Lithia', lifts: 'Learning and easier terrain', runs: [ ["Sonnet"], ["Blossom"], ["Bumblebee"], ["Lupine"], ["Poma", 1] ] },
+    { name: 'Comer and Windsor', lifts: 'The middle of the mountain', runs: [ ["Aisle One"], ["Doug's Way"], ["Upper Juliet"], ["Lower Juliet"], ["Mercutio"], ["Upper Romeo"], ["Lower Romeo"], ["Dan's Slot"], ["Titus"], ["Windsor Chairline"], ["Upper Bottom"], ["Lower Bottom"], ["Betwixt"], ["Avon"], ["Lower Tempest"], ["Brutus"], ["Lower Winter"] ] },
+    { name: 'Ariel', lifts: 'The upper mountain and the bowl', runs: [ ["Ado"], ["Ariel Chairline"], ["Balcony"], ["Birnam Wood"], ["Pistol"], ["Coolwater"], ["Upper Winter"], ["Upper Tempest"], ["Upper Dream"], ["Lower Dream"], ["West Dream"], ["Caliban"], ["Rodgers Way"], ["Wong's"], ["Chute 1", 1], ["Chute 2", 1], ["Chute 3", 1], ["Chute 4", 1], ["Chute 5", 1], ["2nd Bowl", 1], ["Moraine Glade", 1] ] },
+  ];
+
+  const podsEl = document.getElementById('pods');
+  let total = 0, open = 0;
+  pods.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'pod';
+    const podOpen = p.runs.filter(r => !r[1]).length;
+    card.innerHTML = `<div class="pod-head"><div><h3>${p.name}</h3><p>${p.lifts}</p></div>` +
+      `<span class="pod-count" data-only="winter">${podOpen} of ${p.runs.length} open</span>` +
+      `<span class="pod-count" data-only="summer">${p.runs.length} runs</span></div>`;
+    const ul = document.createElement('ul');
+    ul.className = 'runs';
+    p.runs.forEach(([name, closed]) => {
+      const li = document.createElement('li');
+      li.textContent = name;
+      total++;
+      if (!closed) { li.dataset.open = ''; open++; }
+      else { li.setAttribute('aria-label', name + ', closed'); }
+      ul.appendChild(li);
+    });
+    card.appendChild(ul);
+    podsEl.appendChild(card);
+  });
+  document.getElementById('open-count').textContent = `${open} of ${total} runs open`;
+
+  /* The one orchestrated moment: open runs light up in turn. */
+  const openRuns = [...podsEl.querySelectorAll('li[data-open]')];
+  const light = () => openRuns.forEach((li, i) => {
+    li.style.transitionDelay = reduce.matches ? '0ms' : `${i * 26}ms`;
+    li.classList.add('lit');
+  });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) { light(); io.disconnect(); }
+    }, { threshold: 0.2 });
+    io.observe(podsEl);
+  } else { light(); }
+
+  /* No season switch: the mountain swaps the content when the season turns.
+     To preview the summer content in this concept, add #summer to the address. */
+  if (location.hash === '#summer') {
+    root.dataset.season = 'summer';
+  }
+
+  /* Header turns solid once it leaves the photo */
+  const onScroll = () => {
+    const edge = hero.offsetTop + hero.offsetHeight - header.offsetHeight;
+    header.classList.toggle('solid', window.scrollY >= edge - 1);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  /* Menu (small screens) */
+  const menu = document.getElementById('menu');
+  const menuBtn = document.querySelector('.menu-btn');
+  const shut = () => { menu.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
+  menuBtn.addEventListener('click', () => {
+    menu.hidden = false;
+    menuBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    menu.querySelector('.menu-close').focus();
+  });
+  menu.querySelector('.menu-close').addEventListener('click', () => { shut(); menuBtn.focus(); });
+  menu.querySelectorAll('nav a, .menu-foot a').forEach(a => a.addEventListener('click', shut));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { shut(); menuBtn.focus(); } });
+
+  /* Newsletter: a concept, so confirm in place */
+  document.getElementById('signup').addEventListener('submit', e => {
+    e.preventDefault();
+    e.target.outerHTML = '<p class="signup-done">Signed up. On the real site, this goes to the newsletter list.</p>';
+  });
+})();
+</script>
+<script src="site-alerts.js?v=0d2282c2"></script>
+<script src="dev-panel.js?v=3b1d5e6d"></script>
+</body>
+</html>
