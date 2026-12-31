@@ -223,6 +223,17 @@
   });
 
   /* Webcams: the latest still, and the live player when someone asks for it */
+  /* hls.js plays live camera feeds in any browser. It's only fetched when someone presses Watch live. */
+  let hlsLoad;
+  const player = () => hlsLoad || (hlsLoad = new Promise(done => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.light.min.js';
+    s.integrity = 'sha384-6zVopFZ6MnadnshQ07Vs8phFH+j+4/Ug+8qEZUIrwOiEv3+rW6ndNweevq1hUH93';
+    s.crossOrigin = 'anonymous';
+    s.onload = () => done(window.Hls && window.Hls.isSupported() ? window.Hls : null);
+    s.onerror = () => { hlsLoad = null; done(null); };
+    document.head.append(s);
+  }));
   document.querySelectorAll('[data-cam]').forEach(fig => {
     const view = fig.querySelector('.k-cam-view');
     const img = view.querySelector('img');
@@ -239,15 +250,62 @@
     }).observe(view);
     img.addEventListener('load', done);
     img.addEventListener('error', off);
-    btn.addEventListener('click', () => {
-      const live = view.querySelector('iframe');
-      if (live) { live.remove(); btn.textContent = 'Watch live'; return; }
+    /* Watch live plays the camera's own feed, so it starts on the first press. Brownrice's player needs a second one
+       on most cameras, so it's only the fallback, for a feed that won't play. It goes back to the still after
+       10 minutes, like their player. */
+    const cam = fig.dataset.cam;
+    const feed = `https://streamer9.brownrice.com/${cam}/${cam}.stream/main_playlist.m3u8`;
+    let live = null, hls = null, late, end;
+    const drop = () => {
+      clearTimeout(late); clearTimeout(end);
+      if (hls) { hls.destroy(); hls = null; }
+      if (live && live.tagName === 'VIDEO') { live.pause(); live.removeAttribute('src'); live.load(); }
+      if (live) live.remove();
+      live = null;
+    };
+    const stop = () => { drop(); btn.textContent = 'Watch live'; };
+    const put = el => { drop(); live = el; view.append(el); btn.textContent = 'Stop'; };
+    const theirs = () => {
       const f = document.createElement('iframe');
-      f.src = `https://player.brownrice.com/embed/${fig.dataset.cam}`;
-      f.title = `${name}, live`;
       f.allow = 'autoplay; fullscreen';
-      view.append(f);
-      btn.textContent = 'Stop';
+      f.title = `${name}, live`;
+      f.src = `https://player.brownrice.com/embed/${cam}`;
+      put(f);
+    };
+    btn.addEventListener('click', async () => {
+      if (live) { stop(); return; }
+      const v = document.createElement('video');
+      v.muted = v.playsInline = v.controls = true;
+      if (!img.hidden) v.poster = img.src;
+      v.setAttribute('aria-label', `${name}, live`);
+      put(v);
+      const fail = () => { if (live === v) theirs(); };
+      const Hls = await player();
+      if (live !== v) return;                               // stopped while the player was loading
+      let tries = 0;
+      const again = () => {                                 // a camera that drops out breaks or ends its feed, so try it again
+        clearTimeout(late);
+        if (tries++ < 4) late = setTimeout(start, 1500); else fail();
+      };
+      v.addEventListener('ended', again);
+      const start = () => {
+        if (live !== v) return;
+        clearTimeout(late);
+        late = setTimeout(() => { if (!v.readyState) fail(); }, 15000);      // nothing at all yet; a slow feed is left to load
+        if (hls) hls.destroy();
+        hls = new Hls({ liveDurationInfinity: true });
+        hls.on(Hls.Events.ERROR, (e, d) => { if (d.fatal) again(); });
+        hls.loadSource(feed);
+        hls.attachMedia(v);
+        v.play().catch(() => {});
+      };
+      end = setTimeout(stop, 600000);
+      if (Hls) start();
+      else if (v.canPlayType('application/vnd.apple.mpegurl')) {
+        v.addEventListener('error', fail);
+        v.src = feed;
+        v.play().catch(() => {});
+      } else fail();
     });
   });
   document.querySelectorAll('[data-road-cam]').forEach(img => {
