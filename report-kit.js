@@ -131,35 +131,6 @@
     document.fonts.load('40px "Material Symbols Outlined"', 'cloud').then(f => { if (f.length) document.documentElement.classList.add('k-icons'); }, () => {});
   }
 
-  /* Slides: Back and Next, and which card is in front */
-  document.querySelectorAll('[data-kit-slides]').forEach(box => {
-    const track = box.querySelector('.k-slides-track');
-    const nav = box.querySelector('.k-slides-nav');
-    const cards = [...track.children];
-    const btns = [...nav.querySelectorAll('[data-step]')];
-    const left = c => c.offsetLeft - cards[0].offsetLeft;
-    const end = () => track.scrollWidth - track.clientWidth;
-    let now = 0;
-    const show = i => {
-      now = i;
-      nav.querySelector('[aria-live]').textContent = `${i + 1} of ${cards.length}`;
-      btns.forEach(b => { b.disabled = b.dataset.step < 0 ? i === 0 : i === cards.length - 1; });
-    };
-    const read = () => {
-      const x = track.scrollLeft;
-      show(x >= end() - 2 && end() > 2 ? cards.length - 1 : cards.reduce((best, c, i) => Math.abs(left(c) - x) < Math.abs(left(cards[best]) - x) ? i : best, 0));
-    };
-    let wait;
-    track.addEventListener('scroll', () => { clearTimeout(wait); wait = setTimeout(read, 90); }, { passive: true });
-    btns.forEach(b => b.addEventListener('click', () => {
-      const i = Math.min(cards.length - 1, Math.max(0, now + Number(b.dataset.step)));
-      show(i);
-      track.scrollTo({ left: Math.min(left(cards[i]), end()), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    }));
-    nav.hidden = false;
-    show(0);
-  });
-
   /* Open all / Close all for a group of accordions */
   document.querySelectorAll('[data-kit-toggle]').forEach(btn => {
     const box = document.getElementById(btn.dataset.kitToggle);
@@ -176,6 +147,70 @@
     });
     box.addEventListener('toggle', sync, true);
     sync();
+  });
+
+  /* Slides, forecast hours, days and advisories leave the page once they are over */
+  document.querySelectorAll('[data-until]').forEach(el => { if (Date.parse(el.dataset.until) <= Date.now()) el.remove(); });
+  document.querySelectorAll('[data-wx-empty]').forEach(el => { el.hidden = !!document.querySelector('#days [data-until]'); });
+
+  /* Photo slides on the home page. They change on their own until someone uses them or presses Pause, wait while
+     the pointer or the keyboard is on them, and never move by themselves for people who ask for less motion. */
+  document.querySelectorAll('[data-kit-show]').forEach(box => {
+    const slides = [...box.querySelectorAll('.k-show-slide')];
+    if (slides.length < 2) return;
+    const nav = box.querySelector('.k-show-nav'), count = box.querySelector('.k-show-count'), play = box.querySelector('[data-play]');
+    const EVERY = 8000;
+    let now = 0, timer = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const held = new Set();
+    const photo = i => {
+      const img = slides[i % slides.length].querySelector('img');
+      if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
+      return img;
+    };
+    const show = i => {
+      now = (i + slides.length) % slides.length;
+      photo(now);
+      slides.forEach((s, k) => { s.classList.toggle('is-on', k === now); s.inert = k !== now; });
+      count.textContent = `${now + 1} of ${slides.length}`;
+    };
+    const wait = (ms = EVERY) => {
+      clearTimeout(timer);
+      if (!playing || held.size || document.hidden) return;
+      photo(now + 1);
+      timer = setTimeout(() => {
+        if (!photo(now + 1).complete) { wait(500); return; }
+        show(now + 1);
+        wait();
+      }, ms);
+    };
+    const run = on => {
+      playing = on;
+      play.textContent = on ? 'Pause' : 'Play';
+      count.setAttribute('aria-live', on ? 'off' : 'polite');
+      wait();
+    };
+    const hold = (why, on) => { held[on ? 'add' : 'delete'](why); wait(); };
+    const step = n => { run(false); show(now + n); };
+    nav.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => step(Number(b.dataset.step))));
+    play.addEventListener('click', () => { held.clear(); run(!playing); });
+    box.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hold('pointer', true); });
+    box.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hold('pointer', false); });
+    box.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) hold('focus', true); });
+    box.addEventListener('focusout', () => hold('focus', false));
+    let from = null;
+    box.addEventListener('touchstart', e => { from = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+    box.addEventListener('touchend', e => {
+      if (!from) return;
+      const dx = e.changedTouches[0].clientX - from.clientX, dy = e.changedTouches[0].clientY - from.clientY;
+      from = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    document.addEventListener('visibilitychange', () => wait());
+    slides.forEach((s, i) => s.setAttribute('aria-label', `${i + 1} of ${slides.length}`));
+    nav.hidden = false;
+    show(0);
+    const go = () => run(playing);
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
   });
 
   /* Webcams: the latest still, and the live player when someone asks for it */
