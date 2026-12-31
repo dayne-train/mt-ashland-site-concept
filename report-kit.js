@@ -160,7 +160,8 @@
     if (slides.length < 2) return;
     const nav = box.querySelector('.k-show-nav'), count = box.querySelector('.k-show-count'), play = box.querySelector('[data-play]');
     const EVERY = 8000;
-    let now = 0, timer = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const bars = slides.map(() => box.querySelector('.k-show-bars').appendChild(document.createElement('span')).appendChild(document.createElement('i')));
+    let now = 0, turn = null, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     const held = new Set();
     const photo = i => {
       const img = slides[i % slides.length].querySelector('img');
@@ -171,21 +172,29 @@
       now = (i + slides.length) % slides.length;
       photo(now);
       slides.forEach((s, k) => { s.classList.toggle('is-on', k === now); s.inert = k !== now; });
-      count.textContent = `${now + 1} of ${slides.length}`;
+      count.textContent = `Slide ${now + 1} of ${slides.length}`;
+      if (turn) { turn.onfinish = null; turn.cancel(); turn = null; }
+      bars.forEach((b, k) => b.parentNode.classList.toggle('is-full', k <= now));
     };
-    const wait = (ms = EVERY) => {
-      clearTimeout(timer);
-      if (!playing || held.size || document.hidden) return;
-      photo(now + 1);
-      timer = setTimeout(() => {
-        if (!photo(now + 1).complete) { wait(500); return; }
-        show(now + 1);
-        wait();
-      }, ms);
+    /* The bar is the clock: the next slide comes when this one's bar is full, and holding the slide holds the bar */
+    const next = () => {
+      if (!playing || held.size || !photo(now + 1).complete) { setTimeout(() => { if (turn && turn.playState === 'finished') next(); }, 300); return; }
+      show(now + 1);
+      wait();
+    };
+    const wait = () => {
+      if (!playing || held.size || document.hidden) { if (turn && turn.playState === 'running') turn.pause(); return; }
+      if (!turn) {
+        photo(now + 1);
+        bars[now].parentNode.classList.remove('is-full');
+        turn = bars[now].animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: EVERY, fill: 'forwards' });
+        turn.onfinish = next;
+      } else if (turn.playState === 'paused') turn.play();
     };
     const run = on => {
       playing = on;
-      play.textContent = on ? 'Pause' : 'Play';
+      play.classList.toggle('is-paused', !on);
+      play.setAttribute('aria-label', on ? 'Pause slides' : 'Play slides');
       count.setAttribute('aria-live', on ? 'off' : 'polite');
       wait();
     };

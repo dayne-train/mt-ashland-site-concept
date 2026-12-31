@@ -316,27 +316,32 @@ body:not([data-site-alerts]) .k-status--later { color: #8a5200; }
 a.k-card:hover h3 { text-decoration: underline; text-underline-offset: 0.15em; }
 
 /* Photo slides: the photo that opens the home page and the ones behind it. The next one fades in on top. */
-.k-show { display: grid; align-items: stretch; touch-action: pan-y; }
+.k-show { --bars: calc(4px + var(--sp-4)); display: grid; align-items: stretch; touch-action: pan-y; }
 .k-show::after { content: none; }
 .k-show-slides { grid-area: 1 / 1; display: grid; min-width: 0; }
 .k-show-slide { grid-area: 1 / 1; position: relative; min-width: 0; display: flex; align-items: flex-end; opacity: 0; visibility: hidden; transition: opacity 0s 0.6s, visibility 0s 0.6s; }
 .k-show-slide.is-on { z-index: 1; opacity: 1; visibility: visible; transition: opacity 0.6s; }
 .k-show-slide > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--brand); }
 .k-show-slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgba(5, 18, 30, 0.42), rgba(5, 18, 30, 0) 62%), linear-gradient(to top, rgba(5, 18, 30, 0.8), rgba(5, 18, 30, 0.5) 34%, rgba(5, 18, 30, 0) 70%); }
-.k-show-slide > .k-wrap { position: relative; z-index: 1; width: 100%; padding-top: var(--sp-6); padding-bottom: var(--sp-6); display: grid; gap: var(--sp-4); justify-items: start; }
+.k-show-slide > .k-wrap { position: relative; z-index: 1; width: 100%; padding-top: var(--sp-6); padding-bottom: calc(var(--sp-5) + var(--bars)); display: grid; gap: var(--sp-4); justify-items: start; }
 .k-show-slide h2 { font-size: var(--fs-xl); font-weight: var(--w-strong); line-height: 0.95; letter-spacing: -0.01em; }
 .k-show-slide :is(h1, h2) { text-wrap: balance; overflow-wrap: anywhere; }
 .k-show-slide p { color: #fff; font-weight: var(--w-strong); text-wrap: balance; }
 .k-show-slide .k-actions { margin-top: 0; }
 .k-show-nav { grid-area: 1 / 1; align-self: end; min-width: 0; z-index: 2; pointer-events: none; }
-.k-show-nav > .k-wrap { padding-bottom: var(--sp-6); display: flex; justify-content: flex-end; align-items: center; gap: var(--sp-2); }
-.k-show-nav .k-btn { pointer-events: auto; flex: none; min-width: 44px; min-height: 44px; padding: 0; }
-.k-show-nav [data-play] { min-width: 76px; margin-right: var(--sp-2); }
-.k-show-count { min-width: 4em; text-align: center; font-weight: var(--w-strong); font-variant-numeric: lining-nums tabular-nums; }
+.k-show-nav > .k-wrap { padding-bottom: var(--sp-5); display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--sp-2); }
+.k-show-nav .k-btn { pointer-events: auto; flex: none; min-width: 44px; min-height: 44px; padding: 0; border: 0; }
+.k-show-nav .k-btn:hover { background: rgba(255, 255, 255, 0.18); }
+.k-show-nav [data-play]:not(.is-paused) .k-show-play, .k-show-nav .is-paused .k-show-pause { display: none; }
+.k-show-nav [data-step="1"] { margin-right: calc(-1 * var(--sp-4)); }
+/* One bar for each slide. The one showing fills up over its turn. */
+.k-show-bars { flex: 0 0 100%; display: flex; gap: var(--sp-2); margin-top: calc(var(--sp-4) - var(--sp-2)); }
+.k-show-bars > span { flex: 1; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.35); overflow: hidden; }
+.k-show-bars i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: 0 50%; }
+.k-show-bars .is-full i { transform: none; }
 @media (max-width: 700px) {
-  .k-show-slide > .k-wrap { padding-bottom: calc(var(--sp-5) + 44px + var(--sp-5)); }
-  .k-show-nav > .k-wrap { padding-bottom: var(--sp-5); }
-  .k-show-nav [data-play] { margin-right: auto; }
+  .k-show-slide > .k-wrap { padding-bottom: calc(var(--sp-5) + 44px + var(--sp-5) + var(--bars)); }
+  .k-show-nav [data-play] { margin-left: calc(-1 * var(--sp-4)); margin-right: auto; }
 }
 
 /* Field: one text input with its button */
