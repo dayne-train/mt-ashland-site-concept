@@ -9,10 +9,10 @@
 
   /* Runs and difficulty from the Mt. Ashland trail report (the icons, not their alt text).
      A third value of 1 marks a closure in the sample report. */
-  const pods = held.applyToPods([{"name": "Sonnet and Lithia", "lifts": [["Sonnet", "Open"], ["Lithia", "Open"]], "runs": [["Sonnet", "gc"], ["Blossom", "gc"], ["Bumblebee", "bs"], ["Lupine", "bs"], ["Poma", "bs", 1]]}, {"name": "Comer and Windsor", "lifts": [["Comer", "Open"], ["Windsor", "Open"]], "runs": [["Aisle One", "bs"], ["Doug's Way", "bs"], ["Upper Juliet", "bd"], ["Lower Juliet", "bs"], ["Mercutio", "bd"], ["Upper Romeo", "bd"], ["Lower Romeo", "bs"], ["Dan's Slot", "bs"], ["Titus", "bd"], ["Windsor Chairline", "bd"], ["Upper Bottom", "bd"], ["Lower Bottom", "bs"], ["Betwixt", "bs"], ["Avon", "bs"], ["Lower Tempest", "bs"], ["Brutus", "bd"], ["Lower Winter", "bs"]]}, {"name": "Ariel", "lifts": [["Ariel", "Opens 10:30"]], "runs": [["Ado", "bd"], ["Ariel Chairline", "bd"], ["Balcony", "bd"], ["Birnam Wood", "bd"], ["Pistol", "bd"], ["Coolwater", "bd"], ["Upper Winter", "bd"], ["Upper Tempest", "bd"], ["Upper Dream", "bs"], ["Lower Dream", "bs"], ["West Dream", "bs"], ["Caliban", "bs"], ["Rodgers Way", "bs"], ["Wong's", "bd"], ["Chute 1", "dd", 1], ["Chute 2", "dd", 1], ["Chute 3", "dd", 1], ["Chute 4", "dd", 1], ["Chute 5", "dd", 1], ["2nd Bowl", "bd", 1], ["Moraine Glade", "bd", 1]]}]);
+  const pods = held.applyToPods([{"name": "Sonnet and Lithia", "lifts": [["Sonnet", "Open"], ["Lithia", "Open"]], "runs": [["Sonnet", "gc"], ["Blossom", "gc"], ["Bumblebee", "bs", 1], ["Lupine", "bs"], ["Poma", "bs"]]}, {"name": "Comer and Windsor", "lifts": [["Comer", "Open"], ["Windsor", "Open"]], "runs": [["Aisle One", "bs"], ["Doug's Way", "bs"], ["Upper Juliet", "bd"], ["Lower Juliet", "bs"], ["Mercutio", "bd"], ["Upper Romeo", "bs"], ["Lower Romeo", "bs"], ["Dan's Slot", "bs"], ["Titus", "bd"], ["Windsor Chairline", "bd"], ["Upper Bottom", "bd"], ["Lower Bottom", "bs"], ["Betwixt", "bs"], ["Avon", "bs"], ["Lower Tempest", "bs"], ["Brutus", "bd", 1], ["Lower Winter", "bs"]]}, {"name": "Ariel", "lifts": [["Ariel", "Closed"]], "runs": [["Ado", "bd", 1], ["Ariel Chairline", "bd", 1], ["Balcony", "bd", 1], ["Birnam Wood", "bd", 1], ["Pistol", "bd"], ["Coolwater", "bd", 1], ["Upper Winter", "bd", 1], ["Upper Tempest", "bd", 1], ["Upper Dream", "bs", 1], ["Lower Dream", "bs", 1], ["West Dream", "bs", 1], ["Caliban", "bs", 1], ["Rodgers Way", "bs", 1], ["Wong's", "bd", 1], ["Chute 1", "dd", 1], ["Chute 2", "dd", 1], ["Chute 3", "dd", 1], ["Chute 4", "dd", 1], ["Chute 5", "dd", 1], ["2nd Bowl", "bd", 1], ["Moraine Glade", "bd", 1]]}]);
 
   /* Lifts: name, kind, status (from data/report.json) */
-  const lifts = held.applyToLifts([["First Act", "Learning carpet", "Open"], ["Sonnet", "Triple chair, easiest terrain", "Open"], ["Lithia", "Triple chair", "Open"], ["Comer", "Triple chair", "Open"], ["Windsor", "Double chair", "Open"], ["Ariel", "Double chair", "Opens 10:30"]]);
+  const lifts = held.applyToLifts([["First Act", "Learning carpet", "Open"], ["Sonnet", "Triple chair, easiest terrain", "Open"], ["Lithia", "Triple chair", "Open"], ["Comer", "Triple chair", "Open"], ["Windsor", "Double chair", "Open"], ["Ariel", "Double chair", "Closed"]]);
 
   const all = pods.flatMap(p => p.runs.map(([name, diff, closed]) => ({ name, diff, closed: !!closed, area: p.name })));
   const openOf = rs => rs.filter(r => !r.closed).length;
@@ -329,52 +329,71 @@
   });
   document.querySelectorAll('form[data-kit-form]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); toast(f.dataset.kitForm); }));
 
-  /* Ticket picker: the day sets the price, from the same rates as the tables and the calendar staff keep */
+  /* Ticket picker: a calendar of prices, and everything about the day you pick. The builder writes the days
+     from the staff calendar, the rates, the events and the forecast. */
   document.querySelectorAll('[data-kit-tickets]').forEach(box => {
-    const d = JSON.parse(box.querySelector('script').textContent);
+    const { days, tickets } = JSON.parse(box.querySelector('script').textContent);
     const f = box.querySelector('form');
     const el = n => f.elements[n];
     const out = n => box.querySelector(`[data-out="${n}"]`);
-    const ymd = x => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     const at = s => new Date(`${s}T12:00`);
-    const plus = (s, n) => { const x = at(s); x.setDate(x.getDate() + n); return ymd(x); };
-    const week = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
-    const info = s => {
-      if (s < d.opens || s > d.closes) return { open: false };
-      const o = d.days[s];
-      if (o) return { open: o.mode === 'open', twilight: o.mode === 'open' && o.twilight };
-      const w = d.weekly[week[at(s).getDay()]];
-      return { open: w.open, twilight: w.open && w.twilight };
-    };
-    const say = s => at(s).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-    const nextOpen = s => { for (let i = 1; i < 200; i++) if (info(plus(s, i)).open) return plus(s, i); return ''; };
+    const say = (s, o = { weekday: 'long', month: 'long', day: 'numeric' }) => at(s).toLocaleDateString('en-US', o);
     const money = n => `$${n.toFixed(2).replace(/\.00$/, '')}`;
-    const today = ymd(new Date());
-    el('day').min = today > d.opens ? today : d.opens;
-    el('day').max = d.closes;
-    const first = [plus(today, 1)].map(s => s < d.opens ? d.opens : s).map(s => info(s).open ? s : nextOpen(s))[0];
-    if (first) el('day').value = first;
-    const update = () => {
-      const s = el('day').value;
-      const i = s ? info(s) : { open: false };
-      [...el('ticket').options].forEach(o => { o.disabled = !!d.tickets[o.value].night && i.open && !i.twilight; });
-      const moved = el('ticket').selectedOptions[0].disabled;
-      if (moved) el('ticket').value = '0';
-      const t = d.tickets[el('ticket').value];
-      const n = [Number(el('adults').value), Number(el('youth').value)];
-      const high = s && (d.holidays.some(([a, b]) => s >= a && s <= b) || [0, 6].includes(at(s).getDay()));
-      const rate = high ? t.high : t.low;
-      const early = s > today;
-      const full = rate[0] * n[0] + rate[1] * n[1];
-      const ok = i.open && s >= today && full > 0;
-      out('day').textContent = !s ? 'Pick a day' : say(s);
-      out('total').textContent = ok ? money(early ? full * 0.9 : full) : '\u2013';
-      const next = s && !i.open ? nextOpen(s) : '';
-      out('note').textContent = !s ? '' : s < today ? 'That day has passed.' : !i.open ? `The ski area is closed that day.${next ? ` The next open day is ${say(next)}.` : ''}`
-        : !full ? 'Add at least one person. Kids 6 and under and seniors 70 and up are free at the ticket desk.'
-        : `${moved ? 'The lifts close at 4 PM that day, so this is now an All Lift ticket. ' : ''}${high ? 'Weekend and holiday' : 'Weekday'} price: ${money(rate[0])} for ages 13 to 69 and ${money(rate[1])} for ages 7 to 12.${early ? ` You save ${money(full * 0.1)} by buying ahead.` : ' The 10% discount needs at least one day ahead.'}`;
-      out('buy').disabled = !ok;
+    const ahead = Object.keys(days).filter(k => k >= today && days[k].open);
+    let day = ahead.find(k => k > today) || ahead[0];
+    if (!day) {
+      box.querySelector('.k-days').remove();
+      out('day').textContent = 'Closed for the season';
+      f.hidden = true;
+      return;
+    }
+    const months = [...new Set(ahead.map(k => k.slice(0, 7)))];
+    let month = day.slice(0, 7);
+    const ticket = () => tickets[el('ticket').value];
+    const fits = k => days[k].open && (!ticket().night || days[k].late);
+    const cell = k => {
+      const x = days[k], ok = k >= today && fits(k), price = `$${(x.high ? ticket().high : ticket().low)[0]}`;
+      const words = k < today ? 'passed' : !x.open ? 'closed' : !ok ? 'no twilight' : price + (x.late ? ', open until 9 PM' : '');
+      return `<button type="button" data-day="${k}"${ok ? '' : ' class="is-off"'} aria-pressed="${k === day}"${k < today ? ' disabled' : ''} aria-label="${say(k)}, ${words}"><b>${Number(k.slice(8))}</b>${ok ? `<span>${price}</span>${x.late ? '<i>9 PM</i>' : ''}` : ''}</button>`;
     };
+    const update = () => {
+      const t = ticket(), x = days[day], ok = fits(day);
+      out('month').textContent = say(`${month}-01`, { month: 'long', year: 'numeric' });
+      box.querySelector('[data-go="-1"]').disabled = month === months[0];
+      box.querySelector('[data-go="1"]').disabled = month === months[months.length - 1];
+      out('grid').innerHTML = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(n => `<span class="k-note" aria-hidden="true">${n}</span>`).join('')
+        + '<span></span>'.repeat(at(`${month}-01`).getDay()) + Object.keys(days).filter(k => k.startsWith(month)).map(cell).join('');
+      out('key').textContent = `Prices are for ${t.name}, ages 13 to 69. 9 PM means the lifts run late. ${t.night ? 'Gray days have no twilight.' : 'Gray days are closed.'}`;
+      out('day').textContent = say(day);
+      const rows = [['Hours', x.open ? x.hours : 'Closed']];
+      if (x.wx) rows.push(['Forecast', x.wx]);
+      if (x.open && x.events) rows.push(['Events', x.events.map(([name, time, href]) => `<p><a class="k-link" href="${href}">${name}</a>${time ? `<br>${time}` : ''}</p>`).join('')]);
+      out('info').innerHTML = rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+      /* A day this ticket can't be used on offers the next one that works. It never swaps the ticket or the day for you. */
+      const next = ok ? '' : ahead.find(k => k > day && fits(k)) || '';
+      out('next').hidden = !next;
+      out('next').dataset.day = next;
+      out('next').textContent = next ? `Next ${t.night ? 'late night' : 'open day'}: ${say(next)}` : '';
+      f.hidden = !x.open;
+      const rate = x.high ? t.high : t.low;
+      const full = rate[0] * el('adults').value + rate[1] * el('youth').value;
+      const early = day > today;
+      out('total').hidden = !(ok && full);
+      out('total').textContent = money(early ? full * 0.9 : full);
+      out('note').textContent = !ok ? `${t.name} tickets are for the nights the lifts run late.` : !full ? 'Add at least one person.'
+        : early ? `You save ${money(full * 0.1)} by buying ahead.` : 'The 10% discount needs at least one day ahead.';
+      out('buy').hidden = !ok;
+      out('buy').disabled = !full;
+    };
+    const go = k => { day = k; month = k.slice(0, 7); update(); };
+    out('grid').addEventListener('click', e => {
+      const b = e.target.closest('[data-day]');
+      if (b) { go(b.dataset.day); out('grid').querySelector(`[data-day="${day}"]`).focus(); }
+    });
+    out('next').addEventListener('click', () => { go(out('next').dataset.day); out('grid').querySelector(`[data-day="${day}"]`).focus({ preventScroll: true }); });
+    box.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { month = months[months.indexOf(month) + Number(b.dataset.go)]; update(); }));
     f.addEventListener('input', update);
     f.addEventListener('submit', e => e.preventDefault());
     update();

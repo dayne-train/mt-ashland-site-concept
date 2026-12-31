@@ -5,7 +5,7 @@
    visitor's browser, when the page opens. Critical alerts stay pinned above the site header while people
    scroll; notices scroll away. An alert too long for one line pins only its title row. Staff pages turn the banners off with data-site-alerts="off". */
 (() => {
-  const alerts = [{"id": "al-lithia-maint", "kind": "maintenance", "level": "critical", "title": "Lithia closed for maintenance", "body": "Lithia is closed for its scheduled inspection. Sonnet and Comer are running.", "lifts": ["Lithia"], "startsAt": "2027-01-06T08:00", "endsAt": "2027-01-06T13:00", "updatedAt": "2026-12-21T16:00"}, {"id": "al-ariel-wind", "kind": "wind", "level": "critical", "title": "Ariel is on wind hold", "body": "Gusts at the top terminal are over the limit. We will update this by 11 AM.", "lifts": ["Ariel"], "startsAt": "2026-12-22T08:10", "endsAt": "", "updatedAt": "2026-12-22T08:10"}, {"id": "al-road-chains", "kind": "road", "level": "critical", "title": "Chains required on the access road", "body": "Carry chains or traction tires. ODOT is plowing now.", "lifts": [], "startsAt": "2026-12-20T06:30", "endsAt": "2026-12-20T12:00", "updatedAt": "2026-12-20T12:00"}];
+  const alerts = [];
   /* What a lift's status says while an alert names it */
   const LIFT_WORDS = { wind: 'On wind hold', maintenance: 'Closed for maintenance', 'lift-closed': 'Closed', delay: 'Delayed' };
   const pad = n => String(n).padStart(2, '0');

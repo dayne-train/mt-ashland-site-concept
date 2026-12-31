@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" class="site">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+<meta name="robots" content="noindex, nofollow" />
+<title>3D map of Mt. Ashland</title>
+<link rel="icon" href="data:," />
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --ink: #14242f; --muted: #54646f; --alert: #b42318; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body { font-family: "Raleway", system-ui, sans-serif; color: var(--ink); background: linear-gradient(180deg, #00355c 0%, #005a96 46%, #2f8fc8 100%); }
+  #stage { position: absolute; inset: 0; cursor: grab; }
+  #stage:active { cursor: grabbing; }
+  #stage canvas { display: block; width: 100%; height: 100%; outline: none; }
+  #labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .lbl { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 12px; font-weight: 700; line-height: 1; display: inline-flex; align-items: center; gap: 4px; will-change: transform; opacity: 0; transition: opacity 0.18s;
+    text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff, 0 0 6px rgba(255, 255, 255, 0.9); font-variant-numeric: lining-nums; }
+  .lbl.on { opacity: 1; }
+  .lbl .sign { width: 10px; height: 10px; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff); }
+  .lbl .sign--wide { width: 19px; }
+  .lbl--closed { color: var(--muted); }
+  .lbl--lift { padding: 4px 7px; border-radius: 4px; background: var(--ink); color: #fff; text-shadow: none; box-shadow: 0 1px 4px rgba(11, 15, 31, 0.35); }
+  .lbl--lift.hold { background: var(--alert); }
+  .lbl--place { font-weight: 400; }
+  .lbl--picked { font-size: 14px; z-index: 3; }
+  .you, [hidden] { display: none !important; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="labels"></div>
+<!-- The page around the map draws its own card and buttons. map.js still fills these in. -->
+<div hidden>
+  <div id="loading"></div><div id="card"><h2 id="card-name"></h2><p id="card-kind"></p><p id="card-state"></p><p id="card-facts"></p><button id="card-close"></button></div>
+  <button id="locate"></button><button id="reset"></button>
+</div>
+<script>addEventListener('keydown', e => { if (e.key === 'Escape') parent.postMessage({ type: 'escape' }, location.origin); });</script>
+<script type="module" src="map.js"></script>
+</body>
+</html>

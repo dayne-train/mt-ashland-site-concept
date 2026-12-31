@@ -1,0 +1,458 @@
+{
+ "source": "real",
+ "readAt": "2026-12-31T09:41",
+ "updatedAt": "2026-12-31T09:32",
+ "today": {
+  "date": "2026-12-31",
+  "open": true,
+  "text": "Open today, 9 AM to 4 PM",
+  "detail": "9 AM to 4 PM",
+  "note": "Holiday pricing"
+ },
+ "now": {
+  "temp": 26,
+  "wind": 17,
+  "windFrom": "south",
+  "windCode": "S"
+ },
+ "report": {
+  "updated": "Updated December 31, 2026 at 9:32 AM",
+  "headline": "13 inches of new snow in the last 24 hours",
+  "body": [
+   "Update 9:30 AM: Parking Lot is FULL. Spots may begin opening up this afternoon so stay tuned!",
+   "Mt. Ashland is excited to announce that Windsor Chair will be spinning today, from 10:00am – 4:00pm. For those looking to utilize Windsor Chair, an All Lift Ticket will be required. Anyone who purchased Lower Lift Tickets can trade up by visiting our ticket desk, once on the mountain!",
+   "Current temperature on the mountain is 22 degrees, cloudy skies, and light winds from the south. Conditions are expected to stay similar throughout the day with precipitation slowing in the afternoon. Expect moderate wind gusts today in the 25+ mph range.",
+   "Overnight, we have received 13 in. of new snow, bringing out current 48 hour totals to 35 inches & our Lower Mountain Stake total to 56 inches overall. Snow is expected to continue falling, however at a much slower pace, with only a half of an inch to an inch expected later today. Due to the heavy accumulation of snow in the past 48 hours, our mountain crews will require extra time today to de-rime lifts and dig out boundaries, ropes, & structures on Windsor’s associated terrain.",
+   "The following lifts are expected to be running today: Windsor, Sonnet, Comer, Lithia, & First Act. Our grooming team has taken current conditions into account and proceeded with minimal grooming across the mountain. Any snow off piste will be powder! We would like to draw special attention to early-season conditions existing across the mountain, and warn that any travel off groomed runs is recommended for experts only.",
+   "All core mountain services will be available, with the Gemütlichkeit Grill and T-Bar Lounge operating a full menu as of today. We are currently in the process of opening the bistro for this weekend’s operations from 11:00am to 4:00pm.",
+   "Per our policy, Uphill travel is closed due to 13\" of snowfall. Please see our Uphill travel policy, listed on our website for further info.",
+   "The access road & parking lot received a heavy amount of snowfall today & yesterday. Please be cautious of slick conditions on your way up the mountain and we do recommend that anyone planning on coming to the mountain be sure to check ODOT’s winter driving tips and visit tripcheck.com for the latest info on road conditions, weather forecast, chain requirements, and incident information.",
+   "Thank you for supporting your local non-profit ski area and we’ll see you on the mountain as we head into the New Year!",
+   "It’s A POWDER DAY! With current conditions in mind, grooming was kept minimal. Any snow off piste will be powder. Groomed runs should be expected to have a small coating of powdery snow due to continued precipitation. Please take early season conditions into account, as anything off trail should expert terrain only."
+  ],
+  "safety": "Please be aware that snow immersion suffocation and tree well risks are HIGH today. Ski or ride with a buddy and keep them in sight at all times. Make a plan and check in with your buddy regularly. Stick to open, groomed trails to minimize these risks and educate yourself on deep snow safety at www.deepsnowsafety.org.",
+  "snow": {
+   "h24": 13,
+   "d7": 56,
+   "season": 72
+  },
+  "depth": {
+   "summit": null,
+   "mid": 54,
+   "lower": 56
+  },
+  "surface": "Powder, minimal grooming",
+  "road": {
+   "state": "chains",
+   "headline": "Chains required",
+   "note": "The access road is snow covered and slick in spots with plows coming through periodically. Chains required on all vehicles excluding four-wheel drive vehicles unless towing."
+  },
+  "uphill": "No uphill access"
+ },
+ "lifts": {
+  "first-act": {
+   "state": "open",
+   "words": "Open"
+  },
+  "sonnet": {
+   "state": "open",
+   "words": "Open"
+  },
+  "lithia": {
+   "state": "open",
+   "words": "Open"
+  },
+  "comer": {
+   "state": "open",
+   "words": "Open"
+  },
+  "windsor": {
+   "state": "open",
+   "words": "Open"
+  },
+  "ariel": {
+   "state": "closed",
+   "words": "Closed"
+  }
+ },
+ "runs": {
+  "Sonnet": {
+   "open": true,
+   "groomed": true,
+   "words": "Groomed"
+  },
+  "Blossom": {
+   "open": true,
+   "groomed": true,
+   "words": "Groomed"
+  },
+  "Bumblebee": {
+   "open": false,
+   "groomed": false,
+   "words": "Closed"
+  },
+  "Lupine": {
+   "open": true,
+   "groomed": true,
+   "words": "Groomed"
+  },
+  "Poma": {
+   "open": true,
+   "groomed": true,
+   "words": "Groomed"
+  },
+  "Aisle One": {
+   "open": true,
+   "groomed": true,
+   "words": "Groomed"
+  },
+  "Doug’s Way": {
+   "open": true,
+   "groomed": true,
+   "words": "Groomed"
+  },
+  "Upper Juliet": {
+   "open": true,
+   "groomed": true,
+   "words": "Groomed"
+  },
+  "Lower Juliet": {
+   "open": true,
+   "groomed": true,
+   "words": "Groomed"
+  },
+  "Mercutio": {
+   "open": true,
+   "groomed": false,
+   "words": "Open"
+  },
+  "Upper Romeo": {
+   "open": true,
+   "groomed": true,
+   "words": "Groomed"
+  },
+  "Lower Romeo": {
+   "open": true,
+   "groomed": true,
+   "words": "Groomed"
+  },
+  "Dan’s Slot": {
+   "open": true,
+   "groomed": false,
+   "words": "Open"
+  },
+  "Titus": {
+   "open": true,
+   "groomed": false,
+   "words": "Open"
+  },
+  "Windsor Chairline": {
+   "open": true,
+   "groomed": false,
+   "words": "Open"
+  },
+  "Upper Bottom": {
+   "open": true,
+   "groomed": false,
+   "words": "Open"
+  },
+  "Lower Bottom": {
+   "open": true,
+   "groomed": false,
+   "words": "Open"
+  },
+  "Betwixt": {
+   "open": true,
+   "groomed": false,
+   "words": "Open"
+  },
+  "Avon": {
+   "open": true,
+   "groomed": true,
+   "words": "Groomed"
+  },
+  "Lower Tempest": {
+   "open": true,
+   "groomed": true,
+   "words": "Groomed"
+  },
+  "Brutus": {
+   "open": false,
+   "groomed": false,
+   "words": "Closed"
+  },
+  "Lower Winter": {
+   "open": true,
+   "groomed": false,
+   "words": "Open"
+  },
+  "Ado": {
+   "open": false,
+   "groomed": false,
+   "words": "Closed"
+  },
+  "Ariel Chairline": {
+   "open": false,
+   "groomed": false,
+   "words": "Closed"
+  },
+  "Balcony": {
+   "open": false,
+   "groomed": false,
+   "words": "Closed"
+  },
+  "Birnam Wood": {
+   "open": false,
+   "groomed": false,
+   "words": "Closed"
+  },
+  "Pistol": {
+   "open": true,
+   "groomed": true,
+   "words": "Groomed"
+  },
+  "Coolwater": {
+   "open": false,
+   "groomed": false,
+   "words": "Closed"
+  },
+  "Upper Winter": {
+   "open": false,
+   "groomed": false,
+   "words": "Closed"
+  },
+  "Upper Tempest": {
+   "open": false,
+   "groomed": false,
+   "words": "Closed"
+  },
+  "Upper Dream": {
+   "open": false,
+   "groomed": false,
+   "words": "Closed"
+  },
+  "Lower Dream": {
+   "open": false,
+   "groomed": false,
+   "words": "Closed"
+  },
+  "West Dream": {
+   "open": false,
+   "groomed": false,
+   "words": "Closed"
+  },
+  "Caliban": {
+   "open": false,
+   "groomed": false,
+   "words": "Closed"
+  },
+  "Rodgers Way": {
+   "open": false,
+   "groomed": false,
+   "words": "Closed"
+  },
+  "Wong’s": {
+   "open": false,
+   "groomed": false,
+   "words": "Closed"
+  },
+  "Chute 1": {
+   "open": false,
+   "groomed": false,
+   "words": "Closed"
+  },
+  "Chute 2": {
+   "open": false,
+   "groomed": false,
+   "words": "Closed"
+  },
+  "Chute 3": {
+   "open": false,
+   "groomed": false,
+   "words": "Closed"
+  },
+  "Chute 4": {
+   "open": false,
+   "groomed": false,
+   "words": "Closed"
+  },
+  "Chute 5": {
+   "open": false,
+   "groomed": false,
+   "words": "Closed"
+  },
+  "2nd Bowl": {
+   "open": false,
+   "groomed": false,
+   "words": "Closed"
+  },
+  "Moraine Glade": {
+   "open": false,
+   "groomed": false,
+   "words": "Closed"
+  }
+ },
+ "schedule": {
+  "kinds": {
+   "open": "9 AM to 4 PM",
+   "twilight": "9 AM to 9 PM",
+   "holiday": "9 AM to 4 PM",
+   "closed": "Closed"
+  },
+  "days": {
+   "2026-12-01": "closed",
+   "2026-12-02": "closed",
+   "2026-12-03": "closed",
+   "2026-12-04": "closed",
+   "2026-12-05": "closed",
+   "2026-12-06": "closed",
+   "2026-12-07": "closed",
+   "2026-12-08": "closed",
+   "2026-12-09": "closed",
+   "2026-12-10": "closed",
+   "2026-12-11": "closed",
+   "2026-12-12": "closed",
+   "2026-12-13": "closed",
+   "2026-12-14": "closed",
+   "2026-12-15": "closed",
+   "2026-12-16": "closed",
+   "2026-12-17": "closed",
+   "2026-12-18": "closed",
+   "2026-12-19": "closed",
+   "2026-12-20": "closed",
+   "2026-12-21": "closed",
+   "2026-12-22": "closed",
+   "2026-12-23": "closed",
+   "2026-12-24": "closed",
+   "2026-12-25": "closed",
+   "2026-12-26": "closed",
+   "2026-12-27": "closed",
+   "2026-12-28": "holiday",
+   "2026-12-29": "holiday",
+   "2026-12-30": "holiday",
+   "2026-12-31": "holiday",
+   "2027-01-01": "holiday",
+   "2027-01-02": "open",
+   "2027-01-03": "open",
+   "2027-01-04": "open",
+   "2027-01-05": "closed",
+   "2027-01-06": "open",
+   "2027-01-07": "twilight",
+   "2027-01-08": "twilight",
+   "2027-01-09": "twilight",
+   "2027-01-10": "open",
+   "2027-01-11": "open",
+   "2027-01-12": "closed",
+   "2027-01-13": "open",
+   "2027-01-14": "twilight",
+   "2027-01-15": "twilight",
+   "2027-01-16": "twilight",
+   "2027-01-17": "open",
+   "2027-01-18": "holiday",
+   "2027-01-19": "closed",
+   "2027-01-20": "open",
+   "2027-01-21": "twilight",
+   "2027-01-22": "twilight",
+   "2027-01-23": "twilight",
+   "2027-01-24": "open",
+   "2027-01-25": "open",
+   "2027-01-26": "closed",
+   "2027-01-27": "open",
+   "2027-01-28": "twilight",
+   "2027-01-29": "twilight",
+   "2027-01-30": "twilight",
+   "2027-01-31": "open",
+   "2027-02-01": "open",
+   "2027-02-02": "closed",
+   "2027-02-03": "closed",
+   "2027-02-04": "twilight",
+   "2027-02-05": "twilight",
+   "2027-02-06": "twilight",
+   "2027-02-07": "open",
+   "2027-02-08": "open",
+   "2027-02-09": "closed",
+   "2027-02-10": "closed",
+   "2027-02-11": "twilight",
+   "2027-02-12": "twilight",
+   "2027-02-13": "twilight",
+   "2027-02-14": "open",
+   "2027-02-15": "holiday",
+   "2027-02-16": "closed",
+   "2027-02-17": "closed",
+   "2027-02-18": "twilight",
+   "2027-02-19": "twilight",
+   "2027-02-20": "twilight",
+   "2027-02-21": "open",
+   "2027-02-22": "open",
+   "2027-02-23": "closed",
+   "2027-02-24": "closed",
+   "2027-02-25": "twilight",
+   "2027-02-26": "twilight",
+   "2027-02-27": "twilight",
+   "2027-02-28": "open",
+   "2027-03-01": "open",
+   "2027-03-02": "closed",
+   "2027-03-03": "closed",
+   "2027-03-04": "twilight",
+   "2027-03-05": "twilight",
+   "2027-03-06": "open",
+   "2027-03-07": "open",
+   "2027-03-08": "open",
+   "2027-03-09": "closed",
+   "2027-03-10": "closed",
+   "2027-03-11": "twilight",
+   "2027-03-12": "twilight",
+   "2027-03-13": "open",
+   "2027-03-14": "open",
+   "2027-03-15": "open",
+   "2027-03-16": "closed",
+   "2027-03-17": "closed",
+   "2027-03-18": "twilight",
+   "2027-03-19": "twilight",
+   "2027-03-20": "open",
+   "2027-03-21": "open",
+   "2027-03-22": "open",
+   "2027-03-23": "closed",
+   "2027-03-24": "closed",
+   "2027-03-25": "open",
+   "2027-03-26": "open",
+   "2027-03-27": "open",
+   "2027-03-28": "open",
+   "2027-03-29": "open",
+   "2027-03-30": "closed",
+   "2027-03-31": "closed",
+   "2027-04-01": "closed",
+   "2027-04-02": "open",
+   "2027-04-03": "open",
+   "2027-04-04": "open",
+   "2027-04-05": "closed",
+   "2027-04-06": "closed",
+   "2027-04-07": "closed",
+   "2027-04-08": "closed",
+   "2027-04-09": "open",
+   "2027-04-10": "open",
+   "2027-04-11": "open",
+   "2027-04-12": "closed",
+   "2027-04-13": "closed",
+   "2027-04-14": "closed",
+   "2027-04-15": "closed",
+   "2027-04-16": "closed",
+   "2027-04-17": "closed",
+   "2027-04-18": "closed",
+   "2027-04-19": "closed",
+   "2027-04-20": "closed",
+   "2027-04-21": "closed",
+   "2027-04-22": "closed",
+   "2027-04-23": "closed",
+   "2027-04-24": "closed",
+   "2027-04-25": "closed",
+   "2027-04-26": "closed",
+   "2027-04-27": "closed",
+   "2027-04-28": "closed",
+   "2027-04-29": "closed",
+   "2027-04-30": "closed"
+  },
+  "hours": {}
+ },
+ "alerts": []
+}

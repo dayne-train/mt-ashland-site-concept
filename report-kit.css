@@ -499,15 +499,39 @@ a.k-card:hover h3 { text-decoration: underline; text-underline-offset: 0.15em; }
 .wx-radar { width: 100%; height: auto; border-radius: var(--r); background: var(--tint); }
 .k-more .k-acc-body > .wx-station { width: 100%; max-width: none; height: 720px; border: 0; border-radius: var(--r); background: var(--bg); }
 
-/* Ticket picker */
+/* Ticket picker: a calendar of prices, and the day you pick */
+form.k-fact > :not(.k-btn) { width: 100%; }
 .k-pick { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--sp-4); }
-.k-pick-form { gap: var(--sp-4); }
-.k-pick-form > *, form.k-fact > :not(.k-btn) { width: 100%; }
-.k-pick .k-input:disabled { opacity: 0.6; }
-.k-pick-total { background: var(--brand); color: #fff; }
-.k-pick-total h3 { color: #fff; }
-.k-pick-total .k-fig { align-self: flex-start; }
-.k-pick-total .k-btn { margin-top: auto; }
+.k-pick > :only-of-type { grid-column: 1 / -1; }
+.k-days > * { width: 100%; }
+.k-days-bar { display: flex; align-items: center; justify-content: space-between; }
+.k-days-bar .k-btn { width: 44px; min-height: 44px; margin: 0; padding: 0; justify-content: center; font-size: var(--fs-l); }
+.k-days-bar .k-btn:disabled { opacity: 0.35; }
+.k-days-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.k-days-grid > span { text-align: center; }
+.k-days-grid button { min-height: 74px; padding: 6px 2px; display: grid; align-content: center; justify-items: center; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); color: inherit; font: inherit; line-height: 1.25; cursor: pointer; }
+.k-days-grid b { font-weight: var(--w-strong); }
+.k-days-grid button :is(span, i) { font-size: var(--fs-s); font-style: normal; }
+.k-days-grid button i { color: var(--muted); }
+.k-days-grid button:hover { border-color: var(--link); }
+.k-days-grid button.is-off { background: none; border-color: transparent; color: var(--muted); }
+.k-days-grid button.is-off:hover { border-color: var(--line-strong); }
+.k-days-grid .is-off b { font-weight: var(--w-regular); }
+.k-days-grid button:disabled { opacity: 0.45; border-color: transparent; cursor: default; }
+.k-days-grid button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.k-days-grid button[aria-pressed="true"] i { color: inherit; }
+.k-pick-day { background: var(--brand); color: #fff; gap: var(--sp-3); }
+.k-pick-day > :not(.k-btn) { width: 100%; }
+.k-pick-day :is(h3.k-h, .k-label, .k-link) { color: inherit; }
+.k-pick-day dl { display: grid; gap: var(--sp-2); }
+.k-pick-day dl > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: var(--sp-3); }
+.k-pick-day dt { font-weight: var(--w-strong); }
+.k-pick-day dd p + p { margin-top: 4px; }
+.k-pick-day form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3) var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid rgba(255, 255, 255, 0.35); }
+.k-pick-day .k-select { color: var(--ink); }
+.k-pick-day .k-btn { margin: 0; justify-self: start; translate: none; }
+.k-pick-day > .k-btn { max-width: 100%; padding-top: 10px; padding-bottom: 10px; white-space: normal; text-align: center; }
+.k-pick-sum { display: grid; gap: var(--sp-2); padding-top: var(--sp-2); }
 
 /* The three things people come for, again, before the footer */
 .k-again { padding: var(--sp-6) 0; }
@@ -560,6 +584,9 @@ a.k-card:hover h3 { text-decoration: underline; text-underline-offset: 0.15em; }
   .k-page .wx-grid--hours .k-fact { padding: var(--sp-3) var(--sp-2); }
   .k-cards--3, .k-facts--2 { grid-template-columns: minmax(0, 1fr); }
   .k-page .k-fact { padding: var(--sp-4); }
+  .k-page .k-days { padding-left: var(--sp-3); padding-right: var(--sp-3); }
+  .k-days-grid { gap: 3px; }
+  .k-days-grid button { min-height: 64px; }
   .k-page .k-more { padding: 0 var(--sp-4); }
   .k-price td, .k-price thead th:not(:first-child) { padding-left: var(--sp-3); }
 }
@@ -753,3 +780,48 @@ select.k-input { appearance: none; -webkit-appearance: none; padding-right: 40px
   .k-dialog.k-dialog--small { width: calc(100vw - 24px); height: auto; max-height: calc(100dvh - 24px); margin: auto; border-radius: var(--r); }
 }
 .k-preview-box { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+
+/* ---------- Trail maps: the 3D mountain with today's lifts and runs beside it ---------- */
+.k-map3d { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: var(--sp-5); height: 620px; }
+.k-map-view { position: relative; height: 100%; border-radius: var(--r); overflow: hidden; background: #00365c; }
+.k-map-view :is(img, iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; object-position: 50% 0; }
+.k-map-view iframe { opacity: 0; transition: opacity 0.5s; }
+.k-map-view.is-ready iframe { opacity: 1; }
+.k-map-view :is(.k-map-open-btn, .k-map-done) { display: none; position: absolute; }
+.k-map-zoom { position: absolute; right: 16px; bottom: 16px; display: grid; background: var(--bg); border-radius: var(--r); overflow: hidden; box-shadow: 0 2px 10px rgba(5, 18, 30, 0.3); }
+.k-map-view:not(.is-ready) .k-map-zoom { display: none; }
+.k-map-zoom button { width: 44px; height: 44px; border: 0; background: none; color: inherit; font: inherit; font-size: var(--fs-l); line-height: 1; cursor: pointer; }
+.k-map-zoom button + button { border-top: 1px solid var(--line); }
+.k-map-card { position: absolute; left: 16px; bottom: 16px; width: min(360px, calc(100% - 92px)); padding: 14px 8px 14px 16px; display: grid; grid-template-columns: minmax(0, 1fr) 44px; background: var(--bg); border-radius: var(--r); box-shadow: 0 6px 24px rgba(5, 18, 30, 0.3); }
+.k-map-card[hidden] { display: none; }
+.k-map-card h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: var(--fs-m); font-weight: var(--w-strong); }
+.k-map-card p { margin: 2px 0 0; }
+.k-map-card button { width: 44px; height: 44px; margin-top: -8px; border: 0; background: none; color: var(--muted); font: inherit; font-size: var(--fs-l); line-height: 1; cursor: pointer; }
+.k-map-side { height: 100%; overflow-y: auto; }
+.k-map-side .k-board-head { padding-bottom: var(--sp-2); border-bottom: 2px solid var(--ink); }
+.k-map-side ul { list-style: none; margin: 0; padding: 0; }
+.k-map-side details ul { padding-bottom: var(--sp-3); }
+.k-map-row { width: 100%; min-height: 38px; padding: 4px 8px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2); border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.k-map-row--run { grid-template-columns: 30px minmax(0, 1fr) auto; }
+.k-map-row:hover { background: var(--tint); }
+.k-map-row[aria-pressed="true"] { background: rgba(0, 90, 150, 0.1); font-weight: var(--w-strong); }
+.k-map-row:disabled { cursor: default; background: none; }
+.k-map-row.is-closed { color: var(--muted); }
+.k-map-row.is-closed .k-sym { opacity: 0.4; }
+.k-map-credit { padding-top: var(--sp-2); }
+@media (max-width: 760px), (pointer: coarse) {
+  .k-map-view .k-map-open-btn { display: inline-flex; left: 16px; bottom: 16px; }
+  .k-map-view.no-3d .k-map-open-btn { display: none; }
+  .k-map-view:not(.is-full) :is(iframe, .k-map-zoom, .k-map-card) { display: none; }
+  .k-map-view.is-full { position: fixed; inset: 0; z-index: 60; height: auto; border-radius: 0; }
+  .k-map-view.is-full :is(.k-map-open-btn, .k-map-zoom) { display: none; }
+  .k-map-view.is-full .k-map-done { display: inline-flex; right: 16px; top: calc(16px + env(safe-area-inset-top, 0px)); }
+  .k-map-view.is-full .k-map-card { left: 12px; right: 12px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); width: auto; }
+  .k-map-row { min-height: 44px; }
+  html.k-map-open { overflow: hidden; }
+}
+@media (max-width: 760px) {
+  .k-map3d { display: block; height: auto; }
+  .k-map-view:not(.is-full) { height: 400px; margin: 0 calc(var(--pad) * -1); border-radius: 0; }
+  .k-map-side { height: auto; overflow: visible; padding-top: var(--sp-5); }
+}
