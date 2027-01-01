@@ -17,7 +17,7 @@ named in "missing"; the app then keeps its sample value for that part.
     python3 fetch.py --page x.html   read a saved copy of the report page (no request to the mountain)
     python3 fetch.py --out x.json    write somewhere else, and keep the good parts of what is already there
 """
-import datetime, gzip, html, json, pathlib, re, sys, urllib.request
+import colorsys, datetime, gzip, html, json, pathlib, re, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 SITE = "https://www.mtashland.com/wp-json/wp/v2"
@@ -173,7 +173,29 @@ def read_bar(page):
     if bar.get("status") != "active" or not title:
         return None
     link = bar.get("button_url") or ""
-    return {"title": title, "link": link if link.startswith("https://") else None}
+    good = is_green(bar.get("color"))
+    return {"title": title, "link": link if link.startswith("https://") else None, "good": good, "dayOnly": good or only_parking(title)}
+
+
+def is_green(color):
+    """Staff pick the bar's color: green for good news, red for a warning. Anything else counts as a warning."""
+    m = re.fullmatch(r"#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})", (color or "").strip().lower())
+    if not m:
+        return False
+    hue, strength, light = colorsys.rgb_to_hsv(*(int(part, 16) / 255 for part in m.groups()))
+    return 75 <= hue * 360 <= 170 and strength > 0.2 and light > 0.15
+
+
+BEYOND_TODAY = (r"tomorrow|tonight|overnight|week|(mon|tues|wednes|thurs|fri|satur|sun)day|holiday|new year|christmas|morning|\d|"
+                r"\b(jan|feb|mar|apr|may|june?|july?|aug|sept?|oct|nov|dec)([a-z]*)\b|will|until")
+NOT_PARKING = (r"road|clos|cancel|delay|weather|wind|storm|snow|ice|icy|chain|tire|plow|lift|chair|power|water|danger|hazard|"
+               r"emergency|accident|avalanche|evacuat|fire|warning|caution|patrol|access")
+
+
+def only_parking(title):
+    """A note about parking space today means nothing once the mountain closes. When in doubt, no."""
+    words = title.lower()
+    return bool(re.search(r"\bpark(ing|ed)?\b|\blots?\b", words)) and not re.search(BEYOND_TODAY + "|" + NOT_PARKING, words)
 
 
 # ---------- National Weather Service
