@@ -1,0 +1,40 @@
+# Reads the mountain's report and saves one small file that the app reads.
+# This file and fetch.py belong to the app repo (tools/live). GitHub runs the copies in the public concept
+# repo, because timers there are free: .github/workflows/mountain-report.yml and .github/reader/fetch.py.
+name: Mountain report
+
+on:
+  schedule:                                # in UTC, and GitHub often starts a few minutes late
+    - cron: "7,37 13-23,0-4 * * *"         # every 30 minutes, about 5 AM to 9 PM in Ashland
+    - cron: "7 5-11/2 * * *"               # every 2 hours overnight
+  workflow_dispatch:                       # and a button to run it by hand
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mountain-report
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TZ: America/Los_Angeles
+    steps:
+      - name: Read the report
+        run: |
+          raw="https://raw.githubusercontent.com/$GITHUB_REPOSITORY"
+          curl -fsS --retry 2 -o fetch.py "$raw/$GITHUB_SHA/.github/reader/fetch.py"
+          curl -fsS --retry 2 -o live.json "$raw/live/live.json" || rm -f live.json     # none on the first run
+          python3 fetch.py --out live.json
+      - name: Save it to the live branch
+        if: hashFiles('live.json') != ''
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          # The branch only ever holds the newest copy, so nothing piles up.
+          git init -q -b live
+          git add live.json
+          git -c user.name="Mountain report" -c user.email="actions@users.noreply.github.com" commit -q -m "Latest reading"
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" live
