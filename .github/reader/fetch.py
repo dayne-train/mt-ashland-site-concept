@@ -341,11 +341,13 @@ def read_events(page):
         t = lambda d: d.strftime("%-I:%M %p").replace(":00", "")
         # Some entries end before they start, or have no length. Their day is right, so only the day is used.
         timed = end > start
+        # The picture staff gave the event, in the size their page uses for lists (600 pixels on the long side).
+        picture = re.search(r"data-thumb='(https://[^']+)'", block) or re.search(r'data-f="(https://[^"]+)"', block)
         out.append({
             "id": ident, "title": title, "start": start.strftime("%Y-%m-%d"),
             "end": max(start, end).strftime("%Y-%m-%d"),
             "time": f"{t(start)} to {t(end)}" if timed else None,
-            "detail": detail, "link": find("url"),
+            "detail": detail, "link": find("url"), "image": picture.group(1) if picture else None,
         })
     if not out:
         raise ValueError("no events found")
@@ -361,6 +363,9 @@ def read_news(posts):
                     "excerpt": shorten(excerpt), "link": p["link"]})
     return out
 
+
+# What every saved event must carry. Add a name here when events gain a part, and the next run reads them again.
+EVENT_KEYS = ("image",)
 
 # What to read again only after this many hours.
 SLOW = {
@@ -397,7 +402,9 @@ def main():
 
     def due(name):
         age = now - datetime.datetime.fromisoformat(read_at.get(name, "2000-01-01T00:00"))
-        return not saved and ("--all" in sys.argv or not slow[name] or age >= datetime.timedelta(hours=SLOW[name][0]))
+        # Events saved by an older reader have no picture: read them again now, not a day later.
+        stale = name == "events" and any(key not in e for e in slow[name] or [] for key in EVENT_KEYS)
+        return not saved and ("--all" in sys.argv or not slow[name] or stale or age >= datetime.timedelta(hours=SLOW[name][0]))
 
     with ThreadPoolExecutor() as pool:
         jobs = {name: pool.submit(read) for name, (_, read) in SLOW.items() if due(name)}
