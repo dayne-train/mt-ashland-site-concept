@@ -6,8 +6,8 @@ Two sources, a handful of small requests per run:
                              serves it, so it makes their server do no work. The newest posts are read again
                              after 6 hours, the season calendar after 12 and the events page after a day.
   National Weather Service   the hourly and 7-day forecast for the ski area's forecast cell, once an hour
-The app never asks the mountain's site for anything. GitHub runs this every 30 minutes through the day and
-every 2 hours overnight (see mountain-report.yml) and the app reads the file it saves.
+GitHub runs this every 30 minutes through the day and every 2 hours overnight (see mountain-report.yml) and
+the app reads the file it saves. The iPhone app reads the report page itself only when that file has gone old.
 
 Staff type the report by hand, so every reading here can fail. A part that cannot be read is left out and
 named in "missing"; the app then keeps its sample value for that part.
@@ -323,6 +323,40 @@ def read_schedule(markup):
     return {"kinds": kinds, "days": dict(sorted(days.items())), "places": places}
 
 
+def whole(block, title):
+    """The event's whole description, a paragraph at a time. The copy written for search engines is complete."""
+    try:
+        text = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', block, re.S).group(1))["description"]
+    except (AttributeError, KeyError, ValueError):
+        return []
+    text = re.sub(r"<li[^>]*>", "\n• ", text)
+    text = re.sub(r"</(p|div|h\d|li|ul|ol)>|<br\s*/?>", "\n", text)
+    lines = [plain(line) for line in text.split("\n")]
+    return [line for line in lines if line.strip("'\"• ") not in ("", title)]
+
+
+# Larger pictures already found, by the list picture they belong to, so each is only looked for once.
+LARGER = {}
+
+
+def larger(full, w, h, small):
+    """A picture about 1,000 pixels across for the event's own screen. Originals run to several megabytes, so
+    the original is used only when it is small. Their site makes a 1024 version of anything larger."""
+    if small in LARGER:
+        return LARGER[small]
+    if max(w, h) <= 1024:
+        return full
+    scale = 1024 / max(w, h)
+    stem, dot, kind = full.rpartition(".")
+    guess = f"{stem.removesuffix('-scaled')}-{round(w * scale)}x{round(h * scale)}{dot}{kind}"
+    try:
+        req = urllib.request.Request(guess, method="HEAD", headers={"User-Agent": AGENT})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            return guess if r.status == 200 else small
+    except Exception:
+        return small
+
+
 def read_events(page):
     """The events page describes each event for search engines, with its dates. The text sits beside it."""
     out = []
@@ -343,11 +377,17 @@ def read_events(page):
         timed = end > start
         # The picture staff gave the event, in the size their page uses for lists (600 pixels on the long side).
         picture = re.search(r"data-thumb='(https://[^']+)'", block) or re.search(r'data-f="(https://[^"]+)"', block)
+        full = re.search(r'data-f="(https://[^"]+)" data-h="(\d+)" data-w="(\d+)"', block)
+        iso = lambda d: d.strftime("%Y-%m-%dT%H:%M")
         out.append({
             "id": ident, "title": title, "start": start.strftime("%Y-%m-%d"),
             "end": max(start, end).strftime("%Y-%m-%d"),
             "time": f"{t(start)} to {t(end)}" if timed else None,
             "detail": detail, "link": find("url"), "image": picture.group(1) if picture else None,
+            # For the event's own screen: the whole description, a larger picture, and the exact times.
+            "body": whole(block, title),
+            "picture": larger(full.group(1), int(full.group(3)), int(full.group(2)), picture.group(1)) if full and picture else None,
+            "from": iso(start) if timed else None, "to": iso(end) if timed else None,
         })
     if not out:
         raise ValueError("no events found")
@@ -365,7 +405,7 @@ def read_news(posts):
 
 
 # What every saved event must carry. Add a name here when events gain a part, and the next run reads them again.
-EVENT_KEYS = ("image",)
+EVENT_KEYS = ("image", "body", "picture", "from", "to")
 
 # What to read again only after this many hours.
 SLOW = {
@@ -399,6 +439,7 @@ def main():
 
     # The rest keeps its last good copy while that is recent, or when reading it again fails.
     slow, read_at = {name: before.get(name) for name in SLOW}, dict(before.get("readAt") or {})
+    LARGER.update({e["image"]: e["picture"] for e in slow["events"] or [] if e.get("image") and e.get("picture")})
 
     def due(name):
         age = now - datetime.datetime.fromisoformat(read_at.get(name, "2000-01-01T00:00"))
